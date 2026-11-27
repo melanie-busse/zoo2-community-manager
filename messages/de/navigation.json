@@ -85,7 +85,8 @@
     "premium_animals_create": "Anlegen",
     "vip_animals": "VIP-Tiere",
     "vip_animals_create": "Anlegen",
-    "premium_vip_animals": "Premium-VIP-Tiere"
+    "premium_vip_animals": "Premium-VIP-Tiere",
+    "npcs": "Special Guests", "npc_overview": "Übersicht", "npc_create": "Anlegen"
   },
   "inventory_collections": "Sammelalbum"
 }

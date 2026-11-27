@@ -141,7 +141,8 @@
       "Bash(find D:/Entwicklung/zoo2-community-manager/src -name *boost* -o -name *Boost*)",
       "Bash(bash .superpowers/sdd/scripts/review-package docs/superpowers/plans/2026-11-10-premium-vip-animals.md f388206104e546990a2d802b239337e03d2d420e HEAD)",
       "Read(//c/Users/micro/**)",
-      "Bash(grep -E \"^.*\\(error\\).*$\")"
+      "Bash(grep -E \"^.*\\(error\\).*$\")",
+      "Bash(find /d/Entwicklung/zoo2-community-manager/src/components/pages/animals -type f -name *.ts*)"
     ]
   }
 }

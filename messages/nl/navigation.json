@@ -83,7 +83,8 @@
     "premium_animals_create": "Toevoegen",
     "vip_animals": "VIP-dieren",
     "vip_animals_create": "Toevoegen",
-    "premium_vip_animals": "Premium- en VIP-dieren"
+    "premium_vip_animals": "Premium- en VIP-dieren",
+    "npcs": "Speciale gasten", "npc_overview": "Overzicht", "npc_create": "Toevoegen"
   },
   "inventory_collections": "Verzamelalbum"
 }

@@ -85,7 +85,8 @@
     "premium_animals_create": "Añadir",
     "vip_animals": "Animales VIP",
     "vip_animals_create": "Añadir",
-    "premium_vip_animals": "Animales Premium y VIP"
+    "premium_vip_animals": "Animales Premium y VIP",
+    "npcs": "Huéspedes especiales", "npc_overview": "Resumen", "npc_create": "Añadir"
   },
   "inventory_collections": "Álbum de Colección"
 }

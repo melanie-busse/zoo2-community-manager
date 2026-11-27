@@ -1,0 +1,30 @@
+{
+  "overview_title": "Special Guests",
+  "overview_unit": "NPCs",
+  "search_placeholder": "Search by name…",
+  "name": "Name",
+  "identifier": "Identifier",
+  "optainedFrom": "Obtained from",
+  "popularity": "Popularity",
+  "emptyState": {
+    "title": "No NPCs found."
+  },
+  "form": {
+    "basic_info": "General Information",
+    "translations": "Translations",
+    "description": "Description",
+    "create_npc": "Add NPC",
+    "edit_npc": "Edit NPC",
+    "save_npc": "Save NPC",
+    "messages": {
+      "requiredIdentifier": "Please enter an identifier.",
+      "requiredOptainedFrom": "Please specify how the NPC is obtained.",
+      "requiredPopularity": "Please enter a valid popularity value.",
+      "createSuccess": "NPC created successfully.",
+      "editSuccess": "NPC saved successfully.",
+      "deleteSuccess": "NPC deleted successfully.",
+      "deleteTitle": "Delete NPC?",
+      "confirmDelete": "This NPC will be permanently deleted."
+    }
+  }
+}

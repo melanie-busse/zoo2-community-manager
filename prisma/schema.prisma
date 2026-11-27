@@ -1025,11 +1025,13 @@ model Npc {
 }
 
 model NpcText {
-  id          Int    @id @default(autoincrement())
-  npcId       Int
-  name        String
-  description String
-  npc         Npc    @relation(fields: [npcId], references: [id])
+  id           Int    @id @default(autoincrement())
+  npcId        Int
+  languageCode String
+  name         String
+  description  String
+  npc          Npc    @relation(fields: [npcId], references: [id], onDelete: Cascade)
 
+  @@unique([npcId, languageCode])
   @@map("npctext")
 }

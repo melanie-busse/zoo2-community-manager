@@ -36,6 +36,7 @@ const namespaces = [
   "wikicollections",
   "chestBoosts",
   "animals_bonus",
+  "npc",
 ] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {

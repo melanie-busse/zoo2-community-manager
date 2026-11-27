@@ -83,7 +83,8 @@
     "premium_animals_create": "Tilføj",
     "vip_animals": "VIP-dyr",
     "vip_animals_create": "Tilføj",
-    "premium_vip_animals": "Premium- og VIP-dyr"
+    "premium_vip_animals": "Premium- og VIP-dyr",
+    "npcs": "Særlige gæster", "npc_overview": "Oversigt", "npc_create": "Tilføj"
   },
   "inventory_collections": "Samlealbum"
 }

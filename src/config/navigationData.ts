@@ -95,6 +95,18 @@ export const navConfig: NavItem[] = [
           },
         ],
       },
+      {
+        labelKey: "npcs",
+        subMenu: [
+          { labelKey: "npc_overview", href: "/zoo/npcs", requiresAuth: false },
+          {
+            labelKey: "npc_create",
+            href: "/zoo/npcs/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
+      },
     ], // <-- HIER FEHLTE DAS SCHLIESSEN VON zoo.subMenu
   }, // <-- HIER FEHLTE DAS SCHLIESSEN DES zoo-OBJEKTS
   {
