@@ -1,0 +1,260 @@
+{
+  "title": "Spel",
+  "summary_body": "Hoewel er veel verschillende speelstijlen zijn, draait het spel voornamelijk om het verzamelen en fokken van dieren en het verzorgen van je dierentuin. Je kunt ook ontwerpen en decoreren en elke maand genieten van de vele speciale evenementen en prijzen. Je kunt contact leggen met andere spelers en samenwerken in een gilde om beloningen te verdienen. Er zijn veel quests te voltooien en items te verzamelen, maar veel spelers zijn het erover eens dat geduld de sleutel is om dit spel langdurig te spelen. Dit spel vereist geen echt geld om vooruit te komen of ervan te genieten, maar het is een optioneel pad als je extra voordelen wilt of dingen sneller wilt bereiken. Upjers stelt veel dieren en valuta gratis beschikbaar voor actieve spelers. App-gebruikers kunnen ook optionele bonusadvertenties activeren om bonussen, kortingen of timerverlagingen te verdienen zonder geld uit te geven.",
+
+  "levelup_title": "Level omhoog gaan",
+  "levelup_body": "Je kunt een level omhoog gaan door XP (ervaringspunten) te verdienen. Je ontvangt XP door je dierentuin schoon te maken, vrienden te helpen, te fokken, prestaties en quests te voltooien en nieuwe decoraties, verblijven of dieren te plaatsen. Een level omhoog gaan geeft beloningen die je vaak helpen een quest te voltooien. Om sneller levels te stijgen, plaats je veel dieren die veel XP genereren in je dierentuin. Je kunt ze met munten blauw voer geven om dubbele XP te ontvangen. Activeer een clubfondsenwervings XP-bonus van maximaal 10%. App-gebruikers kunnen een advertentie bekijken om elke 24 uur een XP-boost van 10% voor één uur te activeren — dit geldt voor alle gegenereerde XP.",
+
+  "focus_title": "Focustips",
+  "focus_intro": "Enkele toekomstige taken om naartoe te werken:",
+  "focus_tip_1": "Geef prioriteit aan het fokken van je panda's tot niveau 10.",
+  "focus_tip_2": "Voltooi onmiddellijk alle roze hibiscusstruiken van een enkel puzzelstuk zodra je het krijgt. Laat het in je inventaris en plaats het niet in je dierentuin totdat je de quest ontvangt om 10 roze hibiscusstruiken te plaatsen.",
+  "focus_tip_3": "Als je de gratis Zoo Academie-voucher die je op niveau 10 ontvangt maximaal wilt benutten, geef dan prioriteit aan het voltooien van Madame Yu-taken elke 6 uur om niveau 14 van de academie te bereiken voordat je de voucher inwisselt.",
+  "focus_tip_4": "Als je op Niveau 93 nog maar één of twee regio's hebt, overweeg dan om ongeveer 24 uur voor het bereiken van Niveau 94 te stoppen met het verzamelen van afval, om genoeg afval te hebben voor een tijdgebonden taak die 5 diamanten geeft.",
+  "focus_tip_5": "Na Niveau 100 ontgrendel je een quest waarbij je 50 Retro- en 50 Legendarische kisten moet openen vanaf het moment dat je de quest ontvangt. Je kunt gratis kisten verzamelen via de kalender en tijdens een evenement alle evenementkisten kopen.",
+
+  "scrap_title": "Verslopen",
+  "scrap_title2": "Verslopen",
+  "scrap_body": "Bij het verslopen van items is het over het algemeen het beste om op lagere niveaus alleen muntitems te verslopen. Uitzonderingen zijn de Berggorilla (niet beschikbaar in de winkel) en sommige dieren die alleen op zeer hoge niveaus ontgrendelen, zoals de Afrikaanse Buffel of de Argali. Probeer geen diamantenkist te openen tenzij je genoeg sleutels (4) hebt om het benodigde dier te garanderen.",
+
+  "no_scrap_title": "NIET verslopen",
+  "no_scrap_intro": "Items die nodig zijn voor quests en die je in plaats daarvan zou moeten bewaren:",
+  "no_scrap_decos": [
+    "1 Vlakten Lantaarn",
+    "1 Savanne Lantaarn",
+    "1 IJs Lantaarn",
+    "1 Waterspeelplaats",
+    "1 Rozenboog",
+    "4 Roze Rozenstruiken",
+    "5 Struiken (vlakten)",
+    "2 Bos Lantaarns",
+    "2 Stokrozen",
+    "1 Bosfontein",
+    "1 Speelwiel (Leafy Thicket)",
+    "2 Bessenstruik (bos)",
+    "1 Boomstronk (bos)",
+    "10 Roze Hibiscus",
+    "1 Drinkbak (rotsachtige woestijn)",
+    "1 Vuurkoraal (zoutwater)",
+    "1 Wegwijzer",
+    "1 Vlakten Wegwijzer",
+    "1 Bos Wegwijzer",
+    "1 Jungle Wegwijzer",
+    "1 Water Wegwijzer",
+    "3 IJsbankjes"
+  ],
+  "no_scrap_animals_intro": "Quest-diamantdieren (niet aangeboden als level-up-beloningen of questrewards voor niveau 106):",
+  "no_scrap_animals": [
+    "Komodo Dragons",
+    "Aardvarks",
+    "Ocelots",
+    "African Elephants",
+    "Mandrills",
+    "Snowy Owls",
+    "Walruses",
+    "Spotted Skunks",
+    "Fishing Cats",
+    "Sea Otters",
+    "Emperor Penguins",
+    "Harpy Eagles",
+    "Jaguarundis",
+    "Irrawaddy Dolphins (alleen prijswiel)",
+    "Giant Otter Shrew (alleen prijswiel)",
+    "American Black Bears",
+    "Eastern Grey Kangaroos",
+    "Black-Backed Jackals (alleen prijswiel)",
+    "2e Polar Bear",
+    "2e Green Anaconda",
+    "2e Scarlet Macaw",
+    "2e Moon Bear",
+    "2e Tapir",
+    "1e Okapi"
+  ],
+  "no_scrap_wheel_intro": "Dieren die niet aan quests zijn gekoppeld maar wel in het prijswiel zitten en mogelijk nodig zijn voor collecties:",
+  "no_scrap_wheel": [
+    "Lama",
+    "Bandrobbe",
+    "Witkopuil",
+    "Gevlekte Buik Arend-Uil",
+    "Doodshoofdaap",
+    "Indische Reuzeeekhoor"
+  ],
+
+  "bulldozer": {
+    "title": "Sloopkogel",
+    "intro": "De sloopkogel is een gereedschap voor het selecteren van decoraties dat beschikbaar is om te kopen vanaf niveau 25. Het kan worden ontgrendeld voor 50 diamanten of 500.000 munten en heeft energie nodig om te werken. Het gereedschap kan tot 500 decoraties tegelijk selecteren om terug te leggen in het inventaris of in hun bewaarde vorm te verplaatsen over je huidige dierentuinregio.",
+
+    "overview_title": "Overzicht",
+    "overview_body": "Wanneer items terug in het inventaris worden gelegd, behouden ze hun gegroepeerde vorm niet, maar worden ze als afzonderlijke items gestapeld. De sloopkogel kan alleen items oppakken die als decoraties zijn geclassificeerd, zoals planten, standbeelden, toiletten, enz. Hij kan geen vuilnisbakken, paden, gebouwen, verblijven, verblijfsdekoraties, NPC's of terreinelementen oppakken.",
+
+    "event_title": "Seizoenszeven decoraties",
+    "event_body": "Tijdens een seizoenszeven kunnen de evenementdekoraties die valuta genereren pas met de sloopkogel worden geselecteerd nadat het volledige evenement is afgelopen.",
+
+    "energy_title": "Energie",
+    "energy_body": "Energie kan worden verkregen met diamanten, als questrewards, als gratis geschenk van het maandelijkse inlogbeloningspad of met het gelukswiel."
+  },
+  "visitors": {
+    "title": "Bezoekersniveau",
+    "intro": "Het bezoekersniveau is hoogstwaarschijnlijk het belangrijkste aspect van het spel. Het bezoekersniveau van een dierentuin geeft aan hoeveel bezoekers er momenteel naar je dierentuin komen. Hoe hoger het getal, hoe meer bezoekers — wat uiteraard meer munten betekent, die niet alleen aan de ingang maar ook in al je winkels worden verzameld. Je huidige bezoekersniveau wordt weergegeven rechts van je dierentuinniveau linksboven op het scherm. Als je op de bezoekersniveau-indicator tikt, verschijnt er een pop-up met je niveau, de benodigde bezoekerspunten voor het volgende niveau en suggesties voor wat je bezoekers graag in je dierentuin willen zien.",
+
+    "modifiers_title": "Bezoekersniveau-modificatoren",
+    "modifiers_intro": "Er zijn veel factoren die het bezoekersniveau beïnvloeden. In tegenstelling tot het ervaringsniveau is het bezoekersniveau van je dierentuin dynamisch en fluctuerend. Hoewel de meeste effecten positief zijn, zijn er ook negatieve modificatoren die je bezoekersniveau verlagen.",
+
+    "animals_title": "Dieren",
+    "animals_body": "Dieren hebben een grote positieve invloed. Over het algemeen geldt: hoe duurder het dier, hoe meer bezoekerspunten je ontvangt. Er is geen verschil tussen vrouwelijke en mannelijke dieren. Baby-dieren hebben echter een dubbele bezoekerspunten-bonus (deze daalt naar de normale waarde voor volwassenen wanneer de baby na 7 dagen opgroeit). De bezoekerspunten van een dier dalen door ontevredenheid. Dieren zonder voer, zonder voldoende speeltijd of in een vuil verblijf hebben verminderde bezoekerspunten. Voeren, spelen en het verblijf schoonmaken herstelt de bezoekerspunten volledig. Er zijn ook speciale gebouwen en de dierverzorger die dieren automatisch op 100% geluk houden.",
+
+    "decorations_title": "Decoraties",
+    "decorations_intro": "Decoraties zijn je belangrijkste manier om bezoekerspunten toe te voegen en te verhogen. Ze hoeven niet op paden te worden geplaatst. Hoe duurder de decoratie, hoe meer punten er over het algemeen worden toegevoegd (uitzondering: clubwinkeldekoraties kosten meer maar geven in totaal minder bezoekerspunten). Er zijn verschillende soorten decoraties:",
+
+    "plants_title": "Planten",
+    "plants_body": "Planten zijn er in verschillende varianten, maar werken hetzelfde voor het bezoekersniveau. Planten geven voor elk geplaatst object een bonus. Net als dieren moeten ze echter worden onderhouden — planten verwelken uiteindelijk en hun bezoekerspunten dalen. Het water geven van planten herstelt hun volledige puntwaarde. Er is een tuinier voor edelstenen die automatisch een bepaald aantal planten water geeft.",
+
+    "enclosure_deco_title": "Verblijfsdekoraties",
+    "enclosure_deco_body": "Verblijfsdekoraties worden geplaatst binnen dierenverblijven. Ze beïnvloeden het geluk van het dier niet, maar leveren populariteitspunten op voor bezoekers. In tegenstelling tot planten buiten verblijven verwelken verblijfsplantdekoraties niet. Het verblijf moet worden verbonden met een pad zodat de inhoud (dieren en verblijfsdekoraties) bijdraagt aan je populariteitspunten. Niet-verbonden verblijven dragen geen populariteitspunten bij.",
+
+    "object_deco_title": "Objectdekoraties",
+    "object_deco_body": "Dekoraties buiten verblijven omvatten alles van bankjes tot fonteinen, borden en speelplaatsen. Ze hoeven niet te worden onderhouden of verbonden te zijn met een pad om populariteitspunten te leveren.",
+
+    "bathrooms_title": "Toiletten",
+    "bathrooms_body": "Toiletten hoeven niet op paden te worden geplaatst om effect te hebben en hoeven niet te worden onderhouden.",
+
+    "trash_title": "Afval en vuilnisbakken",
+    "trash_body": "Afval wordt in je dierentuin gegooid wanneer er niet genoeg vuilnisbakken zijn die bezoekers op paden kunnen bereiken. Vuilnisbakken geven geen directe positieve bezoekersbonus, maar stellen bezoekers in staat afval daar te deponeren in plaats van het op de paden te gooien. Afval op de paden zorgt ervoor dat bezoekers de dierentuin sneller verlaten, maar beïnvloedt de populariteitspunten niet direct. Er is een vuilnisman voor edelstenen die automatisch een beperkte hoeveelheid afval voor je verzamelt.",
+
+    "npcs_title": "Speciale gasten (NPC's)",
+    "npcs_body": "Speciale gasten (NPC's) lopen op de paden van je dierentuin. Ze nemen geen ruimte in, beïnvloeden het geluk van dieren niet, hoeven niet te worden onderhouden en leveren uitsluitend populariteitspunten op voor bezoekers."
+  },
+  "friends": {
+    "title": "Vrienden",
+    "intro": "Spelers kunnen beloningen verdienen van twee verschillende soorten vrienden: geworven vrienden en speelvrienden. Geworven vrienden zijn uitgenodigde gebruikers die Zoo 2 nog nooit hebben gespeeld, terwijl speelvrienden bestaande spelers zijn wiens accounts aan het jouwe kunnen worden gekoppeld.",
+
+    "recruited_title": "Geworven vrienden",
+    "recruited_body": "Je kunt beloningen verdienen voor het werven van nieuwe spelers in Zoo 2 met je persoonlijke uitnodigingslink. Klik op de roze \"Uitnodigen\"-knop in je vrienden-werven-venster en stuur de link naar nieuwe spelers. De nieuwe speler moet je link gebruiken om het spel te downloaden en tot 5 doelstellingen te voltooien zodat jij vriendschapsmunten verdient. Let op: deze functie is niet beschikbaar voor Steam- of Epic Games-spelers.",
+
+    "objectives_title": "Doelstellingen voor geworven vrienden",
+    "objective_level": "Niveau 10 bereiken",
+    "objective_animals": "10 dieren in totaal in de dierentuin hebben",
+    "objective_diamonds": "Diamanten kopen",
+    "objective_academy": "Academie uitbreiden",
+    "objective_recruit": "Een andere vriend werven",
+
+    "objectives_note": "Elke voltooide doelstelling van een geworven vriend geeft je 1 vriendschapsmunt. Als een geworven vriend dezelfde doelstelling tweemaal bereikt, zijn er geen extra munten.",
+
+    "rewards_title": "Beloningen voor geworven vrienden",
+
+    "ingame_body": "Spelers kunnen tot 16 speelvrienden hebben. Omdat vrienden bepaalde beloningen delen, is het erg voordelig om actieve speelvrienden te hebben. Let op: als onderdeel van een fair-play-regel is het in strijd met de gebruiksvoorwaarden van Upjers om speelvrienden te hebben die dezelfde internetverbinding gebruiken.",
+
+    "adding_title": "Vrienden toevoegen",
+    "adding_body": "Om nieuwe speelvrienden toe te voegen, moet je een vriendschapsverzoek accepteren of er een sturen naar een bestaande speler. Tik op het vriendenmenu-pictogram en selecteer een vrij vriendschapsslot om 12 voorgestelde spelers op vergelijkbaar niveau te zien. Om een specifieke speler toe te voegen, gebruik je het zoekgereedschap en voer je diens support-ID in.",
+
+    "removing_title": "Vrienden verwijderen",
+    "removing_body": "Om een vriendschapsslot vrij te maken, selecteer je een vriend en tik je op de prullenbak in zijn informatiegebied. Het slot wordt 24 uur geblokkeerd voordat je opnieuw kunt uitnodigen of uitnodigingen kunt accepteren. 16 actieve vrienden krijgen en houden is moeilijk en spelers moeten vaak terugvallen op andere manieren, zoals sociale netwerken of forums.",
+
+    "zoo_details_title": "Zoo-details van een vriend",
+    "zoo_details_body": "Als je op een vriend tikt, zie je informatie over zijn dierentuinvoortgang: behaalde dierentuintitels, aantal parkuitbreidingen, aantal verschillende diersoorten, aantal dieren op niveau 10 of hoger, aantal prestaties en het aantal geplaatste baby-dieren die momenteel opgroeien in de hoofddierentuin.",
+
+    "helping_title": "Vrienden helpen",
+    "helping_body": "Helpen vereist een bezoek aan de dierentuin van je vriend. Tik op het hart in de vriendenlijst of de help-een-vriend-knop. Helpen geeft beiden een vriendschapshartpunt plus XP. Per geholpen vriend ontvang je XP gelijk aan tienmaal je huidige spelerniveau. Je kunt op de \"spring naar\"-sneltoetsknop onderaan je vriendenhulpspel klikken om de volgende kraai, het volgende kind of het volgende dier direct te vinden. Gebruik sociale media om actieve dagelijkse helpers te vinden en meer vriendschapskisten te verdienen. Ze hebben alleen je support-ID nodig (te vinden in instellingen). App-gebruikers kunnen ook een advertentie bekijken of een diamant betalen om een vriend te helpen in plaats van het minispel te spelen.",
+
+    "minigames_title": "Help-minispelen",
+    "minigame_crows": "Kraaien verjagen: 5 kraaien bevinden zich in willekeurige verblijven. Tik elke kraai 3 keer aan om ze te verjagen.",
+    "minigame_children": "Kinderen troosten: 5 huilende kinderen zijn willekeurig op paden geplaatst. Geef elk kind een ballon om het te troosten.",
+    "minigame_animals": "Dieren vangen: 10 dieren rennen willekeurig over de dierentuinpaden. Zweep het net over elk van hen.",
+
+    "skip_title": "Minispelen overslaan",
+    "skip_body": "Je kunt een of alle vrienden onmiddellijk helpen door diamanten te betalen. \"Hulp overslaan\" kost 1 diamant per speler. De knop \"Allen helpen\" kost 5 diamanten per resterende ongeholpen speler. App-gebruikers kunnen ook een advertentie bekijken om een vriend te helpen (limiet 20 advertenties per 24 uur).",
+
+    "messaging_title": "Vrienden berichten",
+    "messaging_body": "Het spel biedt een privéchatbox voor het schrijven van berichten aan speelvrienden. Tik op de envelop naast je vriend. Wanneer er een nieuw bericht binnenkomt, verschijnt er een melding naast het vriendenpictogram. De envelop wisselt van grijs naar geel bij ongelezen berichten. Verzonden berichten kunnen niet worden verwijderd of bewerkt.",
+
+    "levelup_title": "Level-up-geschenken",
+    "levelup_body": "Wanneer je een niveau omhoog gaat, ontvangen al je speelvrienden ook het level-up-geschenk dat je kiest. Je ontvangt ook de level-up-geschenken van je vrienden. Je kiest een puzzelstuk uit een willekeurige set van 3.",
+
+    "chests_title": "Vriendschapskisten",
+    "chests_body": "Elke keer dat je een vriend helpt of door hem geholpen wordt, ontvang je een vriendschapspunt. Elke 10 punten belonen je met een vriendschapskist, die puzzelstukken bevat voor decoraties, verblijven en verblijfsuitrusting plus exclusieve vriendschapsdieren. Het maximum is 32 punten per dag met 16 actieve vrienden (3 kisten per dag). De opslaglimiet is 5 kisten.",
+
+    "troubleshooting_title": "Probleemoplossing",
+    "troubleshooting_body": "Als je spel crasht bij het helpen van vrienden zonder foutmelding, kan je apparaat te weinig RAM hebben. Het laden van grote, volledig geanimeerde dierentuinen vereist aanzienlijk geheugen. Probeer de volgende oplossingen:",
+
+    "fix_device": "Apparaat wisselen: Probeer vrienden te helpen op een apparaat met meer RAM, zoals een laptop of desktopcomputer.",
+    "fix_friends": "Vrienden wisselen: Verwijder vrienden met zeer grote dierentuinen (boven niveau 60) en vervang ze door spelers met een lager niveau en kleinere dierentuinen die minder RAM vereisen.",
+    "fix_settings": "Spelinstellingen aanpassen: Activeer \"Verminderde animaties\", deactiveer \"Uitgebreid inzoomen\" of activeer \"Framerate beperken\" in het tweede instellingentabblad om het RAM-gebruik te verminderen."
+  },
+  "terraineditor": {
+    "title": "Terreinbewerker",
+    "intro": "De terreinbewerker is een bodembewerkergereedschap dat het algemene landschap (de grond) van je dierentuinregio's buiten verblijven verandert. Het kan worden ontgrendeld vanaf spelerniveau 25 voor een eenmalige vergoeding van 500.000 munten of 50 diamanten.",
+
+    "overview_title": "Overzicht",
+    "overview_body": "Om de terreinbewerker te bedienen, heb je energie nodig, die je van het gelukswiel of soms van de inlogbeloningskalender kunt ontvangen. Je kunt ook energie kopen voor diamanten. Hoewel de editor niet verplicht is voor spelvoortgang, biedt een introductiequest een kleine beloning. Spelers op een hoog niveau hebben dit gereedschap nodig voor de burgemeestersquest \"Landschapsarchitect-dierentuin\", die wordt ontgrendeld vanaf spelerniveau 110.",
+
+    "access_title": "Toegang tot de terreinbewerker",
+    "access_body": "De terreinbewerker wordt geopend door op het penseel-pictogram aan de linkerkant van de inventaris-zijbalk te klikken. Er zijn twee landschapswijzigingsfuncties: de terreinbewerker (voor buiten verblijven) en de verblijfsbodemeditor (voor binnen verblijven).",
+
+    "visuals_title": "Terreinvisualisaties",
+    "visuals_body": "Elk terreintype is ontworpen voor specifieke biotopen of thema's: Sneeuw past bij ijs-biotopen, zand bij savannegebieden, steen bij bergbiotopen, aarde biedt een natuurlijke uitstraling, herfstbladeren passen bij seizoens- of vlaktenbiotopen, water creëert natuurlijke vijvers en bos biedt een bosbodembekledeing."
+  },
+  "video": {
+    "title": "Video-advertenties",
+    "intro": "Zoo 2 biedt twee soorten video-advertenties voor mobiele app-gebruikers: billboardadvertenties die diamanten verdienen, en bonusaanbodadvertenties die verschillende bonussen, kortingen of timerverlagingen bieden. Browseradvertenties zijn slechts in beperkte regio's beschikbaar.",
+
+    "billboard_title": "Billboardadvertenties",
+    "billboard_body": "Een billboard links van de hoofdingang stelt sommige platforms in staat korte videoadvertenties te bekijken in ruil voor diamanten. Het bekijken van 10 advertenties genereert 1 diamant bij een maximale beschikbaarheid van 20 advertenties in een periode van 24 uur. De beschikbaarheid van advertenties kan worden beperkt door regio, platform en andere factoren.",
+
+    "redeeming_title": "Diamanten inwisselen",
+    "redeeming_body": "Je kunt diamanten inwisselen zodra je 10 advertenties hebt bereikt. Als je echter 1.000 advertenties spaart voordat je inwisselt, geeft het spel je een bonusdier van het 100-diamantenpakket. 2.000+ advertenties verdienen een paar Premium-dieren bij je inlossing van 200 diamanten. Het inwisselen van 10.000+ advertenties geeft 1.000 diamanten en een enkel VIP-dier of een andere huidige VIP-aanbodkeuze. Dit bonusdier-feature is niet gegarandeerd door Upjers, en vroegtijdige inlossingen kunnen niet worden teruggedraaid.",
+
+    "availability_title": "Advertentiebeschikbaarheid",
+    "availability_body": "Billboardadvertenties zijn beperkt tot 20 per periode van 24 uur. Elke advertentie start zijn eigen 24-uurs timer. Zodra de daglimiet is bereikt, geeft een timer aan wanneer er meer advertenties beschikbaar zijn. Apparaten die de app van de Google Play Store kunnen downloaden, zouden over het algemeen advertenties moeten aanbieden.",
+
+    "age_title": "Leeftijdsverificatie",
+    "age_body": "Het spel vraagt naar de leeftijd van de speler, met betrekking tot privacybeleid voor reclame. Het invoeren van een leeftijd van 12 of jonger vergrendelt het spel op het apparaat met de melding dat het spel niet voor kinderen is ontworpen. Het opnieuw installeren van het spel zou de vraag opnieuw moeten stellen.",
+
+    "tips_title": "Tips voor het ontgrendelen van advertentiebeschikbaarheid",
+    "tips_intro": "De beschikbaarheid van advertenties is het vaakst gerelateerd aan de advertentietracerings-identiteit. Belangrijk: Momenteel zijn billboardadvertenties gekoppeld aan de instelling voor bonusaanbodadvertenties — zorg ervoor dat je \"Geen videoadvertenties tonen\" verwijdert in de instellingen om alle advertentiefuncties te activeren.",
+    "tip_delay": "VERTRAGING: Wacht 5 seconden tussen advertenties voordat je probeert een andere te bekijken.",
+    "tip_restart": "OPNIEUW STARTEN: Soms verhoogt het eenvoudig herstarten van het spel de advertentiebeschikbaarheid.",
+    "tip_internet": "INTERNET WISSELEN: Probeer een andere internetverbinding of mobiele data te gebruiken om te zien of advertenties beschikbaar worden.",
+    "tip_device": "APPARAAT WISSELEN: Probeer advertenties te bekijken op een ander apparaat dat is gekoppeld aan je support-ID.",
+    "tip_tracking": "TRACKING RESETTEN: Voor Android: Google Ads-ID resetten. Voor iOS: uitschakelen en inschakelen van tracking.",
+
+    "ios_tracking_title": "iOS: Tracking toestaan",
+    "ios_tracking_body": "Ga naar Instellingen > Privacy & Beveiliging > Tracking. Schakel \"Apps toestaan tracking aan te vragen\" in en schakel vervolgens de app \"Zoo 2\" in. Start het spel opnieuw. Als je dit voor het eerst doet na herinstallatie, klik dan op de groene \"Activeren\"-knop bij het klikken om advertenties te bekijken.",
+
+    "ios_reset_title": "iOS: Tracking resetten",
+    "ios_reset_body": "Ga naar Instellingen > Privacy & Beveiliging > Tracking. Schakel \"Apps toestaan tracking aan te vragen\" uit en bevestig \"Apps vragen te stoppen met tracken\". Schakel het dan opnieuw in en schakel ook de app \"Zoo 2\" in. Start het spel opnieuw. Mogelijk moet je dit elke keer herhalen wanneer advertenties niet meer beschikbaar zijn.",
+
+    "android_reset_title": "Android: Google-advertentie-ID resetten",
+    "android_reset_body": "Ga naar Instellingen > Google > Advertenties. Tik op \"Advertentie-ID resetten\" en vervolgens OK. Start het spel opnieuw. Mogelijk moet je dit elke keer herhalen wanneer advertenties niet meer beschikbaar zijn.",
+
+    "bonus_title": "Bonusaanbodadvertenties",
+    "bonus_body": "Voor mobiele app-platforms kunnen spelers Video Bonusaanboden activeren in de spelinstellingen door het vinkje bij \"Geen videoadvertenties tonen\" te verwijderen. Belangrijk: Als je op \"Geen videoadvertenties tonen\" klikt bij het verzamelen van munten bij kassa's, worden alle bonusadvertenties opnieuw uitgeschakeld. Bonusaanboden hebben hun eigen limiet van tot 20 advertenties per 24 uur.",
+
+    "col_type": "Type",
+    "col_offer": "Aanbieding",
+    "col_limit": "Limiet",
+    "col_details": "Details",
+
+    "bonus_notes_title": "Opmerkingen over bonussen",
+    "xp_bonus_title": "10% XP-bonus",
+    "xp_bonus_body": "Deze functie ontgrendelt 24 uur na de vorige activering. Momenteel koppelt een configuratieprobleem deze bonus aan de billboardadvertentietimer, waardoor sommige spelers mogelijk moeten wachten tot hun billboardafteltimer afloopt. Het probleem zal in een toekomstige update worden verholpen.",
+    "xp_sources_title": "XP-bronnen",
+    "xp_sources_body": "Verblijven schoonmaken, met dieren spelen, dieren voeren, quests voltooien, nieuwe items of dieren plaatsen, dieren vrijlaten, vrienden helpen, planten water geven, afval verzamelen, mislukte fok, baby's laten opgroeien of XP van medewerkers verzamelen.",
+    "fertility_title": "Vruchtbaarheidsbonus",
+    "fertility_body": "Deze fokboost kan alleen worden toegepast op actieve fokpogingen. Zorg ervoor dat je genoeg tijd hebt om de video volledig te bekijken voordat het fokken is voltooid, anders wordt de bonus niet toegepast en wordt de advertentie niet meegeteld voor je limiet.",
+    "video_chests_title": "Videokisten",
+    "video_chests_body": "Deze functie ontgrendelt 24 uur na de vorige activering. Je moet ook nog genoeg van je 20-advertentie bonuslimiet over hebben na de 24-uurs wachttijd.",
+
+    "limits_title": "Advertentielimieten",
+    "limits_body": "De limieten voor bonusaanbodadvertenties zijn gescheiden van je billboardadvertentielimiet. Binnen een periode van 24 uur kun je tot 20 bonusaanbodadvertenties bekijken. Elke advertentie start zijn eigen 24-uurs timer. Als je een advertentie niet afmaakt, wordt de bonus niet toegepast en wordt de advertentie niet meegeteld voor je limiet."
+  },
+  "calendar": {
+    "title": "Kalender",
+    "intro": "Log elke dag in om dagelijkse beloningen te verzamelen. Log 25 dagen in een maand in om twee speciale puzzelstukdieren te ontvangen. Op de dagen 26–31 zijn er elk 1–2 diamanten. In december vervangt de adventskalender de dagelijkse inlogbeloningen.",
+
+    "how_it_works_title": "Hoe het werkt",
+    "how_it_works_body": "Elke dag dat je het spel opent, verzamel je een dagelijkse inlogbeloning. De beloningen doorlopen een maandelijks pad. Als je 25 dagen per maand inlogt, ontvang je beide puzzelstukdieren voor die maand. Op de dagen 26 tot 31 zijn er bonusdiamanten. Het beloningspad reset aan het begin van een nieuwe maand. Elke maand zijn er twee speciale dieren (die als puzzelstukken worden verdiend over 25 inlogdagen) en bonuskisten die onderweg worden gegeven.",
+
+    "advent_title": "December & adventskalender",
+    "advent_body": "Elke december vervangt de adventskalender het dagelijkse inlogbeloningspad. Open elke dag een nieuwe deur om speciale beloningen te verzamelen. Gemiste deuren kunnen tot 7 januari worden ontgrendeld voor 3 diamanten per stuk. In december tik je op de kalenderballon in het spel om de deur van de dag te vinden. Elke deur is slechts 24 uur open voordat hij sluit. Je hebt tot 7 januari van het volgende jaar de tijd om gemiste deuren te ontgrendelen voor 3 diamanten per deur."
+  }
+}

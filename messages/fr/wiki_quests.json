@@ -1,0 +1,41 @@
+{
+  "title": "Quêtes",
+  "intro": "Les quêtes sont des tâches et missions assignées à votre zoo qui vous récompensent avec des pièces, des diamants, de l'XP, des animaux, des décorations et d'autres objets précieux. Il existe de nombreux types de quêtes dans Zoo 2: Animal Park, allant des tutoriels pour débutants aux longues chaînes de trame principale et aux défis spécifiques à chaque région.",
+
+  "types_title": "Types de quêtes",
+  "types_body": "Zoo 2 propose plusieurs catégories de quêtes. Comprendre les différents types vous aide à prioriser les quêtes sur lesquelles vous concentrer.",
+
+  "tutorial_title": "Quêtes tutoriels",
+  "tutorial_body": "Les quêtes tutoriels initient les nouveaux joueurs aux mécanismes du jeu. Elles vous guident pour placer vos premiers animaux, construire des enclos, collecter des pièces et interagir avec les visiteurs. Ces quêtes sont accomplies tôt dans le jeu et ne peuvent pas être ignorées.",
+
+  "level_title": "Quêtes de trame principale déclenchées par le niveau",
+  "level_body": "À mesure que vous montez de niveau, de nouvelles chaînes de quêtes de trame principale deviennent disponibles. Ces quêtes sont regroupées par tranche de niveaux : Niveaux 1–25, Niveaux 26–50, Niveaux 51–75, Niveaux 76–100 et Niveaux 101+. Chaque groupe introduit de nouveaux personnages, régions et fonctionnalités de jeu. L'accomplissement des quêtes de trame principale est l'un des principaux moyens de progresser dans le jeu.",
+
+  "chain_title": "Quêtes en chaîne",
+  "chain_body": "Les quêtes en chaîne sont des séquences de quêtes en plusieurs étapes où l'accomplissement d'une quête débloque la suivante dans la série. Elles impliquent souvent de reproduire des animaux spécifiques, d'atteindre certains jalons de population ou de construire des structures particulières. Certaines quêtes en chaîne comportent de nombreuses étapes et peuvent prendre un temps considérable à accomplir.",
+
+  "feature_title": "Quêtes de fonctionnalités",
+  "feature_body": "Les quêtes de fonctionnalités introduisent ou étendent des fonctionnalités spécifiques du jeu telles que le Terrarium, l'Aquarium, le Noctarium, la Volière et d'autres régions secondaires. Ces quêtes vous guident pour déverrouiller et configurer chaque fonctionnalité pour la première fois.",
+
+  "region_title": "Quêtes de région",
+  "region_body": "Chacune des 10 régions de Zoo 2 dispose de son propre ensemble de quêtes spécifiques à la région. Les quêtes de région impliquent généralement de peupler votre région avec des animaux, de briser des obstacles de terrain, de construire des bâtiments et d'atteindre des jalons de reproduction dans cette région.",
+
+  "misc_title": "Quêtes diverses",
+  "misc_body": "Les quêtes diverses couvrent une grande variété de tâches ponctuelles qui ne rentrent pas dans les autres catégories. Celles-ci peuvent inclure des quêtes d'événements saisonniers, des défis spéciaux à durée limitée et des objectifs de jalons communautaires.",
+
+  "rewards_title": "Récompenses de quêtes",
+  "rewards_body": "Les récompenses de quêtes varient selon le type et la difficulté de la quête. Les récompenses courantes comprennent des pièces, des diamants, de l'XP, des animaux, des décorations, des pièces de puzzle et des objets spéciaux. Certaines quêtes récompensent des animaux ou décorations uniques qui ne peuvent pas être obtenus autrement. Les diamants sont parfois attribués directement ou lors de l'accomplissement de jalons de quêtes.",
+
+  "tips_title": "Conseils pour les quêtes",
+  "tips_title_retroactive": "Accomplissement rétroactif",
+  "tips_body_retroactive": "De nombreuses quêtes sont rétroactives, ce qui signifie que si vous avez déjà rempli les conditions avant de recevoir la quête, elle se complètera immédiatement ou avec un effort minimal supplémentaire. C'est courant pour les quêtes qui nécessitent de posséder un certain animal ou d'atteindre un certain niveau.",
+  "tips_title_timelimited": "Quêtes à durée limitée",
+  "tips_body_timelimited": "Certaines quêtes ne sont disponibles que pour une durée limitée, souvent liées à des événements saisonniers ou à des promotions spéciales. Vérifiez régulièrement votre journal de quêtes pour vous assurer de ne pas manquer les objectifs limités dans le temps.",
+  "tips_title_diamonds": "Coûts en diamants",
+  "tips_body_diamonds": "Certaines quêtes nécessitent de dépenser des diamants pour être accomplies, comme déverrouiller une nouvelle région ou acheter un bâtiment spécifique. Examinez les conditions avant d'accepter une quête pour planifier votre dépense de diamants en conséquence.",
+  "tips_title_puzzles": "Pièces de puzzle",
+  "tips_body_puzzles": "Certaines quêtes récompensent des pièces de puzzle utilisées pour débloquer des animaux ou des décorations spéciaux. Collectez le nombre requis de pièces de puzzle pour assembler l'objet récompense.",
+
+  "hide_quests_title": "Masquer les quêtes",
+  "hide_quests_body": "Appuyez sur Grand-père en haut à gauche de l'écran. Sélectionnez l'icône de livre pour voir les quêtes actives et terminées. Faites défiler jusqu'à la quête incomplète que vous souhaitez masquer. Désactivez la case à cocher en bas à droite pour masquer la quête."
+}

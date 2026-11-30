@@ -1,0 +1,34 @@
+{
+  "overview_title": "Invités spéciaux",
+  "overview_unit": "PNJ",
+  "search_placeholder": "Rechercher par nom…",
+  "name": "Nom",
+  "identifier": "Identifiant",
+  "optainedFrom": "Obtenu via",
+  "popularity": "Popularité",
+  "emptyState": {
+    "title": "Aucun PNJ trouvé."
+  },
+  "inventory": {
+    "title": "Mes invités spéciaux"
+  },
+  "form": {
+    "basic_info": "Informations générales",
+    "translations": "Traductions",
+    "language": "Langue",
+    "description": "Description",
+    "create_npc": "Ajouter un PNJ",
+    "edit_npc": "Modifier le PNJ",
+    "save_npc": "Enregistrer le PNJ",
+    "messages": {
+      "requiredIdentifier": "Veuillez saisir un identifiant.",
+      "requiredOptainedFrom": "Veuillez indiquer comment le PNJ est obtenu.",
+      "requiredPopularity": "Veuillez saisir une valeur de popularité valide.",
+      "createSuccess": "PNJ créé avec succès.",
+      "editSuccess": "PNJ enregistré avec succès.",
+      "deleteSuccess": "PNJ supprimé avec succès.",
+      "deleteTitle": "Supprimer le PNJ ?",
+      "confirmDelete": "Ce PNJ sera définitivement supprimé."
+    }
+  }
+}

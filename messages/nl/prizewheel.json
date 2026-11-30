@@ -1,0 +1,29 @@
+{
+  "title": "Prijzenwiel",
+  "intro": "Het Prijzenwiel is een speciaal functiegebouw waarmee je aan een wiel kunt draaien om verschillende in-spelbeloningen te winnen. Het vrijkomt op spelerniveau 7,5 en kan herhaaldelijk worden gedraaid — elke draai voegt tijd toe aan de resettimer.",
+
+  "how_it_works_title": "Hoe het werkt",
+  "how_it_works_body": "Elke draai van het Prijzenwiel voegt 2 minuten toe aan de resettimer, tot een maximum van 24 uur. Zodra de timer afloopt, wordt het wiel gereset en kun je opnieuw gratis draaien. Je kunt de timer vroeg resetten door diamanten uit te geven — de minimale resetkosten zijn 10 diamanten wanneer er 59 minuten of minder op de timer staan.",
+
+  "rewards_title": "Beloningen",
+  "rewards_body": "Het Prijzenwiel kan een verscheidenheid aan prijzen geven, waaronder muntenkistpuzzelstukken, tickets, energie en munten. Speciale exclusieve dieren en decoraties zijn ook beschikbaar als zeldzame prijzen op het wiel.",
+
+  "rewards_list_title": "Veelvoorkomende Prijzenwiel Beloningen",
+  "reward_coin_chest": "Muntenkist puzzelstukken",
+  "reward_tickets": "100 Tickets",
+  "reward_energy": "500 Energie",
+  "reward_coins_small": "100 Munten",
+  "reward_coins_large": "500 Munten",
+  "reward_exclusive": "Exclusieve dieren en decoraties (zeldzaam)",
+
+  "timer_title": "Aantal draaien & Timer overzicht",
+  "timer_body": "Elke draai voegt precies 2 minuten toe aan de timer. De onderstaande tabel laat zien hoeveel draaien het ongeveer kost om verschillende timerduren te bereiken en de totaal toegevoegde tijd. Dit kan je helpen plannen hoeveel draaien je wilt doen voordat je de timer laat aftellen.",
+  "timer_col_spins": "Draaien",
+  "timer_col_timer": "Toegevoegde timer",
+
+  "reset_title": "Kosten vroegtijdig resetten",
+  "reset_body": "Als je niet wilt wachten tot de timer afloopt, kun je diamanten betalen om vroeg te resetten. De kosten zijn afhankelijk van hoeveel tijd er nog over is: het minimum is 10 diamanten wanneer er 59 minuten of minder over zijn. Vroeg resetten wordt over het algemeen niet aangeraden tenzij je dicht bij de minimale kostendrempel zit.",
+
+  "tips_title": "Tips",
+  "tips_body": "Draai totdat je een comfortabele timerduur bereikt, laat hem dan op natuurlijke wijze aftellen om het uitgeven van diamanten te vermijden. Het Prijzenwiel is een van de weinige bronnen van Tickets in het spel, waardoor het de moeite waard is regelmatig te draaien. Exclusieve dieren op het wiel wisselen periodiek, dus kom terug als je op zoek bent naar een specifieke prijs."
+}

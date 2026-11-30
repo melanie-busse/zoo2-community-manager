@@ -1,0 +1,34 @@
+{
+  "overview_title": "Særlige gæster",
+  "overview_unit": "NPC'er",
+  "search_placeholder": "Søg efter navn…",
+  "name": "Navn",
+  "identifier": "Betegnelse",
+  "optainedFrom": "Fås fra",
+  "popularity": "Popularitet",
+  "emptyState": {
+    "title": "Ingen NPC'er fundet."
+  },
+  "inventory": {
+    "title": "Mine særlige gæster"
+  },
+  "form": {
+    "basic_info": "Generelle oplysninger",
+    "translations": "Oversættelser",
+    "language": "Sprog",
+    "description": "Beskrivelse",
+    "create_npc": "Tilføj NPC",
+    "edit_npc": "Rediger NPC",
+    "save_npc": "Gem NPC",
+    "messages": {
+      "requiredIdentifier": "Indtast venligst en betegnelse.",
+      "requiredOptainedFrom": "Angiv venligst, hvordan NPC'en fås.",
+      "requiredPopularity": "Indtast venligst en gyldig popularitetsværdi.",
+      "createSuccess": "NPC oprettet.",
+      "editSuccess": "NPC gemt.",
+      "deleteSuccess": "NPC slettet.",
+      "deleteTitle": "Slet NPC?",
+      "confirmDelete": "Denne NPC slettes permanent."
+    }
+  }
+}

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
@@ -32,7 +31,7 @@ export default function AnimalDetailContent({}) {
   if (!animal) {
     return <div>{tCommon("not_found")}</div>;
   }
-  console.log("animal", animal);
+
   const translation = animal.animaltext?.[0];
   const displayDescription = translation?.animalDescription;
 

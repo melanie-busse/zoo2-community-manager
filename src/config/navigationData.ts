@@ -1,15 +1,16 @@
-interface SubMenuItem {
+export interface SubMenuItem {
   labelKey: string;
-  href: string;
+  href?: string;
   requiresAuth?: boolean;
   minimumRole?: "Visitor" | "Member" | "Employee" | "Director" | "Admin";
+  subMenu?: SubMenuItem[]; // Optional: 3. Ebene
 }
 
-interface NavItem {
+export interface NavItem {
   id: string;
   labelKey: string;
-  href?: string; // Für einfache Links wie "Home"
-  basePath?: string; // Für Dropdowns, um den "Aktiv"-Status zu prüfen
+  href?: string;
+  basePath?: string;
   requiresAuth?: boolean;
   minimumRole?: "Visitor" | "Member" | "Employee" | "Director" | "Admin";
   subMenu?: SubMenuItem[];
@@ -28,86 +29,145 @@ export const navConfig: NavItem[] = [
     requiresAuth: false,
     subMenu: [
       { labelKey: "statistic", href: "/zoo/statistic", requiresAuth: false },
-      { labelKey: "biomes", href: "/zoo/biomes", requiresAuth: false },
+
       {
-        labelKey: "biome_create",
-        href: "/zoo/biomes/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "biomes",
+        subMenu: [
+          { labelKey: "biomes_overview", href: "/zoo/biomes" },
+          {
+            labelKey: "biome_create",
+            href: "/zoo/biomes/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+          { labelKey: "games", href: "/zoo/games", requiresAuth: false },
+          {
+            labelKey: "game_create",
+            href: "/zoo/games/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+          { labelKey: "decorations", href: "/zoo/decorations", requiresAuth: false },
+          {
+            labelKey: "decoration_create",
+            href: "/zoo/decorations/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
-      { labelKey: "regions", href: "/zoo/regions", requiresAuth: false },
+
       {
-        labelKey: "region_create",
-        href: "/zoo/regions/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "regions",
+        subMenu: [
+          { labelKey: "region_overview", href: "/zoo/regions", requiresAuth: false },
+          {
+            labelKey: "region_create",
+            href: "/zoo/regions/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+          { labelKey: "terrains", href: "/zoo/terrains", requiresAuth: false },
+          {
+            labelKey: "terrain_create",
+            href: "/zoo/terrains/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+          { labelKey: "shops", href: "/zoo/shops", requiresAuth: false },
+          {
+            labelKey: "shop_create",
+            href: "/zoo/shops/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
-      { labelKey: "terrains", href: "/zoo/terrains", requiresAuth: false },
       {
-        labelKey: "terrain_create",
-        href: "/zoo/terrains/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "origins",
+        subMenu: [
+          { labelKey: "origin_overview", href: "/zoo/origins", requiresAuth: false },
+          {
+            labelKey: "origin_create",
+            href: "/zoo/origins/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
-      { labelKey: "games", href: "/zoo/games", requiresAuth: false },
       {
-        labelKey: "game_create",
-        href: "/zoo/games/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "npcs",
+        subMenu: [
+          { labelKey: "npc_overview", href: "/zoo/npcs", requiresAuth: false },
+          {
+            labelKey: "npc_create",
+            href: "/zoo/npcs/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
-      { labelKey: "decorations", href: "/zoo/decorations", requiresAuth: false },
-      {
-        labelKey: "decoration_create",
-        href: "/zoo/decorations/create",
-        requiresAuth: true,
-        minimumRole: "Director",
-      },
-      { labelKey: "origins", href: "/zoo/origins", requiresAuth: false },
-      {
-        labelKey: "origin_create",
-        href: "/zoo/origins/create",
-        requiresAuth: true,
-        minimumRole: "Director",
-      },
-      { labelKey: "shops", href: "/zoo/shops", requiresAuth: false },
-      {
-        labelKey: "shop_create",
-        href: "/zoo/shops/create",
-        requiresAuth: true,
-        minimumRole: "Director",
-      },
-    ],
-  },
+    ], // <-- HIER FEHLTE DAS SCHLIESSEN VON zoo.subMenu
+  }, // <-- HIER FEHLTE DAS SCHLIESSEN DES zoo-OBJEKTS
   {
     id: "animals",
     labelKey: "animals",
     basePath: "/animals",
     subMenu: [
-      { labelKey: "animal_overview", href: "/animals" },
       {
-        labelKey: "animal_create",
-        href: "/animals/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "animals",
+        subMenu: [
+          { labelKey: "animal_overview", href: "/animals" },
+          {
+            labelKey: "animal_create",
+            href: "/animals/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
-      { labelKey: "specialcoats_overview", href: "/specialcoats" },
       {
-        labelKey: "specialcoats_create",
-        href: "/specialcoats/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "specialcoats",
+        subMenu: [
+          { labelKey: "specialcoats_overview", href: "/specialcoats" },
+          {
+            labelKey: "specialcoats_create",
+            href: "/specialcoats/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
       {
         labelKey: "collections",
-        href: "/animals/collections",
-        requiresAuth: false,
+        subMenu: [
+          { labelKey: "collections_overview", href: "/animals/collections" },
+          {
+            labelKey: "collection_create",
+            href: "/animals/collections/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
       {
-        labelKey: "collection_create",
-        href: "/animals/collections/create",
-        requiresAuth: true,
-        minimumRole: "Director",
+        labelKey: "premium_vip_animals",
+        subMenu: [
+          { labelKey: "premium_animals", href: "/animals/premium-animals", requiresAuth: false },
+          {
+            labelKey: "premium_animals_create",
+            href: "/animals/premium-animals/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+          { labelKey: "vip_animals", href: "/animals/vip-animals", requiresAuth: false },
+          {
+            labelKey: "vip_animals_create",
+            href: "/animals/vip-animals/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
       },
       { labelKey: "import-animals", href: "/admin/import-animals", requiresAuth: true },
     ],
@@ -178,6 +238,11 @@ export const navConfig: NavItem[] = [
         href: "/zooInventory/biomes",
         requiresAuth: true,
       },
+      {
+        labelKey: "inventory_npcs",
+        href: "/zooInventory/npcs",
+        requiresAuth: true,
+      },
     ],
   },
 
@@ -189,6 +254,37 @@ export const navConfig: NavItem[] = [
     subMenu: [
       { labelKey: "levelup", href: "/game/levelup", requiresAuth: false },
       { labelKey: "mayor_quests", href: "/game/mayor-quests", requiresAuth: false },
+      {
+        labelKey: "chests",
+        subMenu: [
+          { labelKey: "chests_overview", href: "/game/chests", requiresAuth: false },
+          {
+            labelKey: "chests_create",
+            href: "/game/chests/create",
+            requiresAuth: true,
+            minimumRole: "Director",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "wiki",
+    labelKey: "wiki",
+    basePath: "/wiki",
+    requiresAuth: false,
+    subMenu: [
+      { labelKey: "wiki_game", href: "/wiki/game", requiresAuth: false },
+      { labelKey: "wiki_animal", href: "/wiki/animal", requiresAuth: false },
+      { labelKey: "wiki_club", href: "/wiki/club", requiresAuth: false },
+      { labelKey: "wiki_contest", href: "/wiki/contest", requiresAuth: false },
+      { labelKey: "wiki_currency", href: "/wiki/currency", requiresAuth: false },
+      { labelKey: "wiki_chests", href: "/wiki/chests", requiresAuth: false },
+      { labelKey: "wiki_quests", href: "/wiki/quests", requiresAuth: false },
+      { labelKey: "wiki_academy", href: "/wiki/academy", requiresAuth: false },
+
+      { labelKey: "wiki_conservation_week", href: "/wiki/conservation-week", requiresAuth: false },
+      { labelKey: "wiki_season_pass", href: "/wiki/season-pass", requiresAuth: false },
     ],
   },
 ];

@@ -23,6 +23,20 @@ const namespaces = [
   "shop",
   "levelup",
   "mayorquest",
+  "wiki_contest",
+  "wiki_academy",
+  "wiki_game",
+  "wiki_club",
+  "wiki_animal",
+  "wiki_chests",
+  "wiki_conservation",
+  "wiki_currency",
+  "wiki_quests",
+  "wiki_seasonpass",
+  "wikicollections",
+  "chestBoosts",
+  "animals_bonus",
+  "npc",
 ] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {

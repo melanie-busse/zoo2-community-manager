@@ -1,0 +1,34 @@
+{
+  "overview_title": "Speciale gasten",
+  "overview_unit": "NPC's",
+  "search_placeholder": "Zoeken op naam…",
+  "name": "Naam",
+  "identifier": "Aanduiding",
+  "optainedFrom": "Verkrijgbaar via",
+  "popularity": "Populariteit",
+  "emptyState": {
+    "title": "Geen NPC's gevonden."
+  },
+  "inventory": {
+    "title": "Mijn speciale gasten"
+  },
+  "form": {
+    "basic_info": "Algemene informatie",
+    "translations": "Vertalingen",
+    "language": "Taal",
+    "description": "Beschrijving",
+    "create_npc": "NPC toevoegen",
+    "edit_npc": "NPC bewerken",
+    "save_npc": "NPC opslaan",
+    "messages": {
+      "requiredIdentifier": "Voer een aanduiding in.",
+      "requiredOptainedFrom": "Geef aan hoe de NPC te verkrijgen is.",
+      "requiredPopularity": "Voer een geldige populariteitswaarde in.",
+      "createSuccess": "NPC aangemaakt.",
+      "editSuccess": "NPC opgeslagen.",
+      "deleteSuccess": "NPC verwijderd.",
+      "deleteTitle": "NPC verwijderen?",
+      "confirmDelete": "Deze NPC wordt permanent verwijderd."
+    }
+  }
+}

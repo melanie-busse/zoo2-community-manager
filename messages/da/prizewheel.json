@@ -1,0 +1,29 @@
+{
+  "title": "Præmiehjul",
+  "intro": "Præmiehjulet er en særlig funktionsbygning, der lader dig dreje et hjul for at vinde forskellige belønninger i spillet. Det låses op på spillerniveau 7,5 og kan drejes gentagne gange — hvert snurr tilføjer tid til nulstillingstimeren.",
+
+  "how_it_works_title": "Sådan virker det",
+  "how_it_works_body": "Hvert snurr på Præmiehjulet tilføjer 2 minutter til nulstillingstimeren, op til maksimalt 24 timer. Når timeren løber ud, nulstilles hjulet, og du kan dreje igen gratis. Du kan nulstille timeren tidligt ved at bruge diamanter — den minimale nulstillingspris er 10 diamanter, når der er 59 minutter eller mindre tilbage på timeren.",
+
+  "rewards_title": "Belønninger",
+  "rewards_body": "Præmiehjulet kan give en bred vifte af præmier, herunder møntiste-puzzlebrikker, billetter, energi og mønter. Særlige eksklusive dyr og dekorationer er også tilgængelige som sjældne præmier på hjulet.",
+
+  "rewards_list_title": "Almindelige præmiehjulsbelønninger",
+  "reward_coin_chest": "Møntkiste-puzzlebrikker",
+  "reward_tickets": "100 billetter",
+  "reward_energy": "500 energi",
+  "reward_coins_small": "100 mønter",
+  "reward_coins_large": "500 mønter",
+  "reward_exclusive": "Eksklusive dyr og dekorationer (sjælden)",
+
+  "timer_title": "Antal snurr og timeroversigt",
+  "timer_body": "Hvert snurr tilføjer præcis 2 minutter til timeren. Tabellen nedenfor viser omtrent, hvor mange snurr det tager at nå forskellige timerlængder og den kumulative tilføjede tid. Dette kan hjælpe dig med at planlægge, hvor mange snurr du vil foretage, inden du lader timeren løbe ned.",
+  "timer_col_spins": "Snurr",
+  "timer_col_timer": "Tilføjet tid",
+
+  "reset_title": "Tidlig nulstillingspris",
+  "reset_body": "Hvis du ikke ønsker at vente på, at timeren tæller ned, kan du betale diamanter for at nulstille tidligt. Prisen stiger med, hvor meget tid der er tilbage: minimum er 10 diamanter, når der er 59 minutter eller mindre tilbage. Tidlig nulstilling anbefales generelt ikke, medmindre du er tæt på minimumspristærsklen.",
+
+  "tips_title": "Tips",
+  "tips_body": "Snurr, indtil du når en behagelig timerlængde, og lad den derefter tælle ned naturligt for at undgå at bruge diamanter. Præmiehjulet er én af de få kilder til Billetter i spillet, hvilket gør det umagen værd at dreje regelmæssigt. Eksklusive dyr på hjulet roterer periodisk, så tjek igen, hvis du jager en specifik præmie."
+}

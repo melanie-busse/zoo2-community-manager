@@ -108,6 +108,8 @@ model Animal {
   collections            Collection[]
   collectionRequirements CollectionRequirement[]
   levelRewards           LevelAnimalReward[]
+  chestBoosts            ChestBoost[]
+  premiumVipEntries      PremiumVipAnimalEntry[]
 
   @@index([biomeId], map: "animal_biomeId_fkey")
   @@index([priceTypeId], map: "animal_priceTypeId_fkey")
@@ -839,17 +841,26 @@ model ZooInventoryBiomeGame {
   @@map("zooinventorybiomegame")
 }
 
+model ZooInventoryNpc {
+  id     Int     @id @default(autoincrement())
+  userid Int
+  npcId  Int
+  owned  Boolean @default(false)
+
+  @@unique([userid, npcId])
+  @@map("zooinventorynpc")
+}
+
 model MayorQuest {
   id            Int                   @id @default(autoincrement())
   sortOrder     Int                   @unique
-  titleName     String                @db.VarChar(255)
   level         Int
   coinReward    Int
   diamondReward Int
   ticketReward  Int
   energyReward  Int
   xpReward      Int
-  questName     String                @db.VarChar(255)
+  identifier    String                @db.VarChar(255)
   objectives    MayorQuestObjective[]
   texts         MayorQuestText[]
   rewards       MayorQuestReward[]
@@ -863,9 +874,8 @@ model MayorQuestText {
   quest        MayorQuest @relation(fields: [questId], references: [id], onDelete: Cascade)
   languageCode String     @db.VarChar(5)
   titleName    String     @db.VarChar(255)
-  miscReward   String     @db.Text
-  questName    String     @db.VarChar(255)
   dialogText   String?    @db.Text
+  tip          String     @db.Text
 
   @@unique([questId, languageCode])
   @@index([questId])
@@ -973,4 +983,69 @@ model LevelAnimalReward {
 
   @@index([animalId])
   @@map("levelanimalreward")
+}
+
+enum ChestType {
+  EPIC
+  RETRO
+  LEGENDARY
+}
+
+model ChestBoost {
+  id        Int       @id @default(autoincrement())
+  startDate DateTime
+  endDate   DateTime
+  chestType ChestType
+  isEvent   Boolean   @default(false)
+  animalId  Int
+  animal    Animal    @relation(fields: [animalId], references: [id])
+
+  @@index([animalId])
+  @@map("chestboost")
+}
+
+enum PremiumVipType {
+  PREMIUM
+  VIP
+}
+
+model PremiumVipAnimalEntry {
+  id         Int            @id @default(autoincrement())
+  type       PremiumVipType
+  startDate  DateTime?
+  endDate    DateTime?
+  animalId   Int?
+  npcId      Int?
+  animal     Animal?        @relation(fields: [animalId], references: [id])
+  npc        Npc?           @relation(fields: [npcId], references: [id])
+  identifier String
+  isNpc      Boolean        @default(false)
+
+  @@index([type])
+  @@index([animalId])
+  @@index([npcId])
+  @@map("premiumvipanimalentry")
+}
+
+model Npc {
+  id                Int                    @id @default(autoincrement())
+  identifier        String
+  optainedFrom      String
+  popularity        Int
+  texts             NpcText[]
+  premiumVipEntries PremiumVipAnimalEntry[]
+
+  @@map("npc")
+}
+
+model NpcText {
+  id           Int    @id @default(autoincrement())
+  npcId        Int
+  languageCode String
+  name         String
+  description  String
+  npc          Npc    @relation(fields: [npcId], references: [id], onDelete: Cascade)
+
+  @@unique([npcId, languageCode])
+  @@map("npctext")
 }

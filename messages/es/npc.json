@@ -1,0 +1,34 @@
+{
+  "overview_title": "Huéspedes especiales",
+  "overview_unit": "NPCs",
+  "search_placeholder": "Buscar por nombre…",
+  "name": "Nombre",
+  "identifier": "Identificador",
+  "optainedFrom": "Obtenido de",
+  "popularity": "Popularidad",
+  "emptyState": {
+    "title": "No se encontraron NPCs."
+  },
+  "inventory": {
+    "title": "Mis huéspedes especiales"
+  },
+  "form": {
+    "basic_info": "Información general",
+    "translations": "Traducciones",
+    "language": "Idioma",
+    "description": "Descripción",
+    "create_npc": "Añadir NPC",
+    "edit_npc": "Editar NPC",
+    "save_npc": "Guardar NPC",
+    "messages": {
+      "requiredIdentifier": "Por favor, introduce un identificador.",
+      "requiredOptainedFrom": "Por favor, indica cómo se obtiene el NPC.",
+      "requiredPopularity": "Por favor, introduce un valor de popularidad válido.",
+      "createSuccess": "NPC creado correctamente.",
+      "editSuccess": "NPC guardado correctamente.",
+      "deleteSuccess": "NPC eliminado correctamente.",
+      "deleteTitle": "¿Eliminar NPC?",
+      "confirmDelete": "Este NPC se eliminará permanentemente."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Quests",
+  "intro": "Quests zijn taken en missies die aan je dierentuin worden toegewezen en je belonen met munten, diamanten, XP, dieren, decoraties en andere waardevolle items. Er zijn veel soorten quests in Zoo 2: Animal Park, variërend van beginnerstutorials tot lange verhaallijnketens en regiospecifieke uitdagingen.",
+
+  "types_title": "Questsoorten",
+  "types_body": "Zoo 2 heeft verschillende categorieën quests. Inzicht in de verschillende soorten helpt je prioriteiten te stellen voor welke quests je je op wilt richten.",
+
+  "tutorial_title": "Tutorial quests",
+  "tutorial_body": "Tutorial quests maken nieuwe spelers vertrouwd met de spelmechanica. Ze begeleiden je bij het plaatsen van je eerste dieren, het bouwen van verblijven, het verzamelen van munten en het omgaan met bezoekers. Deze quests worden vroeg in het spel voltooid en kunnen niet worden overgeslagen.",
+
+  "level_title": "Niveau-geactiveerde verhaallijn quests",
+  "level_body": "Naarmate je van niveau gaat, worden nieuwe verhaallijnquestketens beschikbaar. Deze quests zijn gegroepeerd per niveaureeks: Niveaus 1–25, Niveaus 26–50, Niveaus 51–75, Niveaus 76–100 en Niveaus 101+. Elke groep introduceert nieuwe personages, regio's en gameplay-functies. Het voltooien van verhaallijnquests is een van de belangrijkste manieren om door het spel te vorderen.",
+
+  "chain_title": "Kettingquests",
+  "chain_body": "Kettingquests zijn meerstapsquestsequenties waarbij het voltooien van één quest de volgende in de reeks ontgrendelt. Ze omvatten vaak het fokken van specifieke dieren, het bereiken van bepaalde populatiemijlpalen of het bouwen van bepaalde structuren. Sommige kettingquests beslaan vele stappen en kunnen aanzienlijke tijd kosten om te voltooien.",
+
+  "feature_title": "Functiequests",
+  "feature_body": "Functiequests introduceren of breiden specifieke spelfuncties uit, zoals het Terrarium, Aquarium, Noctarium, Volière en andere secundaire regio's. Deze quests begeleiden je bij het ontgrendelen en instellen van elke functie voor de eerste keer.",
+
+  "region_title": "Regioquests",
+  "region_body": "Elk van de 10 regio's in Zoo 2 heeft zijn eigen set regiospecifieke quests. Regioquests omvatten doorgaans het bevolken van je regio met dieren, het breken van terreinobstakels, het bouwen van gebouwen en het bereiken van fokmijlpalen binnen die regio.",
+
+  "misc_title": "Overige quests",
+  "misc_body": "Overige quests omvatten een breed scala aan eenmalige taken die niet in de andere categorieën passen. Deze kunnen seizoenszeven, speciale tijdslimietuitdagingen en gemeenschapsmijlpaaldoelstellingen omvatten.",
+
+  "rewards_title": "Questrebeloningen",
+  "rewards_body": "Questrebeloningen variëren afhankelijk van het questtype en de moeilijkheidsgraad. Veelvoorkomende beloningen zijn munten, diamanten, XP, dieren, decoraties, puzzelstukken en speciale items. Sommige quests belonen met unieke dieren of decoraties die op geen andere manier kunnen worden verkregen. Diamanten worden soms direct gegeven of via het voltooien van questmijlpalen.",
+
+  "tips_title": "Quest tips",
+  "tips_title_retroactive": "Terugwerkende kracht voltooiing",
+  "tips_body_retroactive": "Veel quests zijn met terugwerkende kracht, wat betekent dat als je al aan de vereisten hebt voldaan voordat je de quest ontvangt, deze direct of met minimale extra inspanning wordt voltooid. Dit komt veel voor bij quests die vereisen dat je een bepaald dier bezit of een bepaald niveau bereikt.",
+  "tips_title_timelimited": "Tijdgebonden quests",
+  "tips_body_timelimited": "Sommige quests zijn slechts voor beperkte tijd beschikbaar, vaak gekoppeld aan seizoenszeven of speciale promoties. Controleer je questlogboek regelmatig om ervoor te zorgen dat je tijdgevoelige doelstellingen niet mist.",
+  "tips_title_diamonds": "Diamantenkosten",
+  "tips_body_diamonds": "Bepaalde quests vereisen het uitgeven van diamanten om te voltooien, zoals het ontgrendelen van een nieuwe regio of het kopen van een specifiek gebouw. Bekijk de vereisten voordat je een quest accepteert om je diamantuitgaven dienovereenkomstig te plannen.",
+  "tips_title_puzzles": "Puzzelstukken",
+  "tips_body_puzzles": "Sommige quests belonen met puzzelstukken die worden gebruikt om speciale dieren of decoraties te ontgrendelen. Verzamel het vereiste aantal puzzelstukken om het beloningsitem samen te stellen.",
+
+  "hide_quests_title": "Quests verbergen",
+  "hide_quests_body": "Klik op Opa linksboven op het scherm. Selecteer het boekpictogram om actieve en voltooide quests te zien. Scroll naar de onvoltooide quest die je wilt verbergen. Verwijder het vinkje rechtsonder om de quest te verbergen."
+}

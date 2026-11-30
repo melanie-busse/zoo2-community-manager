@@ -1,0 +1,34 @@
+{
+  "overview_title": "Special Guests",
+  "overview_unit": "NPCs",
+  "search_placeholder": "Nach Name suchen…",
+  "name": "Name",
+  "identifier": "Bezeichnung",
+  "optainedFrom": "Erhältlich durch",
+  "popularity": "Popularität",
+  "emptyState": {
+    "title": "Keine NPCs gefunden."
+  },
+  "inventory": {
+    "title": "Meine Special Guests"
+  },
+  "form": {
+    "basic_info": "Allgemeine Informationen",
+    "translations": "Übersetzungen",
+    "language": "Sprache",
+    "description": "Beschreibung",
+    "create_npc": "NPC anlegen",
+    "edit_npc": "NPC bearbeiten",
+    "save_npc": "NPC speichern",
+    "messages": {
+      "requiredIdentifier": "Bitte eine Bezeichnung eingeben.",
+      "requiredOptainedFrom": "Bitte angeben, wie der NPC erhältlich ist.",
+      "requiredPopularity": "Bitte eine gültige Popularität eingeben.",
+      "createSuccess": "NPC erfolgreich angelegt.",
+      "editSuccess": "NPC erfolgreich gespeichert.",
+      "deleteSuccess": "NPC erfolgreich gelöscht.",
+      "deleteTitle": "NPC löschen?",
+      "confirmDelete": "Dieser NPC wird unwiderruflich gelöscht."
+    }
+  }
+}

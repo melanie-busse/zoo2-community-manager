@@ -1,0 +1,31 @@
+{
+  "title": "Sæsonpas",
+  "intro": "Sæsonpasset er et 10-ugers (70-dages) progressionssystem med tre medlemskabsniveauer: Standard (gratis), Premium og VIP (begge betalte). Spillere optjener XP via daglige quizzer og ugentlige quests for at rykke op gennem 35 niveauer og optjene eksklusive belønninger.",
+
+  "tiers_title": "Medlemskabsniveauer",
+  "tiers_body": "Der er tre Sæsonpas-niveauer. Standard-niveauet er gratis og tilgængeligt for alle spillere. Premium og VIP er betalte opgraderinger, der låser yderligere belønninger op på hvert niveau. VIP inkluderer alle Premium-belønninger plus ekstra bonusser. Du kan opgradere dit niveau til enhver tid under sæsonen og retroaktivt modtage alle belønninger fra fuldførte niveauer.",
+
+  "leveling_title": "Niveau-op",
+  "leveling_body": "Sæsonpasset har 35 hovedniveauer. Efter niveau 35 er der ubegrænsede bonusniveauer — hvert bonusniveau kræver 1.000 XP og giver én mysteriepakke pr. niveau. Du kan også springe et niveau øjeblikkeligt over ved at bruge 10 diamanter.",
+
+  "xp_title": "Optjening af XP",
+  "xp_body": "XP optjenes primært via den daglige quiz og ugentlige quests. Den daglige quiz giver 70 XP pr. korrekt svar med 5 spørgsmål tilgængelige hver dag, for maksimalt 350 XP pr. dag. Ugentlige quests giver ca. 2.000–2.200 XP pr. uge. Den samlede mulige XP over en hel sæson er ca. 46.000; du har brug for ca. 34.000 XP for at nå niveau 35.",
+
+  "quiz_title": "Daglig quiz",
+  "quiz_body": "Den daglige quiz præsenterer 5 spørgsmål hver dag. Hvert korrekt svar giver 70 XP, for maksimalt 350 XP pr. dag. Quizspørgsmål er relateret til Zoo 2: Animal Park-spilindhold og generel dyreviden.",
+
+  "quests_title": "Ugentlige quests",
+  "quests_body": "Ugentlige quests opdateres regelmæssigt og giver XP ved fuldførelse. Fuldførelse af alle tilgængelige ugentlige quests giver ca. 2.000–2.200 XP pr. uge. Prioritering af ugentlige quests er afgørende for at nå niveau 35 ved sæsonens afslutning.",
+
+  "feathers_title": "Fjerbundter",
+  "feathers_body": "Sæsonpas-valuta (fjer) kan købes i bundter for at købe genstande i den sæsonbestemte butik. Fjerbundter er tilgængelige i tre størrelser. Den permanente butiksgenstand er en indhegningsgrundsdekoration, der koster 50 fjer.",
+  "feathers_col_bundle": "Bundt",
+  "feathers_col_feathers": "Fjer",
+  "feathers_col_cost": "Pris",
+
+  "schedule_title": "Sæsonplan",
+  "schedule_body": "Hver sæson varer 10 uger (70 dage). Sæson 9 slutter den 17. december 2026. Nye sæsoner begynder kort efter, at den foregående er afsluttet.",
+
+  "tips_title": "Tips",
+  "tips_body": "Fuldfør den daglige quiz hver dag — det er den mest konsistente XP-kilde med op til 350 XP pr. dag. Gå ikke glip af ugentlige quests, da de udgør størstedelen af den XP, der er nødvendig for at nå niveau 35. Hvis du er bagud på XP, kan du bruge 10 diamanter pr. niveau for at springe frem. Opgradering til Premium eller VIP er umagen værd, hvis du ønsker de eksklusive dyr og dekorationer — du kan opgradere til enhver tid og modtage alle mistede belønninger retroaktivt."
+}
