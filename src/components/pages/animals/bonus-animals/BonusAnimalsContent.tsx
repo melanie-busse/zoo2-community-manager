@@ -117,7 +117,9 @@ export default function BonusAnimalsContent({ type, initialData }: Props) {
           editBasePath={type === "PREMIUM" ? "/animals/premium-animals" : "/animals/vip-animals"}
           onDelete={handleDelete}
           onRowClick={(entry) => {
-            if (entry.animalId !== null) {
+            if (entry.isNpc && entry.npc?.id) {
+              router.push(`/zoo/npcs/${entry.npc.id}` as any);
+            } else if (entry.animalId !== null) {
               router.push(`/animals/${entry.animalId}` as any);
             }
           }}

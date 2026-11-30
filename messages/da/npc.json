@@ -9,6 +9,9 @@
   "emptyState": {
     "title": "Ingen NPC'er fundet."
   },
+  "inventory": {
+    "title": "Mine særlige gæster"
+  },
   "form": {
     "basic_info": "Generelle oplysninger",
     "translations": "Oversættelser",

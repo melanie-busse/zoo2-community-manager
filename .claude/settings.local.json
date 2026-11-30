@@ -142,7 +142,8 @@
       "Bash(bash .superpowers/sdd/scripts/review-package docs/superpowers/plans/2026-11-10-premium-vip-animals.md f388206104e546990a2d802b239337e03d2d420e HEAD)",
       "Read(//c/Users/micro/**)",
       "Bash(grep -E \"^.*\\(error\\).*$\")",
-      "Bash(find /d/Entwicklung/zoo2-community-manager/src/components/pages/animals -type f -name *.ts*)"
+      "Bash(find /d/Entwicklung/zoo2-community-manager/src/components/pages/animals -type f -name *.ts*)",
+      "Bash(\"D:/Entwicklung/zoo2-community-manager/prisma/migrations/20261130000000_add_zoo_inventory_npc/migration.sql\":*)"
     ]
   }
 }

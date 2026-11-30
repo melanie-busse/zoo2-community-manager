@@ -238,6 +238,11 @@ export const navConfig: NavItem[] = [
         href: "/zooInventory/biomes",
         requiresAuth: true,
       },
+      {
+        labelKey: "inventory_npcs",
+        href: "/zooInventory/npcs",
+        requiresAuth: true,
+      },
     ],
   },
 

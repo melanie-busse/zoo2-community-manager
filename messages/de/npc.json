@@ -9,6 +9,9 @@
   "emptyState": {
     "title": "Keine NPCs gefunden."
   },
+  "inventory": {
+    "title": "Meine Special Guests"
+  },
   "form": {
     "basic_info": "Allgemeine Informationen",
     "translations": "Übersetzungen",

@@ -841,6 +841,16 @@ model ZooInventoryBiomeGame {
   @@map("zooinventorybiomegame")
 }
 
+model ZooInventoryNpc {
+  id     Int     @id @default(autoincrement())
+  userid Int
+  npcId  Int
+  owned  Boolean @default(false)
+
+  @@unique([userid, npcId])
+  @@map("zooinventorynpc")
+}
+
 model MayorQuest {
   id            Int                   @id @default(autoincrement())
   sortOrder     Int                   @unique

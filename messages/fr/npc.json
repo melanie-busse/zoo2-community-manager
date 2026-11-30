@@ -9,6 +9,9 @@
   "emptyState": {
     "title": "Aucun PNJ trouvé."
   },
+  "inventory": {
+    "title": "Mes invités spéciaux"
+  },
   "form": {
     "basic_info": "Informations générales",
     "translations": "Traductions",

@@ -93,7 +93,6 @@ export default function NpcDetailContent({ npc, locale }: Props) {
 
         <HeaderInfo>
           <NpcName>{localText?.name ?? npc.identifier}</NpcName>
-          <IdentifierLabel>{npc.identifier}</IdentifierLabel>
 
           <StatRow>
             <StatBox>
@@ -107,30 +106,6 @@ export default function NpcDetailContent({ npc, locale }: Props) {
           </StatRow>
         </HeaderInfo>
       </HeaderCard>
-
-      {npc.texts.length > 0 && (
-        <TranslationsCard>
-          <SectionTitle>{t("form.translations")}</SectionTitle>
-          <TranslationList>
-            {SUPPORTED_LANGUAGES.map((lang) => {
-              const tx = npc.texts.find((t) => t.languageCode === lang.code);
-              if (!tx) return null;
-              return (
-                <TranslationItem key={lang.code}>
-                  <LangHeader>
-                    <span className={`fi ${FLAG_MAP[lang.code]}`} />
-                    <LangCode>{lang.name}</LangCode>
-                    <LangName>{tx.name}</LangName>
-                  </LangHeader>
-                  {tx.description && (
-                    <DescriptionText>{tx.description}</DescriptionText>
-                  )}
-                </TranslationItem>
-              );
-            })}
-          </TranslationList>
-        </TranslationsCard>
-      )}
     </Wrapper>
   );
 }

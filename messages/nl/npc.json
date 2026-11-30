@@ -9,6 +9,9 @@
   "emptyState": {
     "title": "Geen NPC's gevonden."
   },
+  "inventory": {
+    "title": "Mijn speciale gasten"
+  },
   "form": {
     "basic_info": "Algemene informatie",
     "translations": "Vertalingen",

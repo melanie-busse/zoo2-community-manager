@@ -102,7 +102,7 @@ export default function BonusAnimalsTable({ entries, onRowClick, editBasePath, o
             </tr>
           ) : (
             entries.map((entry) => {
-              const isClickable = entry.animalId !== null && !entry.isNpc;
+              const isClickable = (entry.animalId !== null && !entry.isNpc) || (entry.isNpc && entry.npc?.id != null);
               const periodText = formatPeriod(entry.startDate, entry.endDate, locale);
               const displayName =
                 entry.npc?.localeName ?? entry.animal?.localeName ?? entry.identifier;
