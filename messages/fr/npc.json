@@ -12,6 +12,7 @@
   "form": {
     "basic_info": "Informations générales",
     "translations": "Traductions",
+    "language": "Langue",
     "description": "Description",
     "create_npc": "Ajouter un PNJ",
     "edit_npc": "Modifier le PNJ",

@@ -12,6 +12,7 @@
   "form": {
     "basic_info": "Algemene informatie",
     "translations": "Vertalingen",
+    "language": "Taal",
     "description": "Beschrijving",
     "create_npc": "NPC toevoegen",
     "edit_npc": "NPC bewerken",

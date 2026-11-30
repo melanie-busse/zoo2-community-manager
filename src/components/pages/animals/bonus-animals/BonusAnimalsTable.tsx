@@ -71,9 +71,11 @@ export default function BonusAnimalsTable({ entries, onRowClick, editBasePath, o
   const canEdit = hasMinimumRole(session, "Director") && !isMayor(session);
 
   const getImageSrc = (entry: PremiumVipAnimalEntryWithAnimal) => {
+    if (entry.npc?.identifier) {
+      return `/images/npc/${entry.npc.identifier}/image.png`;
+    }
     const identifier = entry.animal?.identifier;
     const biomeIdentifier = entry.animal?.biome?.identifier;
-
     if (identifier && biomeIdentifier) {
       return `/images/animals/${biomeIdentifier}/${identifier}/image.jpg`;
     }
@@ -102,7 +104,8 @@ export default function BonusAnimalsTable({ entries, onRowClick, editBasePath, o
             entries.map((entry) => {
               const isClickable = entry.animalId !== null && !entry.isNpc;
               const periodText = formatPeriod(entry.startDate, entry.endDate, locale);
-              const displayName = entry.animal?.localeName || entry.identifier;
+              const displayName =
+                entry.npc?.localeName ?? entry.animal?.localeName ?? entry.identifier;
               const biomeName = entry.animal?.biome?.localeName;
 
               return (
@@ -122,7 +125,11 @@ export default function BonusAnimalsTable({ entries, onRowClick, editBasePath, o
                           alt={displayName}
                           onError={(e) => {
                             const img = e.currentTarget as HTMLImageElement;
-                            if (!img.src.endsWith("/images/placeholder.png")) {
+                            if (img.src.endsWith(".png")) {
+                              img.src = img.src.replace(".png", ".jpg");
+                            } else if (img.src.endsWith(".jpg")) {
+                              img.src = img.src.replace(".jpg", ".webp");
+                            } else if (!img.src.endsWith("/images/placeholder.png")) {
                               img.src = "/images/placeholder.png";
                             }
                           }}
@@ -179,6 +186,7 @@ const AnimalImageWrapper = styled.div`
   border-radius: 4px;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.05);
+  border: 2px solid ${({ theme }) => theme.colors.primary["600"]};
 `;
 
 const AnimalImage = styled.img`

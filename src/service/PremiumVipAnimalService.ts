@@ -12,6 +12,11 @@ export type PremiumVipAnimalEntryWithAnimal = PremiumVipAnimalEntry & {
       localeName: string;
     } | null;
   } | null;
+  npc: {
+    id: number;
+    identifier: string;
+    localeName: string;
+  } | null;
 };
 
 export type BonusAnimalFormAnimal = { id: number; name: string; identifier: string | null };
@@ -42,31 +47,48 @@ function animalInclude(locale: string) {
         },
       },
     },
+    npc: {
+      select: {
+        id: true,
+        identifier: true,
+        texts: { where: { languageCode: locale } },
+      },
+    },
   };
 }
 
 function mapToEntry(raw: any, locale: string): PremiumVipAnimalEntryWithAnimal {
-  if (!raw.animal) return { ...raw, animal: null };
-  const animalText =
-    raw.animal.animaltext.find((t: any) => t.languageCode === locale) ??
-    raw.animal.animaltext[0];
-  const biomeText =
-    raw.animal.biome?.biomestext?.find((t: any) => t.languageCode === locale) ??
-    raw.animal.biome?.biomestext?.[0];
-  return {
-    ...raw,
-    animal: {
-      id: raw.animal.id,
-      identifier: raw.animal.identifier,
-      localeName: animalText?.animalName ?? "",
-      biome: raw.animal.biome
-        ? {
-            identifier: raw.animal.biome.identifier,
-            localeName: biomeText?.biomeName ?? "",
-          }
-        : null,
-    },
-  };
+  const animal = raw.animal
+    ? (() => {
+        const animalText =
+          raw.animal.animaltext.find((t: any) => t.languageCode === locale) ??
+          raw.animal.animaltext[0];
+        const biomeText =
+          raw.animal.biome?.biomestext?.find((t: any) => t.languageCode === locale) ??
+          raw.animal.biome?.biomestext?.[0];
+        return {
+          id: raw.animal.id,
+          identifier: raw.animal.identifier,
+          localeName: animalText?.animalName ?? "",
+          biome: raw.animal.biome
+            ? {
+                identifier: raw.animal.biome.identifier,
+                localeName: biomeText?.biomeName ?? "",
+              }
+            : null,
+        };
+      })()
+    : null;
+
+  const npc = raw.npc
+    ? {
+        id: raw.npc.id,
+        identifier: raw.npc.identifier,
+        localeName: raw.npc.texts[0]?.name ?? raw.npc.identifier,
+      }
+    : null;
+
+  return { ...raw, animal, npc };
 }
 
 export async function getPremiumVipAnimals(

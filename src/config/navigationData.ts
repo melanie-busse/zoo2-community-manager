@@ -33,7 +33,7 @@ export const navConfig: NavItem[] = [
       {
         labelKey: "biomes",
         subMenu: [
-          { labelKey: "biomes_overview", href: "/animals" },
+          { labelKey: "biomes_overview", href: "/zoo/biomes" },
           {
             labelKey: "biome_create",
             href: "/zoo/biomes/create",

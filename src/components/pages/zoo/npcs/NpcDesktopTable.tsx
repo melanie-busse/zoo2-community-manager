@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { toast } from "react-toastify";
 import { useRouter } from "@/i18n/routing";
+import styled from "styled-components";
 import Table from "@/components/page-structure/Table/Table";
 import * as Styles from "@/components/page-structure/Table/Table.styles";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
@@ -56,7 +57,7 @@ export default function NpcDesktopTable({ npcs }: Props) {
         {npcs.map((npc) => {
           const imgSrc = `/images/npc/${npc.identifier}/image.png`;
           return (
-            <tr key={npc.id}>
+            <ClickableRow key={npc.id} onClick={() => router.push(`/zoo/npcs/${npc.id}`)}>
               <td>
                 <Styles.TableThumbnail>
                   <img
@@ -84,7 +85,7 @@ export default function NpcDesktopTable({ npcs }: Props) {
               <td>{npc.optainedFrom}</td>
               <td>{npc.popularity}</td>
               {isAdmin && (
-                <Styles.TableCellRight>
+                <Styles.TableCellRight onClick={(e) => e.stopPropagation()}>
                   <ActionGroupBadge
                     id={npc.id}
                     onEdit={() => router.push(`/zoo/npcs/${npc.id}/edit`)}
@@ -92,10 +93,14 @@ export default function NpcDesktopTable({ npcs }: Props) {
                   />
                 </Styles.TableCellRight>
               )}
-            </tr>
+            </ClickableRow>
           );
         })}
       </tbody>
     </Table>
   );
 }
+
+const ClickableRow = styled.tr`
+  cursor: pointer;
+`;

@@ -12,6 +12,7 @@
   "form": {
     "basic_info": "Información general",
     "translations": "Traducciones",
+    "language": "Idioma",
     "description": "Descripción",
     "create_npc": "Añadir NPC",
     "edit_npc": "Editar NPC",

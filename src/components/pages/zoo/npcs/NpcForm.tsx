@@ -7,10 +7,10 @@ import { useRouter } from "@/i18n/routing";
 import { toast } from "react-toastify";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import InputField from "@/components/ui/form/InputField";
-import FormTextarea from "@/components/ui/form/Textarea";
 import Label from "@/components/ui/form/Label";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
+import NpcTranslationSection from "@/components/ui/form/sections/NpcTranslationSection";
 import { createNpcOnClient, updateNpcOnClient } from "@/service/frontend/Npc";
 
 interface Language {
@@ -39,21 +39,17 @@ export default function NpcForm({ npc, languages }: Props) {
   const [identifier, setIdentifier] = useState(npc?.identifier ?? "");
   const [optainedFrom, setOptainedFrom] = useState(npc?.optainedFrom ?? "");
   const [popularity, setPopularity] = useState(String(npc?.popularity ?? ""));
-  const [texts, setTexts] = useState(() => {
-    const map = new Map(npc?.texts.map((tx) => [tx.languageCode, tx]) ?? []);
-    return languages.map((l) => ({
-      languageCode: l.code,
-      name: map.get(l.code)?.name ?? "",
-      description: map.get(l.code)?.description ?? "",
-    }));
-  });
+  const [texts, setTexts] = useState<{ languageCode: string; name: string; description: string }[]>(
+    () => {
+      const map = new Map(npc?.texts.map((tx) => [tx.languageCode, tx]) ?? []);
+      return languages.map((l) => ({
+        languageCode: l.code,
+        name: map.get(l.code)?.name ?? "",
+        description: map.get(l.code)?.description ?? "",
+      }));
+    },
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const updateText = (code: string, field: "name" | "description", value: string) => {
-    setTexts((prev) =>
-      prev.map((tx) => (tx.languageCode === code ? { ...tx, [field]: value } : tx)),
-    );
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,33 +120,7 @@ export default function NpcForm({ npc, languages }: Props) {
         </FormGroup>
       </InfoAccordion>
 
-      <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-        <TranslationsGrid>
-          {texts.map((tx) => {
-            const lang = languages.find((l) => l.code === tx.languageCode);
-            return (
-              <LangCard key={tx.languageCode}>
-                <LangHeader>{lang?.name ?? tx.languageCode}</LangHeader>
-                <FormGroup>
-                  <Label htmlFor={`name-${tx.languageCode}`}>{t("name")}</Label>
-                  <InputField
-                    id={`name-${tx.languageCode}`}
-                    type="text"
-                    value={tx.name}
-                    onChange={(e) => updateText(tx.languageCode, "name", e.target.value)}
-                  />
-                </FormGroup>
-                <FormTextarea
-                  id={`desc-${tx.languageCode}`}
-                  label={t("form.description")}
-                  value={tx.description}
-                  onChange={(e) => updateText(tx.languageCode, "description", e.target.value)}
-                />
-              </LangCard>
-            );
-          })}
-        </TranslationsGrid>
-      </InfoAccordion>
+      <NpcTranslationSection texts={texts} setTexts={setTexts} dbLanguages={languages} />
 
       <SubmitButton
         label={
@@ -168,29 +138,4 @@ export default function NpcForm({ npc, languages }: Props) {
 
 const Form = styled.form`
   width: 100%;
-`;
-
-const TranslationsGrid = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 10px 0;
-`;
-
-const LangCard = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #f9fbf5;
-  border: 1px solid #e8f0d8;
-  border-radius: 8px;
-  padding: 12px;
-`;
-
-const LangHeader = styled.div`
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: #5d7a2a;
-  letter-spacing: 0.05em;
 `;

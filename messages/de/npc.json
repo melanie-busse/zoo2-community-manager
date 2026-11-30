@@ -12,6 +12,7 @@
   "form": {
     "basic_info": "Allgemeine Informationen",
     "translations": "Übersetzungen",
+    "language": "Sprache",
     "description": "Beschreibung",
     "create_npc": "NPC anlegen",
     "edit_npc": "NPC bearbeiten",

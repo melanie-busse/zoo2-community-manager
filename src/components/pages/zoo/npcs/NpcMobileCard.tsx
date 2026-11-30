@@ -43,7 +43,7 @@ export default function NpcMobileCard({ npc }: { npc: NpcItem }) {
   };
 
   return (
-    <CardContainer>
+    <CardContainer onClick={() => router.push(`/zoo/npcs/${npc.id}`)}>
       <CardHeaderRow>
         <HeaderLeft>
           <NpcImage
@@ -65,11 +65,13 @@ export default function NpcMobileCard({ npc }: { npc: NpcItem }) {
           <Name>{npc.localeName}</Name>
         </HeaderLeft>
         {isAdmin && (
-          <ActionGroupBadge
-            id={npc.id}
-            onEdit={() => router.push(`/zoo/npcs/${npc.id}/edit`)}
-            onDelete={handleDelete}
-          />
+          <div onClick={(e) => e.stopPropagation()}>
+            <ActionGroupBadge
+              id={npc.id}
+              onEdit={() => router.push(`/zoo/npcs/${npc.id}/edit`)}
+              onDelete={handleDelete}
+            />
+          </div>
         )}
       </CardHeaderRow>
       <CardDivider />

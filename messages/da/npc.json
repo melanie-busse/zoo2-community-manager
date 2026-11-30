@@ -12,6 +12,7 @@
   "form": {
     "basic_info": "Generelle oplysninger",
     "translations": "Oversættelser",
+    "language": "Sprog",
     "description": "Beskrivelse",
     "create_npc": "Tilføj NPC",
     "edit_npc": "Rediger NPC",

@@ -1005,21 +1005,25 @@ model PremiumVipAnimalEntry {
   startDate  DateTime?
   endDate    DateTime?
   animalId   Int?
+  npcId      Int?
   animal     Animal?        @relation(fields: [animalId], references: [id])
+  npc        Npc?           @relation(fields: [npcId], references: [id])
   identifier String
   isNpc      Boolean        @default(false)
 
   @@index([type])
   @@index([animalId])
+  @@index([npcId])
   @@map("premiumvipanimalentry")
 }
 
 model Npc {
-  id           Int       @id @default(autoincrement())
-  identifier   String
-  optainedFrom String
-  popularity   Int
-  texts        NpcText[]
+  id                Int                    @id @default(autoincrement())
+  identifier        String
+  optainedFrom      String
+  popularity        Int
+  texts             NpcText[]
+  premiumVipEntries PremiumVipAnimalEntry[]
 
   @@map("npc")
 }
