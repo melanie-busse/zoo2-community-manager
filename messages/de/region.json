@@ -27,6 +27,7 @@
   "visitor_center": "Besucherzentrum",
   "transport_station": "Transportstation",
   "guest_lounge": "Gästelounge",
+  "buildings": "Gebäude",
   "design_boutique": "Designer Boutique",
   "clubhouse": "Clubhaus",
   "terrain": "Gelände",
@@ -44,13 +45,13 @@
   "form": {
     "create_region": "Region anlegen",
     "edit_region": "Region bearbeiten",
-    "save_region": "Region speichern",
     "basic_info": "Stammdaten",
     "identifier": "Identifier",
     "releasedate": "Release-Datum",
     "unlocklevel": "Freischalt-Level",
     "terrain": "Gelände",
     "translations": "Übersetzungen",
+    "language": "Sprache",
     "messages": {
       "createSuccess": "Region erfolgreich angelegt",
       "editSuccess": "Region erfolgreich aktualisiert",

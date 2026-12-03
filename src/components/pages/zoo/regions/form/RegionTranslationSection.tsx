@@ -73,27 +73,26 @@ export default function RegionTranslationSection({
   return (
     <InfoAccordion
       title={tRegion("form.translations")}
-      icon="/images/icons/globus.png"
+      icon="/images/icons/info.png"
       defaultOpen={true}
     >
       <SectionColumn>
         <DynamicRowInput
-          label=""
           rows={rows}
           columns={[
             {
               key: "languageCode",
-              label: "Sprache",
+              label: tRegion("form.language"),
               type: "select",
               $flex: 0.5,
               options: languageOptions,
             },
             {
               key: "name",
-              label: "Name",
+              label: tRegion("name"),
               type: "text",
               $flex: 1,
-              placeholder: "Name",
+              placeholder: tRegion("name"),
             },
           ]}
           onAdd={onAdd}

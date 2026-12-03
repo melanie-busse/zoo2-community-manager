@@ -7,8 +7,7 @@ describe("mapRegionToForm", () => {
   test("null region: gibt leeres Formular mit allen Sprachen zurück", () => {
     const result = mapRegionToForm(null, LANGS);
     expect(result.identifier).toBe("");
-    expect(result.regionTexts).toHaveLength(2);
-    expect(result.regionTexts[0]).toEqual({ languageCode: "de", name: "" });
+    expect(result.regionTexts).toEqual([]);
     expect(result.hasGuestLounge).toBe(false);
     expect(result.priceTypeId).toBe("1");
     expect(result.breedingCenterSlots).toEqual([]);
@@ -34,7 +33,8 @@ describe("mapRegionToForm", () => {
     expect(result.identifier).toBe("MainZoo");
     expect(result.releasedate).toBe("2018-03-27");
     expect(result.regionTexts.find(t => t.languageCode === "de")?.name).toBe("Hauptzoo");
-    expect(result.regionTexts.find(t => t.languageCode === "en")?.name).toBe("");
+    expect(result.regionTexts.find(t => t.languageCode === "en")).toBeUndefined();
+    expect(result.regionTexts).toHaveLength(1);
     expect(result.breedingCenter.price).toBe("10000");
     expect(result.breedingCenter.pricetype).toBe("1");
     expect(result.breedingCenterSlots).toHaveLength(1);
