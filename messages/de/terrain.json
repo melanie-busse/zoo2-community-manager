@@ -7,9 +7,9 @@
   "form": {
     "create_terrain": "Geländetyp anlegen",
     "edit_terrain": "Geländetyp bearbeiten",
-    "save_terrain": "Geländetyp speichern",
     "basic_info": "Stammdaten",
     "translations": "Übersetzungen",
+    "language": "Sprache",
     "messages": {
       "createSuccess": "Geländetyp erfolgreich angelegt",
       "editSuccess": "Geländetyp erfolgreich aktualisiert",
