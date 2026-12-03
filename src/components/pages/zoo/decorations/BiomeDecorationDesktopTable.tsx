@@ -14,6 +14,8 @@ import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeDecorationOnClient } from "@/service/frontend/BiomeDecoration";
 import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
+import BiomeBadge from "@/components/ui/badges/BiomeBadge";
+import { getBiomeImage } from "@/utils/BiomeUtil";
 import {
   useDecorationStore,
   getDecorationName,
@@ -107,7 +109,12 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
               <td>
                 <strong>{name}</strong>
               </td>
-              <td>{getDecorationBiomeName(deco)}</td>
+              <td>
+                <BiomeBadge
+                  image={getBiomeImage(deco.biome)}
+                  tooltipLabel={getDecorationBiomeName(deco)}
+                />
+              </td>
               <Styles.TableCellRight>
                 <CurrencyBadge value={deco.price} type={toCurrencyType(deco.pricetype)} />
               </Styles.TableCellRight>

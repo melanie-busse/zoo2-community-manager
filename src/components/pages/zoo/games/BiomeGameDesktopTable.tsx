@@ -14,6 +14,8 @@ import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeGameOnClient } from "@/service/frontend/BiomeGame";
 import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
+import BiomeBadge from "@/components/ui/badges/BiomeBadge";
+import { getBiomeImage } from "@/utils/BiomeUtil";
 import { useGameStore } from "@/store/useGameStore";
 import type { BiomeGame } from "./BiomeGameOverviewContent";
 
@@ -97,7 +99,12 @@ export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTablePr
               <td>
                 <strong>{name}</strong>
               </td>
-              <td>{game.biomeName ?? game.biomeIdentifier}</td>
+              <td>
+                <BiomeBadge
+                  image={getBiomeImage({ identifier: game.biomeIdentifier })}
+                  tooltipLabel={game.biomeName ?? game.biomeIdentifier}
+                />
+              </td>
               <Styles.TableCellRight>
                 <CurrencyBadge value={game.price} type={toCurrencyType(game.pricetype)} />
               </Styles.TableCellRight>

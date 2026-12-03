@@ -17,6 +17,8 @@ import { Name } from "@/components/elements/Name/Name";
 import CurrencyBadge from "@/components/ui/badges/CurrencyBadge";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
+import BiomeBadge from "@/components/ui/badges/BiomeBadge";
+import { getBiomeImage } from "@/utils/BiomeUtil";
 import type { BiomeGame } from "./BiomeGameOverviewContent";
 
 const InfoRow = styled.div`
@@ -82,7 +84,11 @@ export default function BiomeGameMobileCard({ game }: { game: BiomeGame }) {
       <CardStatsRow>
         <InfoRow>
           <span>{t("biome")}</span>
-          <span>{game.biomeName ?? game.biomeIdentifier}</span>
+          <BiomeBadge
+            image={getBiomeImage({ identifier: game.biomeIdentifier })}
+            label={game.biomeName ?? game.biomeIdentifier}
+            showTooltip={false}
+          />
         </InfoRow>
         <InfoRow>
           <span>{t("price")}</span>

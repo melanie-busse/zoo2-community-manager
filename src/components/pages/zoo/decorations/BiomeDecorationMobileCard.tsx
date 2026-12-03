@@ -18,6 +18,8 @@ import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeDecorationOnClient } from "@/service/frontend/BiomeDecoration";
 import { getDecorationName, getDecorationBiomeName } from "@/store/useDecorationStore";
+import BiomeBadge from "@/components/ui/badges/BiomeBadge";
+import { getBiomeImage } from "@/utils/BiomeUtil";
 import type { BiomeDecorationItem } from "./BiomeDecorationOverviewContent";
 
 const InfoRow = styled.div`
@@ -93,7 +95,11 @@ export default function BiomeDecorationMobileCard({ decoration }: { decoration: 
       <CardStatsRow>
         <InfoRow>
           <span>{t("biome")}</span>
-          <span>{getDecorationBiomeName(decoration)}</span>
+          <BiomeBadge
+            image={getBiomeImage(decoration.biome)}
+            label={getDecorationBiomeName(decoration)}
+            showTooltip={false}
+          />
         </InfoRow>
         <InfoRow>
           <span>{t("price")}</span>
