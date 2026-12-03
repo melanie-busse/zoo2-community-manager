@@ -6,6 +6,13 @@ export function getStatueName(animal: Animal, fallback: string) {
   return animal.animaltext?.[0]?.animalName || fallback;
 }
 
+/** Image of an animal's statue, or undefined if biome/identifier are missing. */
+export function getStatueImagePath(animal: Animal | null | undefined): string | undefined {
+  const biome = animal?.biome?.identifier;
+  const identifier = animal?.identifier;
+  return biome && identifier ? `/images/animals/${biome}/${identifier}/statue/image.jpg` : undefined;
+}
+
 export interface AnimalStats {
   rankedUser: RankedUser[];
   totalWeighted: number;

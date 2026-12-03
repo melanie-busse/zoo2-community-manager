@@ -6,6 +6,8 @@ import { getAllStatues, getContestById, getContestSpecialCoats } from "@/service
 import ContestEditClient from "./ContestEditClient";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
+import PageWrapper from "@/components/page-structure/page/PageWrapper";
+import ContentWrapper from "@/components/page-structure/page/ContentWrapper";
 
 interface EditContestPageProps {
   params: Promise<{ id: string; locale: string }>;
@@ -30,10 +32,14 @@ export default async function EditContestPage({ params }: EditContestPageProps) 
   }
 
   return (
-    <ContestEditClient
-      contest={JSON.parse(JSON.stringify(contest))}
-      statues={JSON.parse(JSON.stringify(statues))}
-      contestSpecialCoats={JSON.parse(JSON.stringify(allSpecialCoats))}
-    />
+    <PageWrapper>
+      <ContentWrapper>
+        <ContestEditClient
+          contest={JSON.parse(JSON.stringify(contest))}
+          statues={JSON.parse(JSON.stringify(statues))}
+          contestSpecialCoats={JSON.parse(JSON.stringify(allSpecialCoats))}
+        />
+      </ContentWrapper>
+    </PageWrapper>
   );
 }

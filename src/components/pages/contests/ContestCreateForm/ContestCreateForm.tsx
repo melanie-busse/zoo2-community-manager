@@ -3,13 +3,23 @@
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/routing";
 
 import { Contest } from "@/types/contest";
 import { ContestCreateFormContent } from "@/components/pages/contests/ContestCreateForm/ContestCreateFormContent";
 import { Animal } from "@/types/animal";
 import { SpecialCoat } from "@/types/specialCoat";
-import { getStatueName } from "@/utils/ContestUtil";
+import { getStatueImagePath, getStatueName } from "@/utils/ContestUtil";
+import { getSpecialCoatImage } from "@/utils/SpecialCoatUtil";
 import { toISODate } from "@/utils/DateUtil";
+
+function toStatueItem(animal: Animal, unknownLabel: string) {
+  return {
+    id: animal.id,
+    name: getStatueName(animal, unknownLabel),
+    imagePath: getStatueImagePath(animal),
+  };
+}
 
 interface ContestFormProps {
   statues?: Animal[];
@@ -28,6 +38,9 @@ export default function ContestForm({
 }: ContestFormProps) {
   const tContest = useTranslations("contest");
   const tCommon = useTranslations("common");
+  const router = useRouter();
+  const handleCancel = onCancel ?? (() => router.push("/contests"));
+  const unknownStatue = tContest("contestForm.unknown_statue");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -37,7 +50,9 @@ export default function ContestForm({
     active: 1,
   });
 
-  const [selectedStatues, setSelectedStatues] = useState<{ id: number; name: string }[]>([]);
+  const [selectedStatues, setSelectedStatues] = useState<
+    { id: number; name: string; imagePath?: string }[]
+  >([]);
 
   const [selectedSpecialCoatIds, setSelectedSpecialCoatIds] = useState<number[]>([]);
 
@@ -51,10 +66,11 @@ export default function ContestForm({
       });
 
       if (initialData.conteststatue) {
-        const preselected = initialData.conteststatue.map((link: any) => ({
-          id: link.animal?.id,
-          name: getStatueName(link.animal, tContest("contestForm.unknown_statue")),
-        }));
+        const preselected = initialData.conteststatue.map((link: any) => {
+          // Prefer the full animal from the statue list (it carries the biome for the image)
+          const animal = statues.find((a) => a.id === link.animal?.id) ?? link.animal;
+          return toStatueItem(animal, unknownStatue);
+        });
 
         setSelectedStatues(preselected);
       }
@@ -84,28 +100,26 @@ export default function ContestForm({
         active: 1,
       });
     }
-  }, [initialData]);
+  }, [initialData, statues, unknownStatue]);
 
-  const specialCoatItems = (contestSpecialCoats || []).map((coat) => ({
-    id: coat.id,
-    name:
-      coat.specialcoatstext?.[0]?.name ||
-      coat.animal?.animaltext?.[0]?.animalName ||
-      `Coat #${coat.id}`,
-  }));
+  const specialCoatItems = (contestSpecialCoats || []).map((coat) => {
+    const image = getSpecialCoatImage(coat).path;
+    return {
+      id: coat.id,
+      name:
+        coat.specialcoatstext?.[0]?.name ||
+        coat.animal?.animaltext?.[0]?.animalName ||
+        `Coat #${coat.id}`,
+      imagePath: image === "/images/placeholder.jpg" ? undefined : image,
+    };
+  });
 
   const availableStatues = (statues || [])
     .filter((animal) => !selectedStatues.find((s) => s.id === animal.id))
-    .map((animal) => ({
-      id: animal.id,
-      name: getStatueName(animal, tContest("contestForm.unknown_statue")),
-    }));
+    .map((animal) => toStatueItem(animal, unknownStatue));
 
   const handleStatueIdsChange = (newIds: number[]) => {
-    const allStatues = (statues || []).map((animal) => ({
-      id: animal.id,
-      name: getStatueName(animal, tContest("contestForm.unknown_statue")),
-    }));
+    const allStatues = (statues || []).map((animal) => toStatueItem(animal, unknownStatue));
     setSelectedStatues(allStatues.filter((s) => newIds.includes(s.id)));
   };
 
@@ -153,7 +167,7 @@ export default function ContestForm({
       selectedSpecialCoatIds={selectedSpecialCoatIds}
       onSpecialCoatIdsChange={setSelectedSpecialCoatIds}
       isSubmitting={isSubmitting}
-      onCancel={onCancel}
+      onCancel={handleCancel}
     />
   );
 }

@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { calculateAnimalStats } from "./ContestUtil";
+import { calculateAnimalStats, getStatueImagePath } from "./ContestUtil";
 
 const makeDonation = (
   animalId: number,
@@ -94,5 +94,17 @@ describe("calculateAnimalStats", () => {
     const names = result.rankedUser.map((u) => u.name);
     expect(names).toContain("UpjersName");
     expect(names).toContain("NurDiscord");
+  });
+});
+
+describe("getStatueImagePath", () => {
+  test("baut den Pfad zum Statuen-Bild aus Biom und Tier", () => {
+    const animal = { id: 418, identifier: "kodiak_bear", biome: { identifier: "mountain" } } as any;
+    expect(getStatueImagePath(animal)).toBe("/images/animals/mountain/kodiak_bear/statue/image.jpg");
+  });
+
+  test("liefert undefined ohne Biom oder Identifier", () => {
+    expect(getStatueImagePath({ id: 1, identifier: "lion", biome: null } as any)).toBeUndefined();
+    expect(getStatueImagePath(null)).toBeUndefined();
   });
 });
