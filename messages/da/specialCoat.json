@@ -7,7 +7,6 @@
   "form": {
     "createSpecialCoat": "Opret fargevariant",
     "editSpecialCoat": "Rediger fargevariant",
-    "saveSpecialCoat": "Gem",
     "translationSection": {
       "title": "Oversættelser (Navn & Farve)",
       "fields": {

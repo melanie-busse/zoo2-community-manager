@@ -7,7 +7,6 @@
   "form": {
     "createSpecialCoat": "Crear variante de color",
     "editSpecialCoat": "Editar variante de color",
-    "saveSpecialCoat": "Guardar",
     "translationSection": {
       "title": "Traducciones (Nombre & Color)",
       "fields": {
