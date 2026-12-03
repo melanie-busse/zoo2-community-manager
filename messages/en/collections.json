@@ -46,6 +46,9 @@
     "type": "Type",
     "animal": "Animal",
     "statue": "Statue",
+    "variant": "Color variant",
+    "decoration": "Decoration",
+    "item": "Item",
     "level": "Level",
     "messages": {
       "createSuccess": "Collection has been created",

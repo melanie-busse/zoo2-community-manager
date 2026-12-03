@@ -91,7 +91,7 @@ export default function CollectionInventoryContent({
       );
       if (!inReward && !inRequirements) return false;
     }
-    if (onlyWithStatue && !c.requirements.some((r) => r.type === "DECORATION" && r.animal)) return false;
+    if (onlyWithStatue && !c.requirements.some((r) => r.type === "STATUE")) return false;
     if (onlyWithDecoration && !c.requirements.some((r) => r.decoration)) return false;
     if (onlyCompleted && !isCollectionCompleted(c, completedMap.get(c.id) ?? new Set())) return false;
     if (onlyOpen && isCollectionCompleted(c, completedMap.get(c.id) ?? new Set())) return false;

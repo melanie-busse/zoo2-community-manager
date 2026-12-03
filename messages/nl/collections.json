@@ -46,6 +46,9 @@
     "type": "Type",
     "animal": "Dier",
     "statue": "Standbeeld",
+    "variant": "Kleurvariant",
+    "decoration": "Decoratie",
+    "item": "Item",
     "level": "Niveau",
     "messages": {
       "createSuccess": "Verzamelalbum is aangemaakt",

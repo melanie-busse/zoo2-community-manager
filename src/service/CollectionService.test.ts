@@ -14,7 +14,7 @@ vi.mock("@/lib/prisma", () => ({
     collection: { findMany: vi.fn(), delete: vi.fn() },
     collectionText: { deleteMany: vi.fn(), createMany: vi.fn() },
     collectionRequirement: { deleteMany: vi.fn(), createMany: vi.fn() },
-    contestStatue: { findMany: vi.fn() },
+    decoration: { findMany: vi.fn() },
   },
 }));
 
@@ -23,7 +23,7 @@ import {
   createCollection,
   updateCollection,
   deleteCollection,
-  getAllContestStatues,
+  getAllDecorationOptions,
 } from "@/service/CollectionService";
 
 const prismaMock = prisma as any;
@@ -34,7 +34,9 @@ const baseInput = {
   rewardSpecialCoatId: null,
   stars: 2,
   texts: [{ languageCode: "de", name: "Mein Album" }],
-  requirements: [{ type: "ANIMAL" as const, animalId: 5, statueId: null, requiredLevel: 3, sortOrder: 0 }],
+  requirements: [
+    { type: "ANIMAL" as const, animalId: 5, specialCoatId: null, decorationId: null, requiredLevel: 3, sortOrder: 0 },
+  ],
 };
 
 describe("CollectionService", () => {
@@ -81,15 +83,32 @@ describe("CollectionService", () => {
     expect(prismaMock.collection.delete).toHaveBeenCalledWith({ where: { id: 9 } });
   });
 
-  test("getAllContestStatues returns array with id, animalName, contestName", async () => {
-    prismaMock.contestStatue.findMany.mockResolvedValue([
-      {
-        id: 1,
-        animal: { animaltext: [{ animalName: "Löwe" }], identifier: "lion" },
-        contest: { endDate: new Date("2024-03-01") },
-      },
+  test("updateCollection keeps color variant, statue and decoration references", async () => {
+    await updateCollection(7, {
+      ...baseInput,
+      requirements: [
+        { type: "ANIMAL", animalId: 5, specialCoatId: 12, decorationId: null, requiredLevel: null, sortOrder: 0 },
+        { type: "STATUE", animalId: 418, specialCoatId: null, decorationId: null, requiredLevel: null, sortOrder: 1 },
+        { type: "DECORATION", animalId: null, specialCoatId: null, decorationId: 3, requiredLevel: null, sortOrder: 2 },
+      ],
+    });
+    const rows = txMock.collectionRequirement.createMany.mock.calls[0][0].data;
+    expect(rows).toEqual([
+      expect.objectContaining({ type: "ANIMAL", animalId: 5, specialCoatId: 12, decorationId: null }),
+      expect.objectContaining({ type: "STATUE", animalId: 418, specialCoatId: null, decorationId: null }),
+      expect.objectContaining({ type: "DECORATION", animalId: null, specialCoatId: null, decorationId: 3 }),
     ]);
-    const result = await getAllContestStatues();
-    expect(result).toEqual([{ id: 1, animalName: "Löwe", contestName: "2024" }]);
+  });
+
+  test("getAllDecorationOptions returns sorted options with image path", async () => {
+    prismaMock.decoration.findMany.mockResolvedValue([
+      { id: 2, identifier: "snowman", texts: [{ name: "Schneemann" }], category: { identifier: "winter" } },
+      { id: 1, identifier: "bench", texts: [], category: { identifier: "park" } },
+    ]);
+    const result = await getAllDecorationOptions("de");
+    expect(result).toEqual([
+      { value: "1", label: "bench", image: "/images/decorations/park/bench/image.jpg" },
+      { value: "2", label: "Schneemann", image: "/images/decorations/winter/snowman/image.jpg" },
+    ]);
   });
 });

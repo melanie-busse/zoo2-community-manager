@@ -46,6 +46,9 @@
     "type": "Typ",
     "animal": "Tier",
     "statue": "Statue",
+    "variant": "Variante de couleur",
+    "decoration": "Décoration",
+    "item": "Élément",
     "level": "Level",
     "messages": {
       "createSuccess": "Sammelalbum wurde angelegt",

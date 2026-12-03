@@ -8,16 +8,32 @@ export type Decoration = {
   category: { identifier: string };
 };
 
+/**
+ * Requirement kinds as stored in collectionrequirement:
+ * - ANIMAL:      animalId (+ specialCoatId for a color variant)
+ * - STATUE:      animalId (the statue of that animal)
+ * - DECORATION:  decorationId
+ */
+export type CollectionRequirementType = "ANIMAL" | "DECORATION" | "STATUE";
+
 export type CollectionRequirement = {
   id: number;
-  type: "ANIMAL" | "DECORATION" | "STATUE";
+  type: CollectionRequirementType;
   requiredLevel: number | null;
   itemName: string;
   sortOrder: number;
   animal: Animal | null;
   specialCoat: SpecialCoat | null;
   decoration: Decoration | null;
-  statue: { id: number; animalName: string; contestName: string; animalIdentifier: string; biomeIdentifier: string } | null;
+};
+
+export type CollectionRequirementInput = {
+  type: CollectionRequirementType;
+  animalId: number | null;
+  specialCoatId: number | null;
+  decorationId: number | null;
+  requiredLevel: number | null;
+  sortOrder: number;
 };
 
 export type Collection = {
@@ -41,13 +57,7 @@ export type CollectionInput = {
   rewardSpecialCoatId: number | null;
   stars: number;
   texts: { languageCode: string; name: string }[];
-  requirements: {
-    type: "ANIMAL" | "STATUE";
-    animalId: number | null;
-    statueId: number | null;
-    requiredLevel: number | null;
-    sortOrder: number;
-  }[];
+  requirements: CollectionRequirementInput[];
 };
 
 export type RawCollection = {
@@ -58,12 +68,5 @@ export type RawCollection = {
   rewardAnimalId: number | null;
   rewardSpecialCoatId: number | null;
   texts: { languageCode: string; name: string }[];
-  requirements: {
-    id: number;
-    type: "ANIMAL" | "STATUE";
-    animalId: number | null;
-    statueId: number | null;
-    requiredLevel: number | null;
-    sortOrder: number;
-  }[];
+  requirements: (CollectionRequirementInput & { id: number })[];
 };

@@ -233,12 +233,11 @@ model ContestDonation {
 }
 
 model ContestStatue {
-  id                     Int                     @id @default(autoincrement())
-  contestId              Int
-  animalId               Int
-  animal                 Animal                  @relation(fields: [animalId], references: [id], onDelete: Cascade, map: "contestStatue_animalId_fkey")
-  contest                Contest                 @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestStatue_contestId_fkey")
-  collectionRequirements CollectionRequirement[]
+  id        Int     @id @default(autoincrement())
+  contestId Int
+  animalId  Int
+  animal    Animal  @relation(fields: [animalId], references: [id], onDelete: Cascade, map: "contestStatue_animalId_fkey")
+  contest   Contest @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestStatue_contestId_fkey")
 
   @@index([animalId], map: "conteststatue_animalId_fkey")
   @@index([contestId], map: "conteststatue_contestId_fkey")
@@ -540,15 +539,12 @@ model CollectionRequirement {
   animalId      Int?
   specialCoatId Int?
   decorationId  Int?
-  statueId      Int?
 
-  animal      Animal?        @relation(fields: [animalId], references: [id])
-  specialCoat SpecialCoat?   @relation(fields: [specialCoatId], references: [id])
-  decoration  Decoration?    @relation(fields: [decorationId], references: [id])
-  statue      ContestStatue? @relation(fields: [statueId], references: [id])
+  animal      Animal?      @relation(fields: [animalId], references: [id])
+  specialCoat SpecialCoat? @relation(fields: [specialCoatId], references: [id])
+  decoration  Decoration?  @relation(fields: [decorationId], references: [id])
 
   @@index([collectionId], map: "collectionRequirement_collectionId_idx")
-  @@index([statueId], map: "collectionRequirement_statueId_idx")
   @@map("collectionrequirement")
 }
 

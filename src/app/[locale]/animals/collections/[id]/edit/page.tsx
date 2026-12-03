@@ -9,7 +9,7 @@ import PageWrapper from "@/components/page-structure/page/PageWrapper";
 import PageHeader from "@/components/page-structure/page/PageHeader";
 import { getAllAnimals } from "@/service/AnimalService";
 import { getAllRegions } from "@/service/RegionService";
-import { getAllContestStatues, getAllSpecialCoatVariants, getCollectionForAdmin } from "@/service/CollectionService";
+import { getAllDecorationOptions, getAllSpecialCoatVariants, getCollectionForAdmin } from "@/service/CollectionService";
 import CollectionForm from "@/components/pages/animals/collections/CollectionForm";
 
 interface EditCollectionPageProps {
@@ -27,11 +27,11 @@ export default async function EditCollectionPage({ params }: EditCollectionPageP
     redirect(`/${locale}/animals/collections`);
   }
 
-  const [collection, allAnimalsRaw, allRegionsRaw, allStatues, allVariants, t] = await Promise.all([
+  const [collection, allAnimalsRaw, allRegionsRaw, allDecorations, allVariants, t] = await Promise.all([
     getCollectionForAdmin(collectionId),
     getAllAnimals(locale),
     getAllRegions(locale),
-    getAllContestStatues(),
+    getAllDecorationOptions(locale),
     getAllSpecialCoatVariants(locale),
     getTranslations({ locale, namespace: "collections" }),
   ]);
@@ -63,7 +63,7 @@ export default async function EditCollectionPage({ params }: EditCollectionPageP
         <CollectionForm
           collection={collection}
           allAnimals={allAnimals}
-          allStatues={allStatues}
+          allDecorations={allDecorations}
           allRegions={allRegions}
           allVariants={allVariants}
         />

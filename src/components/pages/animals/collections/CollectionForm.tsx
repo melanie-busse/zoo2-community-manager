@@ -12,14 +12,14 @@ import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
 import SearchableSelect from "@/components/ui/form/SearchableSelect";
 import { createCollectionOnClient, updateCollectionOnClient } from "@/service/frontend/Collection";
 import { SUPPORTED_LANGUAGES, FLAG_MAP } from "@/constants/languages";
-import type { RawCollection } from "@/types/collection";
+import type { CollectionRequirementInput, RawCollection } from "@/types/collection";
 
 interface CollectionFormProps {
   collection?: RawCollection;
   allAnimals: { id: number; identifier: string; name: string; image?: string }[];
-  allStatues: { id: number; animalName: string; contestName: string }[];
+  allDecorations: { value: string; label: string; image?: string }[];
   allRegions: { id: number; identifier: string; name: string }[];
-  allVariants: { value: string; label: string; image?: string }[];
+  allVariants: { value: string; label: string; image?: string; animalId?: number }[];
 }
 
 interface TextRow {
@@ -27,17 +27,65 @@ interface TextRow {
   name: string;
 }
 
+/** What a requirement row refers to. COAT is stored as type ANIMAL + specialCoatId. */
+type RequirementKind = "ANIMAL" | "COAT" | "STATUE" | "DECORATION";
+
 interface RequirementRow {
   id: number;
-  type: "ANIMAL" | "STATUE";
+  kind: RequirementKind;
   itemId: string;
   requiredLevel: string;
+}
+
+const toId = (value: number | null | undefined) => (value != null ? String(value) : "");
+
+export function toRequirementRow(
+  r: CollectionRequirementInput,
+  index: number,
+): RequirementRow {
+  const requiredLevel = toId(r.requiredLevel);
+  if (r.type === "DECORATION") {
+    return { id: index, kind: "DECORATION", itemId: toId(r.decorationId), requiredLevel };
+  }
+  if (r.type === "STATUE") {
+    return { id: index, kind: "STATUE", itemId: toId(r.animalId), requiredLevel };
+  }
+  if (r.specialCoatId != null) {
+    return { id: index, kind: "COAT", itemId: toId(r.specialCoatId), requiredLevel };
+  }
+  return { id: index, kind: "ANIMAL", itemId: toId(r.animalId), requiredLevel };
+}
+
+export function toRequirementInput(
+  row: RequirementRow,
+  sortOrder: number,
+  variantAnimalIds: Map<string, number | undefined>,
+): CollectionRequirementInput {
+  const id = row.itemId !== "" ? parseInt(row.itemId) : null;
+  const requiredLevel = row.requiredLevel !== "" ? parseInt(row.requiredLevel) : null;
+  const base = { animalId: null, specialCoatId: null, decorationId: null, requiredLevel, sortOrder };
+
+  switch (row.kind) {
+    case "COAT":
+      return {
+        ...base,
+        type: "ANIMAL",
+        specialCoatId: id,
+        animalId: row.itemId !== "" ? (variantAnimalIds.get(row.itemId) ?? null) : null,
+      };
+    case "STATUE":
+      return { ...base, type: "STATUE", animalId: id };
+    case "DECORATION":
+      return { ...base, type: "DECORATION", decorationId: id };
+    default:
+      return { ...base, type: "ANIMAL", animalId: id };
+  }
 }
 
 export default function CollectionForm({
   collection,
   allAnimals,
-  allStatues,
+  allDecorations,
   allRegions,
   allVariants,
 }: CollectionFormProps) {
@@ -63,19 +111,7 @@ export default function CollectionForm({
   );
 
   const [requirements, setRequirements] = useState<RequirementRow[]>(
-    collection?.requirements.map((r, i) => ({
-      id: i,
-      type: r.type,
-      itemId:
-        r.type === "ANIMAL"
-          ? r.animalId != null
-            ? String(r.animalId)
-            : ""
-          : r.statueId != null
-            ? String(r.statueId)
-            : "",
-      requiredLevel: r.requiredLevel != null ? String(r.requiredLevel) : "",
-    })) ?? [],
+    collection?.requirements.map(toRequirementRow) ?? [],
   );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -103,15 +139,21 @@ export default function CollectionForm({
     value: String(a.id),
     label: a.name || a.identifier,
   }));
-  const statueOptions = allStatues.map((s) => ({
-    value: String(s.id),
-    label: `${s.animalName} (${s.contestName})`,
-  }));
+  const variantOptions = allVariants.map((v) => ({ value: v.value, label: v.label }));
+  const decorationOptions = allDecorations.map((d) => ({ value: d.value, label: d.label }));
+  const variantAnimalIds = new Map(allVariants.map((v) => [v.value, v.animalId]));
+
+  const itemOptionsByKind: Record<RequirementKind, { value: string; label: string }[]> = {
+    ANIMAL: animalOptions,
+    STATUE: animalOptions,
+    COAT: variantOptions,
+    DECORATION: decorationOptions,
+  };
 
   const onAddRequirement = () => {
     setRequirements((prev) => [
       ...prev,
-      { id: Date.now(), type: "ANIMAL", itemId: "", requiredLevel: "" },
+      { id: Date.now(), kind: "ANIMAL", itemId: "", requiredLevel: "" },
     ]);
   };
   const onRemoveRequirement = (rowId: number | string) =>
@@ -120,8 +162,8 @@ export default function CollectionForm({
     setRequirements((prev) =>
       prev.map((r) => {
         if (r.id !== rowId) return r;
-        // Beim Wechsel des Typs das itemId zurücksetzen
-        if (key === "type") return { ...r, type: value as "ANIMAL" | "STATUE", itemId: "" };
+        // Beim Wechsel der Art das itemId zurücksetzen
+        if (key === "kind") return { ...r, kind: value as RequirementKind, itemId: "" };
         return { ...r, [key]: value };
       }),
     );
@@ -146,13 +188,7 @@ export default function CollectionForm({
       rewardSpecialCoatId: rewardSpecialCoatId !== "" ? parseInt(rewardSpecialCoatId) : null,
       stars: parseInt(stars) || 1,
       texts: texts.filter((tx) => tx.name.trim()),
-      requirements: requirements.map((r, i) => ({
-        type: r.type,
-        animalId: r.type === "ANIMAL" && r.itemId !== "" ? parseInt(r.itemId) : null,
-        statueId: r.type === "STATUE" && r.itemId !== "" ? parseInt(r.itemId) : null,
-        requiredLevel: r.requiredLevel !== "" ? parseInt(r.requiredLevel) : null,
-        sortOrder: i,
-      })),
+      requirements: requirements.map((r, i) => toRequirementInput(r, i, variantAnimalIds)),
     };
 
     setIsSubmitting(true);
@@ -262,25 +298,27 @@ export default function CollectionForm({
             rows={requirements}
             columns={[
               {
-                key: "type",
+                key: "kind",
                 label: t("form.type"),
                 type: "select",
                 $flex: 0.6,
                 allowDuplicates: true,
                 options: [
                   { value: "ANIMAL", label: t("form.animal") },
+                  { value: "COAT", label: t("form.variant") },
                   { value: "STATUE", label: t("form.statue") },
+                  { value: "DECORATION", label: t("form.decoration") },
                 ],
               },
               {
                 key: "itemId",
-                label: t("form.animal"),
+                label: t("form.item"),
                 type: "select",
                 $flex: 1.5,
                 allowDuplicates: true,
                 getOptions: (row) => [
                   { value: "", label: "—" },
-                  ...(row.type === "STATUE" ? statueOptions : animalOptions),
+                  ...itemOptionsByKind[row.kind as RequirementKind],
                 ],
               },
               {

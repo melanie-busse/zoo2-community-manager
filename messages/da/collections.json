@@ -46,6 +46,9 @@
     "type": "Type",
     "animal": "Dyr",
     "statue": "Statue",
+    "variant": "Farvevariant",
+    "decoration": "Dekoration",
+    "item": "Element",
     "level": "Niveau",
     "messages": {
       "createSuccess": "Samlealbum oprettet",

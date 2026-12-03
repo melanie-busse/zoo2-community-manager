@@ -46,6 +46,9 @@
     "type": "Tipo",
     "animal": "Animal",
     "statue": "Estatua",
+    "variant": "Variante de color",
+    "decoration": "Decoración",
+    "item": "Elemento",
     "level": "Nivel",
     "messages": {
       "createSuccess": "Álbum de colección creado",

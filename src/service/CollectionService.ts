@@ -1,6 +1,12 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { Collection, CollectionInput, RawCollection } from "@/types/collection";
+import {
+  Collection,
+  CollectionInput,
+  CollectionRequirementInput,
+  CollectionRequirementType,
+  RawCollection,
+} from "@/types/collection";
 
 function slugify(name: string): string {
   return name
@@ -32,12 +38,6 @@ export async function getAllCollections(locale: string): Promise<Collection[]> {
             include: {
               texts: { where: { languageCode: locale } },
               category: true,
-            },
-          },
-          statue: {
-            include: {
-              animal: { include: { biome: true, animaltext: { where: { languageCode: locale } } } },
-              contest: true,
             },
           },
         },
@@ -72,7 +72,7 @@ export async function getAllCollections(locale: string): Promise<Collection[]> {
     name: c.texts[0]?.name ?? c.identifier,
     requirements: c.requirements.map((r) => ({
       id: r.id,
-      type: r.type as "ANIMAL" | "DECORATION" | "STATUE",
+      type: r.type as CollectionRequirementType,
       requiredLevel: r.requiredLevel,
       itemName: r.itemName,
       sortOrder: r.sortOrder,
@@ -112,15 +112,6 @@ export async function getAllCollections(locale: string): Promise<Collection[]> {
               : undefined,
           }
         : null,
-      statue: r.statue
-        ? {
-            id: r.statue.id,
-            animalName: r.statue.animal.animaltext[0]?.animalName ?? r.statue.animal.identifier ?? "",
-            contestName: r.statue.contest.endDate.getFullYear().toString(),
-            animalIdentifier: r.statue.animal.identifier ?? "",
-            biomeIdentifier: r.statue.animal.biome?.identifier ?? "",
-          }
-        : null,
     })),
     rewardAnimal: c.rewardAnimal
       ? {
@@ -154,6 +145,29 @@ export async function getAllCollections(locale: string): Promise<Collection[]> {
   }));
 }
 
+/** Old rows store 0 instead of NULL for an empty reference. */
+const idOrNull = (id: number | null) => (id ? id : null);
+
+function toRequirementInput(r: {
+  id: number;
+  type: string;
+  animalId: number | null;
+  specialCoatId: number | null;
+  decorationId: number | null;
+  requiredLevel: number | null;
+  sortOrder: number;
+}): CollectionRequirementInput & { id: number } {
+  return {
+    id: r.id,
+    type: r.type as CollectionRequirementType,
+    animalId: idOrNull(r.animalId),
+    specialCoatId: idOrNull(r.specialCoatId),
+    decorationId: idOrNull(r.decorationId),
+    requiredLevel: r.requiredLevel ?? null,
+    sortOrder: r.sortOrder,
+  };
+}
+
 export async function getAllCollectionsForAdmin(): Promise<RawCollection[]> {
   const collections = await prisma.collection.findMany({
     include: {
@@ -163,7 +177,8 @@ export async function getAllCollectionsForAdmin(): Promise<RawCollection[]> {
           id: true,
           type: true,
           animalId: true,
-          statueId: true,
+          specialCoatId: true,
+          decorationId: true,
           requiredLevel: true,
           sortOrder: true,
         },
@@ -181,14 +196,7 @@ export async function getAllCollectionsForAdmin(): Promise<RawCollection[]> {
     rewardAnimalId: c.rewardAnimalId ?? null,
     rewardSpecialCoatId: c.rewardSpecialCoatId ?? null,
     texts: c.texts.map((t) => ({ languageCode: t.languageCode, name: t.name })),
-    requirements: c.requirements.map((r) => ({
-      id: r.id,
-      type: r.type as "ANIMAL" | "STATUE",
-      animalId: r.animalId ?? null,
-      statueId: r.statueId ?? null,
-      requiredLevel: r.requiredLevel ?? null,
-      sortOrder: r.sortOrder,
-    })),
+    requirements: c.requirements.map(toRequirementInput),
   }));
 }
 
@@ -198,7 +206,15 @@ export async function getCollectionForAdmin(id: number): Promise<RawCollection |
     include: {
       texts: { select: { languageCode: true, name: true } },
       requirements: {
-        select: { id: true, type: true, animalId: true, statueId: true, requiredLevel: true, sortOrder: true },
+        select: {
+          id: true,
+          type: true,
+          animalId: true,
+          specialCoatId: true,
+          decorationId: true,
+          requiredLevel: true,
+          sortOrder: true,
+        },
         orderBy: { sortOrder: "asc" },
       },
     },
@@ -212,18 +228,13 @@ export async function getCollectionForAdmin(id: number): Promise<RawCollection |
     rewardAnimalId: c.rewardAnimalId ?? null,
     rewardSpecialCoatId: c.rewardSpecialCoatId ?? null,
     texts: c.texts.map((t) => ({ languageCode: t.languageCode, name: t.name })),
-    requirements: c.requirements.map((r) => ({
-      id: r.id,
-      type: r.type as "ANIMAL" | "STATUE",
-      animalId: r.animalId ?? null,
-      statueId: r.statueId ?? null,
-      requiredLevel: r.requiredLevel ?? null,
-      sortOrder: r.sortOrder,
-    })),
+    requirements: c.requirements.map(toRequirementInput),
   };
 }
 
-export async function getAllSpecialCoatVariants(locale: string): Promise<{ value: string; label: string; image: string }[]> {
+export async function getAllSpecialCoatVariants(
+  locale: string,
+): Promise<{ value: string; label: string; image: string; animalId: number }[]> {
   const rows = await prisma.specialCoatsText.findMany({
     where: { languageCode: locale, color: { not: "" } },
     select: {
@@ -233,6 +244,7 @@ export async function getAllSpecialCoatVariants(locale: string): Promise<{ value
         select: {
           id: true,
           identifier: true,
+          animalId: true,
           animal: {
             select: {
               animaltext: { where: { languageCode: locale }, select: { animalName: true } },
@@ -257,25 +269,33 @@ export async function getAllSpecialCoatVariants(locale: string): Promise<{ value
           ? `/images/animals/${biomeIdentifier}/${animalIdentifier}/specialcoats/${coatFolder}/image.jpg`
           : "/images/placeholder.jpg";
       const animalName = r.specialcoat.animal.animaltext[0]?.animalName ?? animalIdentifier;
-      return { value: String(r.specialcoat.id), label: `${animalName} – ${r.color}`, image };
+      return {
+        value: String(r.specialcoat.id),
+        label: `${animalName} – ${r.color}`,
+        image,
+        animalId: r.specialcoat.animalId,
+      };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
 }
 
-export async function getAllContestStatues(): Promise<{ id: number; animalName: string; contestName: string }[]> {
-  const statues = await prisma.contestStatue.findMany({
+export async function getAllDecorationOptions(
+  locale: string,
+): Promise<{ value: string; label: string; image: string }[]> {
+  const decorations = await prisma.decoration.findMany({
     include: {
-      animal: { include: { animaltext: { where: { languageCode: "de" } } } },
-      contest: true,
+      texts: { where: { languageCode: locale } },
+      category: { select: { identifier: true } },
     },
-    orderBy: { id: "asc" },
   });
 
-  return statues.map((s) => ({
-    id: s.id,
-    animalName: s.animal.animaltext[0]?.animalName ?? s.animal.identifier ?? "",
-    contestName: s.contest.endDate.getFullYear().toString(),
-  }));
+  return decorations
+    .map((d) => ({
+      value: String(d.id),
+      label: d.texts[0]?.name ?? d.identifier,
+      image: `/images/decorations/${d.category.identifier}/${d.identifier}/image.jpg`,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 export async function createCollection(data: CollectionInput): Promise<{ id: number }> {
@@ -306,7 +326,8 @@ export async function createCollection(data: CollectionInput): Promise<{ id: num
           collectionId: collection.id,
           type: r.type,
           animalId: r.animalId,
-          statueId: r.statueId,
+          specialCoatId: r.specialCoatId,
+          decorationId: r.decorationId,
           requiredLevel: r.requiredLevel,
           sortOrder: r.sortOrder,
           itemName: "",
@@ -347,7 +368,8 @@ export async function updateCollection(id: number, data: CollectionInput): Promi
           collectionId: id,
           type: r.type,
           animalId: r.animalId,
-          statueId: r.statueId,
+          specialCoatId: r.specialCoatId,
+          decorationId: r.decorationId,
           requiredLevel: r.requiredLevel,
           sortOrder: r.sortOrder,
           itemName: "",
