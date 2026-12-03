@@ -17,6 +17,7 @@ import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeDecorationOnClient } from "@/service/frontend/BiomeDecoration";
+import { getDecorationName, getDecorationBiomeName } from "@/store/useDecorationStore";
 import type { BiomeDecorationItem } from "./BiomeDecorationOverviewContent";
 
 const InfoRow = styled.div`
@@ -44,7 +45,7 @@ export default function BiomeDecorationMobileCard({ decoration }: { decoration: 
   const router = useRouter();
   const isAdmin = hasMinimumRole(session, "Director") || isMayor(session);
 
-  const name = decoration.texts[0]?.name ?? decoration.identifier;
+  const name = getDecorationName(decoration);
   const imgSrc = `/images/biomes/${decoration.biome.identifier}/decoration/${decoration.identifier}/image.webp`;
 
   const handleDelete = async () => {
@@ -90,6 +91,10 @@ export default function BiomeDecorationMobileCard({ decoration }: { decoration: 
       </CardHeaderRow>
       <CardDivider />
       <CardStatsRow>
+        <InfoRow>
+          <span>{t("biome")}</span>
+          <span>{getDecorationBiomeName(decoration)}</span>
+        </InfoRow>
         <InfoRow>
           <span>{t("price")}</span>
           <CurrencyBadge value={decoration.price} type={toCurrencyType(decoration.pricetype)} />

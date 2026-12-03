@@ -13,6 +13,12 @@ import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeDecorationOnClient } from "@/service/frontend/BiomeDecoration";
+import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
+import {
+  useDecorationStore,
+  getDecorationName,
+  getDecorationBiomeName,
+} from "@/store/useDecorationStore";
 import type { BiomeDecorationItem } from "./BiomeDecorationOverviewContent";
 
 function toCurrencyType(pricetype: number): "Diamond" | "Zoodollar" {
@@ -29,6 +35,9 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
   const router = useRouter();
   const { data: session } = useSession();
   const isAdmin = hasMinimumRole(session, "Director") || isMayor(session);
+  const sortBy = useDecorationStore((state) => state.sortBy);
+  const sortDirection = useDecorationStore((state) => state.sortDirection);
+  const toggleSort = useDecorationStore((state) => state.toggleSort);
 
   const handleDelete = async (id: number) => {
     const confirmed = await confirmDeleteDialog({
@@ -52,8 +61,20 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
       <thead>
         <tr>
           <th></th>
-          <th>{t("name")}</th>
-          <th>{t("biome")}</th>
+          <SortableTableHeader
+            label={t("name")}
+            onSort={() => toggleSort("name")}
+            columnKey="name"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
+          <SortableTableHeader
+            label={t("biome")}
+            onSort={() => toggleSort("biomeName")}
+            columnKey="biomeName"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
           <Styles.TableHeaderRight>{t("price")}</Styles.TableHeaderRight>
           <Styles.TableHeaderRight>{t("popularity")}</Styles.TableHeaderRight>
           {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
@@ -61,7 +82,7 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
       </thead>
       <tbody>
         {decorations.map((deco) => {
-          const name = deco.texts[0]?.name ?? deco.identifier;
+          const name = getDecorationName(deco);
           const imgSrc = `/images/biomes/${deco.biome.identifier}/decoration/${deco.identifier}/image.webp`;
 
           return (
@@ -86,7 +107,7 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
               <td>
                 <strong>{name}</strong>
               </td>
-              <td>{deco.biome.identifier}</td>
+              <td>{getDecorationBiomeName(deco)}</td>
               <Styles.TableCellRight>
                 <CurrencyBadge value={deco.price} type={toCurrencyType(deco.pricetype)} />
               </Styles.TableCellRight>
