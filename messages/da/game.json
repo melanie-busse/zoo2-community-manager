@@ -2,6 +2,7 @@
   "overview_title": "Enrichment Items",
   "overview_unit": "Legetøj",
   "name": "Navn",
+  "biome": "Biom",
   "price": "Pris",
   "repair": "Reparationsomkostninger",
   "search_placeholder": "Søg enrichment items...",

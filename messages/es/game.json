@@ -2,6 +2,7 @@
   "overview_title": "Elementos de enriquecimiento",
   "overview_unit": "Juguetes",
   "name": "Nombre",
+  "biome": "Bioma",
   "price": "Precio",
   "repair": "Costes de reparación",
   "search_placeholder": "Buscar elementos de enriquecimiento...",

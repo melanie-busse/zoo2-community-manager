@@ -2,6 +2,7 @@
   "overview_title": "Enrichment Items",
   "overview_unit": "Enrichment Games",
   "name": "Name",
+  "biome": "Biome",
   "price": "Price",
   "repair": "Repair Costs",
   "search_placeholder": "Search enrichment items...",

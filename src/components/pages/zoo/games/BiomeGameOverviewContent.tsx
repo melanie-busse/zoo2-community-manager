@@ -44,6 +44,12 @@ export default function BiomeGameOverviewContent({ games, biomes }: BiomeGameOve
     setInitialGames(games);
   }, [games, setInitialGames]);
 
+  const biomeNames = React.useMemo(
+    () => new Map(biomes.map((b) => [b.identifier, b.biomestext[0]?.biomeName ?? b.identifier])),
+    [biomes],
+  );
+  const getBiomeName = (identifier: string) => biomeNames.get(identifier) ?? identifier;
+
   const hasItems = currentItems.length > 0;
 
   return (
@@ -53,11 +59,11 @@ export default function BiomeGameOverviewContent({ games, biomes }: BiomeGameOve
       {hasItems ? (
         <>
           <DesktopView>
-            <BiomeGameDesktopTable games={currentItems} />
+            <BiomeGameDesktopTable games={currentItems} getBiomeName={getBiomeName} />
           </DesktopView>
           <MobileCardList>
             {currentItems.map((game) => (
-              <BiomeGameMobileCard key={game.id} game={game} />
+              <BiomeGameMobileCard key={game.id} game={game} biomeName={getBiomeName(game.biomeIdentifier)} />
             ))}
           </MobileCardList>
         </>

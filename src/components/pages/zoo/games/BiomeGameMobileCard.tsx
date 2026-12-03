@@ -31,7 +31,7 @@ function toCurrencyType(pricetype: number): "Diamond" | "Zoodollar" {
   return pricetype === 2 ? "Diamond" : "Zoodollar";
 }
 
-export default function BiomeGameMobileCard({ game }: { game: BiomeGame }) {
+export default function BiomeGameMobileCard({ game, biomeName }: { game: BiomeGame; biomeName: string }) {
   const t = useTranslations("game");
   const tCommon = useTranslations("common");
   const { data: session } = useSession();
@@ -80,6 +80,10 @@ export default function BiomeGameMobileCard({ game }: { game: BiomeGame }) {
       </CardHeaderRow>
       <CardDivider />
       <CardStatsRow>
+        <InfoRow>
+          <span>{t("biome")}</span>
+          <span>{biomeName}</span>
+        </InfoRow>
         <InfoRow>
           <span>{t("price")}</span>
           <CurrencyBadge value={game.price} type={toCurrencyType(game.pricetype)} />

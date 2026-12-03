@@ -2,6 +2,7 @@
   "overview_title": "Spielgeräte",
   "overview_unit": "Spielgeräte",
   "name": "Name",
+  "biome": "Biom",
   "price": "Preis",
   "repair": "Reparaturkosten",
   "search_placeholder": "Spielgeräte suchen...",

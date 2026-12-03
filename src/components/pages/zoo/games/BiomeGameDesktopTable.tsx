@@ -21,9 +21,10 @@ function toCurrencyType(pricetype: number): "Diamond" | "Zoodollar" {
 
 interface BiomeGameDesktopTableProps {
   games: BiomeGame[];
+  getBiomeName: (identifier: string) => string;
 }
 
-export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTableProps) {
+export default function BiomeGameDesktopTable({ games, getBiomeName }: BiomeGameDesktopTableProps) {
   const t = useTranslations("game");
   const tCommon = useTranslations("common");
   const router = useRouter();
@@ -53,6 +54,7 @@ export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTablePr
         <tr>
           <th></th>
           <th>{t("name")}</th>
+          <th>{t("biome")}</th>
           <Styles.TableHeaderRight>{t("price")}</Styles.TableHeaderRight>
           <Styles.TableHeaderRight>{t("repair")}</Styles.TableHeaderRight>
           {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
@@ -79,6 +81,7 @@ export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTablePr
               <td>
                 <strong>{name}</strong>
               </td>
+              <td>{getBiomeName(game.biomeIdentifier)}</td>
               <Styles.TableCellRight>
                 <CurrencyBadge value={game.price} type={toCurrencyType(game.pricetype)} />
               </Styles.TableCellRight>
