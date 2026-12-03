@@ -1,15 +1,39 @@
 import { vi, describe, test, expect, beforeEach } from "vitest";
 import prisma from "@/lib/prisma";
 
-import { getAllOrigins } from "./OriginService";
+import { getAllOrigins, updateOrigin } from "./OriginService";
 
 vi.mock("@/lib/prisma", () => ({
   default: {
     origin: {
       findMany: vi.fn(),
+      update: vi.fn(),
     },
   },
 }));
+
+describe("updateOrigin", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  test("löscht Übersetzungen entfernter Sprachen und upsertet die übrigen", async () => {
+    vi.mocked(prisma.origin.update).mockResolvedValue({} as any);
+
+    await updateOrigin(7, {
+      identifier: "shop",
+      texts: [{ languageCode: "de", originName: "Laden", originDescription: "" }],
+    });
+
+    const arg = vi.mocked(prisma.origin.update).mock.calls[0][0] as any;
+    expect(arg.where).toEqual({ id: 7 });
+    expect(arg.data.origintext.deleteMany).toEqual({ languageCode: { notIn: ["de"] } });
+    expect(arg.data.origintext.upsert).toHaveLength(1);
+    expect(arg.data.origintext.upsert[0].where).toEqual({
+      originId_languageCode: { originId: 7, languageCode: "de" },
+    });
+  });
+});
 
 describe("Origin Service", () => {
   beforeEach(() => {

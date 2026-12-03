@@ -10,9 +10,9 @@
   "form": {
     "create_origin": "Herkomst toevoegen",
     "edit_origin": "Herkomst bewerken",
-    "save_origin": "Herkomst opslaan",
     "basic_info": "Basisgegevens",
     "translations": "Vertalingen",
+    "language": "Taal",
     "description": "Beschrijving",
     "messages": {
       "createSuccess": "Herkomst succesvol aangemaakt",

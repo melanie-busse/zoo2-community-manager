@@ -10,9 +10,9 @@
   "form": {
     "create_origin": "Herkunft anlegen",
     "edit_origin": "Herkunft bearbeiten",
-    "save_origin": "Herkunft speichern",
     "basic_info": "Stammdaten",
     "translations": "Übersetzungen",
+    "language": "Sprache",
     "description": "Beschreibung",
     "messages": {
       "createSuccess": "Herkunft erfolgreich angelegt",

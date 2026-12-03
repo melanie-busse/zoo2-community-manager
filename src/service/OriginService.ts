@@ -69,6 +69,10 @@ export async function updateOrigin(id: number, data: OriginPayload) {
     data: {
       identifier: data.identifier,
       origintext: {
+        // Remove translations whose language was removed in the form
+        deleteMany: {
+          languageCode: { notIn: data.texts.map((tx) => tx.languageCode) },
+        },
         upsert: data.texts.map((tx) => ({
           where: {
             originId_languageCode: {
