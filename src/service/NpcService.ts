@@ -60,6 +60,10 @@ export async function updateNpc(id: number, data: NpcPayload) {
       optainedFrom: data.optainedFrom,
       popularity: data.popularity,
       texts: {
+        // Remove translations whose language was removed in the form
+        deleteMany: {
+          languageCode: { notIn: data.texts.map((tx) => tx.languageCode) },
+        },
         upsert: data.texts.map((tx) => ({
           where: { npcId_languageCode: { npcId: id, languageCode: tx.languageCode } },
           create: { languageCode: tx.languageCode, name: tx.name, description: tx.description },

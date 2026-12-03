@@ -19,7 +19,6 @@
     "description": "Descripción",
     "create_npc": "Añadir NPC",
     "edit_npc": "Editar NPC",
-    "save_npc": "Guardar NPC",
     "messages": {
       "requiredIdentifier": "Por favor, introduce un identificador.",
       "requiredOptainedFrom": "Por favor, indica cómo se obtiene el NPC.",
