@@ -159,11 +159,10 @@ export const createEmptyForm = (languages: Array<{ code: string }>) => ({
   breedingDuration: null,
   breedingProbability: null,
   releaseDate: null,
-  animaltext: languages.map((lang) => ({
-    languageCode: lang.code,
-    animalName: "",
-    animalDescription: "",
-  })),
+  // German is required on save, so a new animal starts with a German row only.
+  animaltext: languages
+    .filter((lang) => lang.code === "de")
+    .map((lang) => ({ languageCode: lang.code, animalName: "", animalDescription: "" })),
   animalxp: [],
   animalorigins: [],
   animalperenclosure: [],
@@ -183,6 +182,10 @@ export const mapAnimalToForm = (data: any, languages: Array<{ code: string }>) =
 
   return {
     ...data,
+    // The old form stored an empty row for every language; don't show those as translations.
+    animaltext: (data.animaltext ?? []).filter(
+      (t: any) => t.animalName || t.animalDescription,
+    ),
     currencyId: data.priceTypeId ?? 1,
     releaseDate: formatInitialDate(data.releaseDate),
     actions: {

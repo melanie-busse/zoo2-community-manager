@@ -1,5 +1,10 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render as rtlRender, screen, fireEvent, waitFor } from "@testing-library/react";
+import { ThemeProvider } from "styled-components";
+import { theme } from "@/styles/theme";
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 import { useAnimalStore } from "@/store/useAnimalStore";
@@ -124,6 +129,19 @@ describe("AnimalForm Integration Tests", () => {
     expect(mockSetEditingAnimal).not.toHaveBeenCalled();
   });
 
+  test("Abbrechen leert den Store und navigiert ohne Speichern zur Tierübersicht", () => {
+    render(
+      <AnimalForm languages={mockLanguages} biomes={mockBiomes} originsData={mockOrigins} />,
+    );
+    mockClearEditingAnimal.mockClear();
+
+    fireEvent.click(screen.getByRole("button", { name: "common.messages.cancel" }));
+
+    expect(mockClearEditingAnimal).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledWith("/animals");
+    expect(mockSaveAnimal).not.toHaveBeenCalled();
+  });
+
   test("initialisiert den Store mit vorhandenem Tier im Edit-Modus", () => {
     render(
       <AnimalForm
@@ -144,7 +162,7 @@ describe("AnimalForm Integration Tests", () => {
       <AnimalForm languages={mockLanguages} biomes={mockBiomes} originsData={mockOrigins} />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(toast.warn).toHaveBeenCalledWith("animal.form.requiredName");
@@ -163,7 +181,7 @@ describe("AnimalForm Integration Tests", () => {
       <AnimalForm languages={mockLanguages} biomes={mockBiomes} originsData={mockOrigins} />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(toast.warn).toHaveBeenCalledWith("animal.form.requiredBiome");
@@ -180,7 +198,7 @@ describe("AnimalForm Integration Tests", () => {
     );
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockSaveAnimal).toHaveBeenCalledTimes(1);
@@ -199,7 +217,7 @@ describe("AnimalForm Integration Tests", () => {
     mockSaveAnimal.mockResolvedValue(99);
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockClearEditingAnimal).toHaveBeenCalled();
@@ -218,7 +236,7 @@ describe("AnimalForm Integration Tests", () => {
     mockSaveAnimal.mockResolvedValue(false);
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockSaveAnimal).toHaveBeenCalled();
@@ -235,7 +253,7 @@ describe("AnimalForm Integration Tests", () => {
     );
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith("/animals/99");
@@ -258,7 +276,7 @@ describe("AnimalForm Integration Tests", () => {
     mockSaveAnimal.mockResolvedValue(10);
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith("/animals/10");
@@ -273,7 +291,7 @@ describe("AnimalForm Integration Tests", () => {
     );
 
     fireEvent.change(screen.getByLabelText("Gehege"), { target: { value: "3" } });
-    fireEvent.click(screen.getByRole("button", { name: "animal.form.saveAnimal" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockSaveAnimal).toHaveBeenCalledWith(

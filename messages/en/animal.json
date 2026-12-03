@@ -12,7 +12,6 @@
   "form": {
     "createAnimal": "Create New Animal",
     "editAnimal": "Edit Animal",
-    "saveAnimal": "Save Animal",
     "requiredName": "Please enter a German name!",
     "requiredBiome": "Please select an enclosure!",
     "selectAnimal": "Select Animal *",
