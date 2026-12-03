@@ -27,5 +27,12 @@
   "col_startup": "Start Up Cost",
   "col_extend": "Cost to Extend",
   "col_stamps": "Stamps",
-  "col_cost_per_stamp": "Cost per Stamp"
+  "col_cost_per_stamp": "Cost per Stamp",
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "duration_days": "{count, plural, one {# day} other {# days}}"
 }

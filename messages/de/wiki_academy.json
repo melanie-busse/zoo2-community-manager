@@ -27,5 +27,12 @@
   "col_startup": "Startkosten",
   "col_extend": "Verlängerungskosten",
   "col_stamps": "Stempel",
-  "col_cost_per_stamp": "Kosten pro Stempel"
+  "col_cost_per_stamp": "Kosten pro Stempel",
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Silber",
+    "gold": "Gold",
+    "platinum": "Platin"
+  },
+  "duration_days": "{count, plural, one {# Tag} other {# Tage}}"
 }

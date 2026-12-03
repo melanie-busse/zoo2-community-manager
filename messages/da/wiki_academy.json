@@ -3,7 +3,7 @@
   "intro": "Zoo Academy er en premium-kontofunktion, der giver dig mulighed for at låse op for daglige gaver og bonusser til din zoo, når den aktiveres med diamanter. Nogle fordele inkluderer at høste ekstra erfaring for at passe dyr, indsamle flere mønter fra butikker og entréboder, indsamle daglige gaver i form af skattekistestykker og endda bonusser til forskellige aspekter af avl. Når du når niveau 10, vil Madame Yu, direktøren for Zoo Academy, præsentere sig selv og give dig de første mesterskabsopgaver.",
 
   "membership_title": "Medlemskabsniveauer",
-  "membership_body": "Der er fire medlemskabsniveauer: Bronze, Silver, Gold og Platinum. Efterhånden som du stiger i niveau i Academy, kan du låse op for fordelene ved hvert niveau ved at købe det passende medlemskab. Et Bronze-medlemskab giver dig alle oplåste Bronze-niveaufordele. Et Silver-medlemskab giver dig alle oplåste Silver- og Bronze-niveaufordele. Et Gold-medlemskab giver dig alle oplåste Gold-, Silver- og Bronze-niveaufordele. Et Platinum-medlemskab giver alle oplåste fordele fra Platinum-, Gold-, Silver- og Bronze-niveauer. Hvis du dog ikke har låst nogen fordele op på et bestemt niveau, kan du ikke købe det niveaus medlemskab, før du låser mindst ét ​​sæt op på niveauet.",
+  "membership_body": "Der er fire medlemskabsniveauer: Bronze, Sølv, Guld og Platin. Efterhånden som du stiger i niveau i Academy, kan du låse op for fordelene ved hvert niveau ved at købe det passende medlemskab. Et Bronze-medlemskab giver dig alle oplåste Bronze-niveaufordele. Et Sølv-medlemskab giver dig alle oplåste Sølv- og Bronze-niveaufordele. Et Guld-medlemskab giver dig alle oplåste Guld-, Sølv- og Bronze-niveaufordele. Et Platin-medlemskab giver alle oplåste fordele fra Platin-, Guld-, Sølv- og Bronze-niveauer. Hvis du dog ikke har låst nogen fordele op på et bestemt niveau, kan du ikke købe det niveaus medlemskab, før du låser mindst ét sæt op på niveauet.",
 
   "stamps_title": "Frimærker",
   "stamps_body": "Når du forlænger et medlemskab, kan du optjene frimærker. 10 frimærker giver dig 1 VIP-mønt. Hvis dit abonnement er udløbet, og du køber et nyt abonnement, får du ikke frimærker! En nem løsning er at købe 1 dag Bronze og derefter forlænge med et abonnement, der giver frimærker. Når du udfylder et frimærkekort fra den 19. juni 2023, får du VIP-mønter, så du kan spare dem op og vælge en belønning på et senere tidspunkt. Hvert abonnementsniveau tilbyder eksklusive dyrevalg. Når dit frimærkekort er fuldt, kan du indløse et dyr fra dit nuværende abonnementsniveau eller derunder.",
@@ -27,5 +27,12 @@
   "col_startup": "Startomkostning",
   "col_extend": "Pris for forlængelse",
   "col_stamps": "Frimærker",
-  "col_cost_per_stamp": "Pris pr. frimærke"
+  "col_cost_per_stamp": "Pris pr. frimærke",
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Sølv",
+    "gold": "Guld",
+    "platinum": "Platin"
+  },
+  "duration_days": "{count, plural, one {# dag} other {# dage}}"
 }
