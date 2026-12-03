@@ -62,7 +62,7 @@
     "bonus_academy": "Zoo Akademi: Øget basisprocent efter biom. Varierer afhængigt af arten.",
     "bonus_fertility": "Frugtbarhedsfoder: Standard giver basis-%; Premium giver 4x basis-% (kan stables); Videoreklame giver basis-% (grænse 1 pr. avl, op til 20 reklamer pr. 24 timer).",
     "bonus_failed": "Mislykket avl: Tilføjer basis-% eller 10 % (afhængigt af hvilken der er lavest) pr. mislykket forsøg. Maksimum 75 % bonus. Overføres på tværs af regioner og pladser.",
-    "bonus_region": "Regionsbonус: +50 % basisrate i den matchende region (Grantræslunden=Skov, Kujali Park=Sletter & Savanne, Oceanside=Vand, Polarpark=Is, Regnskovspark=Jungle).",
+    "bonus_region": "Regionsbonus: +50 % basisrate i den matchende region (Granskov=Skov, Kujali Park=Sletter & Savanne, Kystzoo=Vand, Polarpark=Is, Regnskovspark=Jungle).",
 
     "special_coats_title": "Særlige pelsfarver",
     "special_coats_body": "Tryk på den blå info-knap på et avlsskjul for at se chancerne for særlige pelsfarver for den pågældende art. Chancerne øges under særlige events. Forældrenes farver påvirker, hvilke farvevalg der er tilgængelige for babyen.",
@@ -77,7 +77,15 @@
     "region_bonus_body": "Avl i den matchende region for en art giver +50 % på basisraten for særlige pelsfarver.",
 
     "col_region": "Region",
-    "col_biome": "Biom"
+    "col_biome": "Biom",
+    "region_biomes": {
+      "mainzoo": { "region": "Hovedzoo", "biome": "Alle biomer" },
+      "firgrove": { "region": "Granskov", "biome": "Skov" },
+      "kujalipark": { "region": "Kujali Park", "biome": "Sletter & Savanne" },
+      "oceansidezoo": { "region": "Kystzoo", "biome": "Vand" },
+      "polarpark": { "region": "Polarpark", "biome": "Is" },
+      "rainforestpark": { "region": "Regnskovspark", "biome": "Jungle" }
+    }
   },
   "super_deals": {
     "title": "Super-tilbud",

@@ -77,7 +77,15 @@
     "region_bonus_body": "Breeding in the matching region for a species gives +50% on the base special coat rate.",
 
     "col_region": "Region",
-    "col_biome": "Biome"
+    "col_biome": "Biome",
+    "region_biomes": {
+      "mainzoo": { "region": "Main Zoo", "biome": "All biomes" },
+      "firgrove": { "region": "Fir Grove", "biome": "Forest" },
+      "kujalipark": { "region": "Kujali Park", "biome": "Plains & Savanna" },
+      "oceansidezoo": { "region": "Oceanside Zoo", "biome": "Water" },
+      "polarpark": { "region": "Polar Park", "biome": "Ice" },
+      "rainforestpark": { "region": "Rainforest Park", "biome": "Jungle" }
+    }
   },
   "super_deals": {
     "title": "Super Deals",

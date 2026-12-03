@@ -62,7 +62,7 @@
     "bonus_academy": "Zoo-Akademie: Erhöhter Basis-Prozentsatz nach Biom. Variiert je nach Art.",
     "bonus_fertility": "Fruchtbarkeitsfutter: Standard gibt Basis-%; Premium gibt 4x Basis-% (stapelbar); Videowerbung gibt Basis-% (Limit 1 pro Zucht, bis zu 20 Werbungen pro 24 Stunden).",
     "bonus_failed": "Fehlzucht: Fügt Basis-% oder 10 % (je nachdem, welcher Wert niedriger ist) pro Fehlversuch hinzu. Maximum 75 % Bonus. Wird über Regionen und Plätze hinweg übertragen.",
-    "bonus_region": "Regions-Bonus: +50 % Basisrate in der passenden Region (Tannenwald=Wald, Kujali-Park=Ebenen & Savanne, Küstenzoo=Wasser, Polarpark=Eis, Regenwaldpark=Dschungel).",
+    "bonus_region": "Regions-Bonus: +50 % Basisrate in der passenden Region (Tannenhain=Wald, Kujali Park=Ebenen & Savanne, Freiwasser-Zoo=Wasser, Polar Park=Eis, Regenwald-Park=Dschungel).",
 
     "special_coats_title": "Besondere Fellfarben",
     "special_coats_body": "Tippe auf den blauen Info-Button an einem Zuchtunterstand, um die Chancen auf besondere Fellfarben für diese Art zu sehen. Die Chancen werden während besonderer Events erhöht. Die Farben der Eltern beeinflussen, welche Farboptionen für das Baby verfügbar sind.",
@@ -77,7 +77,15 @@
     "region_bonus_body": "Das Züchten in der passenden Region für eine Art gibt +50 % auf die Basis-Spezialfellrate.",
 
     "col_region": "Region",
-    "col_biome": "Biom"
+    "col_biome": "Biom",
+    "region_biomes": {
+      "mainzoo": { "region": "Hauptzoo", "biome": "Alle Biome" },
+      "firgrove": { "region": "Tannenhain", "biome": "Wald" },
+      "kujalipark": { "region": "Kujali Park", "biome": "Ebenen & Savanne" },
+      "oceansidezoo": { "region": "Freiwasser-Zoo", "biome": "Wasser" },
+      "polarpark": { "region": "Polar Park", "biome": "Eis" },
+      "rainforestpark": { "region": "Regenwald-Park", "biome": "Dschungel" }
+    }
   },
   "super_deals": {
     "title": "Super-Angebote",

@@ -62,7 +62,7 @@
     "bonus_academy": "Zoo Academy : pourcentage de base augmenté selon le biome. Varie selon l'espèce.",
     "bonus_fertility": "Nourriture de fertilité : Standard donne le % de base ; Premium donne 4× le % de base (cumulable) ; Publicité vidéo donne le % de base (limite 1 par élevage, jusqu'à 20 publicités par 24 heures).",
     "bonus_failed": "Élevage raté : ajoute le % de base ou 10 % (selon la valeur la plus basse) par tentative ratée. Maximum 75 % de bonus. Transmis entre régions et emplacements.",
-    "bonus_region": "Bonus de région : +50 % du taux de base dans la région correspondante (Tannenwald=Forêt, Kujali Park=Plaines & Savane, Zoo côtier=Eau, Parc polaire=Glace, Parc de la forêt tropicale=Jungle).",
+    "bonus_region": "Bonus de région : +50 % du taux de base dans la région correspondante (Bosquet de sapins=Forêt, Parc Kujali=Plaines & Savane, Zoo du littoral=Eau, Parc polaire=Glace, Parc de la forêt tropicale=Jungle).",
 
     "special_coats_title": "Couleurs de pelage spéciales",
     "special_coats_body": "Appuyez sur le bouton d'information bleu sur un abri d'élevage pour voir les chances d'obtenir des couleurs de pelage spéciales pour cette espèce. Les chances sont augmentées lors d'événements spéciaux. Les couleurs des parents influencent les options de couleur disponibles pour le bébé.",
@@ -77,7 +77,15 @@
     "region_bonus_body": "Élever dans la région correspondante pour une espèce donne +50 % sur le taux de pelage spécial de base.",
 
     "col_region": "Région",
-    "col_biome": "Biome"
+    "col_biome": "Biome",
+    "region_biomes": {
+      "mainzoo": { "region": "Zoo principal", "biome": "Tous les biomes" },
+      "firgrove": { "region": "Bosquet de sapins", "biome": "Forêt" },
+      "kujalipark": { "region": "Parc Kujali", "biome": "Plaines & Savane" },
+      "oceansidezoo": { "region": "Zoo du littoral", "biome": "Eau" },
+      "polarpark": { "region": "Parc polaire", "biome": "Glace" },
+      "rainforestpark": { "region": "Parc de la forêt tropicale", "biome": "Jungle" }
+    }
   },
   "super_deals": {
     "title": "Super Offres",
