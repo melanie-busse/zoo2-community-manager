@@ -233,6 +233,38 @@
     "col_offer": "Angebot",
     "col_limit": "Limit",
     "col_details": "Details",
+    "offers": {
+      "xp_boost": {
+        "type": "XP-Boost",
+        "offer": "10% XP-Bonus",
+        "limit": "3x / Tag",
+        "details": "Gilt 30 Min. für alle XP-Quellen"
+      },
+      "fertility": {
+        "type": "Fruchtbarkeitsbonus",
+        "offer": "Fruchtbarkeit +10%",
+        "limit": "3x / Tag",
+        "details": "Erhöht die Zuchterfolgsrate"
+      },
+      "video_chest": {
+        "type": "Videotruhe",
+        "offer": "1 Videotruhe",
+        "limit": "5x / Tag",
+        "details": "Enthält zufällige Gegenstände oder Tiere"
+      },
+      "coins": {
+        "type": "Münzbonus",
+        "offer": "2x Münzen",
+        "limit": "2x / Tag",
+        "details": "Verdoppelt die Münzeinnahmen für 1 Stunde"
+      },
+      "energy": {
+        "type": "Energie-Auffüllung",
+        "offer": "50 Energie",
+        "limit": "3x / Tag",
+        "details": "Füllt die Energie sofort auf"
+      }
+    },
 
     "bonus_notes_title": "Hinweise zu Boni",
     "xp_bonus_title": "10% XP-Bonus",

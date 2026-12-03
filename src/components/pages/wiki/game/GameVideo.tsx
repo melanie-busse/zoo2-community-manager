@@ -7,43 +7,12 @@ import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiA
 import WikiTitelParagraph from "@/components/pages/wiki/_elements/WikiTitelParagraph";
 import { WikiBulletList } from "../_elements/WikiBulletList";
 import WikiSubSectionTitleParagraph from "@/components/pages/wiki/_elements/WikiSubSectionTitleParagraph";
-import WikiTableWrapper from "@/components/pages/wiki/_elements/WikiTableWrapper";
 import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 import styled from "styled-components";
 import WikiSubSectionTitle from "@/components/pages/wiki/_elements/WikiSubSectionTitle";
 
-const BONUS_OFFERS = [
-  {
-    type: "XP Boost",
-    offer: "10% XP Bonus",
-    limit: "3x / day",
-    details: "Applies to all XP sources for 30 min",
-  },
-  {
-    type: "Fertility Bonus",
-    offer: "Fertility +10%",
-    limit: "3x / day",
-    details: "Increases breeding success rate",
-  },
-  {
-    type: "Video Chest",
-    offer: "1 Video Chest",
-    limit: "5x / day",
-    details: "Contains random items or animals",
-  },
-  {
-    type: "Coin Bonus",
-    offer: "2x Coins",
-    limit: "2x / day",
-    details: "Doubles coin income for 1 hour",
-  },
-  {
-    type: "Energy Refill",
-    offer: "50 Energy",
-    limit: "3x / day",
-    details: "Instantly refills energy",
-  },
-];
+// Row texts live in messages/<locale>/wiki_game.json under video.offers.<id>.
+const BONUS_OFFER_IDS = ["xp_boost", "fertility", "video_chest", "coins", "energy"] as const;
 
 export default function GameVideo() {
   const t = useTranslations("wiki_game.video");
@@ -87,12 +56,12 @@ export default function GameVideo() {
               </tr>
             </thead>
             <tbody>
-              {BONUS_OFFERS.map((row, i) => (
-                <tr key={i}>
-                  <td>{row.type}</td>
-                  <td>{row.offer}</td>
-                  <td>{row.limit}</td>
-                  <td>{row.details}</td>
+              {BONUS_OFFER_IDS.map((id) => (
+                <tr key={id}>
+                  <td>{t(`offers.${id}.type`)}</td>
+                  <td>{t(`offers.${id}.offer`)}</td>
+                  <td>{t(`offers.${id}.limit`)}</td>
+                  <td>{t(`offers.${id}.details`)}</td>
                 </tr>
               ))}
             </tbody>

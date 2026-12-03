@@ -233,6 +233,38 @@
     "col_offer": "Offre",
     "col_limit": "Limite",
     "col_details": "Détails",
+    "offers": {
+      "xp_boost": {
+        "type": "Boost d'XP",
+        "offer": "Bonus XP de 10 %",
+        "limit": "3x / jour",
+        "details": "S'applique à toutes les sources d'XP pendant 30 min"
+      },
+      "fertility": {
+        "type": "Bonus de fertilité",
+        "offer": "Fertilité +10 %",
+        "limit": "3x / jour",
+        "details": "Augmente le taux de réussite de l'élevage"
+      },
+      "video_chest": {
+        "type": "Coffre vidéo",
+        "offer": "1 coffre vidéo",
+        "limit": "5x / jour",
+        "details": "Contient des objets ou des animaux aléatoires"
+      },
+      "coins": {
+        "type": "Bonus de pièces",
+        "offer": "2x pièces",
+        "limit": "2x / jour",
+        "details": "Double les revenus en pièces pendant 1 heure"
+      },
+      "energy": {
+        "type": "Recharge d'énergie",
+        "offer": "50 énergie",
+        "limit": "3x / jour",
+        "details": "Recharge instantanément l'énergie"
+      }
+    },
 
     "bonus_notes_title": "Notes sur les bonus",
     "xp_bonus_title": "Bonus XP de 10 %",

@@ -233,6 +233,38 @@
     "col_offer": "Aanbieding",
     "col_limit": "Limiet",
     "col_details": "Details",
+    "offers": {
+      "xp_boost": {
+        "type": "XP-boost",
+        "offer": "10% XP-bonus",
+        "limit": "3x / dag",
+        "details": "Geldt 30 min. voor alle XP-bronnen"
+      },
+      "fertility": {
+        "type": "Vruchtbaarheidsbonus",
+        "offer": "Vruchtbaarheid +10%",
+        "limit": "3x / dag",
+        "details": "Verhoogt de kans op succesvol fokken"
+      },
+      "video_chest": {
+        "type": "Videokist",
+        "offer": "1 videokist",
+        "limit": "5x / dag",
+        "details": "Bevat willekeurige voorwerpen of dieren"
+      },
+      "coins": {
+        "type": "Muntenbonus",
+        "offer": "2x munten",
+        "limit": "2x / dag",
+        "details": "Verdubbelt de muntinkomsten gedurende 1 uur"
+      },
+      "energy": {
+        "type": "Energie bijvullen",
+        "offer": "50 energie",
+        "limit": "3x / dag",
+        "details": "Vult de energie direct bij"
+      }
+    },
 
     "bonus_notes_title": "Opmerkingen over bonussen",
     "xp_bonus_title": "10% XP-bonus",
