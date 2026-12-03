@@ -19,6 +19,9 @@ import { useBiomeStore } from "@/store/useBiomeStore";
 import type { BiomeItem } from "@/store/useBiomeStore";
 import BiomeFilter from "./BiomeFilter";
 import BiomePagination from "./BiomePagination";
+import BiomeMobileCard from "./BiomeMobileCard";
+import MobileView from "@/components/page-structure/MobileView";
+import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
 
 interface BiomeOverviewContentProps {
   biomes: BiomeItem[];
@@ -34,6 +37,9 @@ export default function BiomeOverviewContent({ biomes }: BiomeOverviewContentPro
   const setInitialBiomes = useBiomeStore((state) => state.setInitialBiomes);
   const currentItems = useBiomeStore((state) => state.currentItems);
   const filteredCount = useBiomeStore((state) => state.filteredCount);
+  const sortBy = useBiomeStore((state) => state.sortBy);
+  const sortDirection = useBiomeStore((state) => state.sortDirection);
+  const toggleSort = useBiomeStore((state) => state.toggleSort);
 
   useEffect(() => {
     setInitialBiomes(biomes);
@@ -59,74 +65,96 @@ export default function BiomeOverviewContent({ biomes }: BiomeOverviewContentPro
   return (
     <>
       <BiomeFilter />
-      <ResultsInfo currentCount={currentItems.length} totalCount={filteredCount} unit={t("overview_unit")} />
+      <ResultsInfo
+        currentCount={currentItems.length}
+        totalCount={filteredCount}
+        unit={t("overview_unit")}
+      />
       {currentItems.length > 0 ? (
-        <Table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>{t("name")}</th>
-              <Styles.TableHeaderRight>{t("price")}</Styles.TableHeaderRight>
-              <Styles.TableHeaderRight>{t("expansion_cost")}</Styles.TableHeaderRight>
-              {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
-            </tr>
-          </thead>
-          <tbody>
-            {currentItems.map((biome) => {
-              const name = biome.biomestext[0]?.biomeName ?? biome.identifier;
-              const imgSrc = `/images/biomes/${biome.identifier}/area.webp`;
-              const badgeType: "Zoodollar" | "Diamond" =
-                biome.priceType?.name === "Diamond" ? "Diamond" : "Zoodollar";
+        <>
+          <Table>
+            <thead>
+              <tr>
+                <th></th>
+                <SortableTableHeader
+                  label={t("name")}
+                  onSort={() => toggleSort("name")}
+                  columnKey="name"
+                  currentSortBy={sortBy}
+                  sortDirection={sortDirection}
+                />
+                <Styles.TableHeaderRight>{t("price")}</Styles.TableHeaderRight>
+                <Styles.TableHeaderRight>{t("expansion_cost")}</Styles.TableHeaderRight>
+                {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
+              </tr>
+            </thead>
+            <tbody>
+              {currentItems.map((biome) => {
+                const name = biome.biomestext[0]?.biomeName ?? biome.identifier;
+                const imgSrc = `/images/biomes/${biome.identifier}/area.webp`;
+                const badgeType: "Zoodollar" | "Diamond" =
+                  biome.priceType?.name === "Diamond" ? "Diamond" : "Zoodollar";
 
-              return (
-                <tr key={biome.id}>
-                  <td>
-                    <Styles.TableThumbnail>
-                      <Image
-                        src={imgSrc}
-                        alt={name}
-                        width={64}
-                        height={64}
-                        style={{ objectFit: "cover", borderRadius: 4 }}
-                      />
-                    </Styles.TableThumbnail>
-                  </td>
-                  <td>
-                    <strong
-                      style={{ cursor: "pointer", color: "#2d5a27" }}
-                      onClick={() => router.push(`/zoo/biomes/${biome.id}`)}
-                    >
-                      {name}
-                    </strong>
-                  </td>
-                  <Styles.TableCellRight>
-                    {biome.price != null ? (
-                      <PriceBadge value={biome.price} type={badgeType} />
-                    ) : (
-                      "—"
-                    )}
-                  </Styles.TableCellRight>
-                  <Styles.TableCellRight>
-                    {biome.expansionsCost != null ? (
-                      <PriceBadge value={biome.expansionsCost} type={badgeType} />
-                    ) : (
-                      "—"
-                    )}
-                  </Styles.TableCellRight>
-                  {isAdmin && (
+                return (
+                  <tr key={biome.id}>
+                    <td>
+                      <Styles.TableThumbnail>
+                        <Image
+                          src={imgSrc}
+                          alt={name}
+                          width={64}
+                          height={64}
+                          style={{ objectFit: "cover", borderRadius: 4 }}
+                        />
+                      </Styles.TableThumbnail>
+                    </td>
+                    <td>
+                      <strong
+                        style={{ cursor: "pointer", color: "#2d5a27" }}
+                        onClick={() => router.push(`/zoo/biomes/${biome.id}`)}
+                      >
+                        {name}
+                      </strong>
+                    </td>
                     <Styles.TableCellRight>
-                      <ActionGroupBadge
-                        id={biome.id}
-                        onEdit={() => router.push(`/zoo/biomes/${biome.id}/edit`)}
-                        onDelete={() => handleDelete(biome.id)}
-                      />
+                      {biome.price != null ? (
+                        <PriceBadge value={biome.price} type={badgeType} />
+                      ) : (
+                        "—"
+                      )}
                     </Styles.TableCellRight>
-                  )}
-                </tr>
-              );
-            })}
-          </tbody>
-        </Table>
+                    <Styles.TableCellRight>
+                      {biome.expansionsCost != null ? (
+                        <PriceBadge value={biome.expansionsCost} type={badgeType} />
+                      ) : (
+                        "—"
+                      )}
+                    </Styles.TableCellRight>
+                    {isAdmin && (
+                      <Styles.TableCellRight>
+                        <ActionGroupBadge
+                          id={biome.id}
+                          onEdit={() => router.push(`/zoo/biomes/${biome.id}/edit`)}
+                          onDelete={() => handleDelete(biome.id)}
+                        />
+                      </Styles.TableCellRight>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </Table>
+          <MobileView>
+            {currentItems.map((biome) => (
+              <BiomeMobileCard
+                key={biome.id}
+                biome={biome}
+                isAdmin={isAdmin}
+                onDelete={handleDelete}
+              />
+            ))}
+          </MobileView>
+        </>
       ) : (
         <EmptyState
           object="biomes"

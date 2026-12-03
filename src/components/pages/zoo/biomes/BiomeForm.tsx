@@ -374,13 +374,40 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
         </Column>
       </FormGrid>
 
-      <SubmitButton
-        label={isSubmitting ? tCommon("saving") : t("form.save_biome")}
-        isSubmitting={isSubmitting}
-      />
+      <ButtonRow>
+        <SubmitButton
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
+          isSubmitting={isSubmitting}
+        />
+        <CancelButton type="button" onClick={() => router.push("/zoo/biomes")}>
+          {tCommon("messages.cancel")}
+        </CancelButton>
+      </ButtonRow>
     </form>
   );
 }
+
+const ButtonRow = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+`;
+
+const CancelButton = styled.button`
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.grey[100]};
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
+`;
 
 const ShelterTable = styled.table`
   width: 100%;
