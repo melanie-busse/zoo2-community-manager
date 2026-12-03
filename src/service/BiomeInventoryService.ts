@@ -20,16 +20,6 @@ export interface BiomeInventoryData {
   shelterLevel3: number;
 }
 
-const defaultBiomeInventory: BiomeInventoryData = {
-  enclosure: false,
-  trough: false,
-  waterHole: false,
-  shelterLevel0: 0,
-  shelterLevel1: 0,
-  shelterLevel2: 0,
-  shelterLevel3: 0,
-};
-
 export async function getBiomesWithInventory(userId: number, locale: string) {
   const [biomes, inventoryRows, gameInventoryRows] = await Promise.all([
     prisma.biome.findMany({
@@ -80,7 +70,6 @@ export async function upsertBiomeInventory(
   field: BiomeInventoryField,
   value: boolean | number,
 ): Promise<void> {
-  const boolFields: BiomeInventoryField[] = ["enclosure", "trough", "waterHole"];
   const intFields: BiomeInventoryField[] = [
     "shelterLevel0",
     "shelterLevel1",
