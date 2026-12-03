@@ -14,10 +14,10 @@
   "form": {
     "create_game": "Tilføj enrichment item",
     "edit_game": "Rediger enrichment item",
-    "save_game": "Gem enrichment item",
     "basic_info": "Stamdata",
     "translations": "Oversættelser",
     "currency": "Valuta",
+    "language": "Sprog",
     "messages": {
       "createSuccess": "Enrichment item oprettet.",
       "editSuccess": "Enrichment item opdateret.",

@@ -20,6 +20,8 @@ export interface BiomeGame {
   repair: number;
   repairpricetype: number;
   texts: { name: string }[];
+  /** Localized biome name, resolved client-side from the biome list. */
+  biomeName?: string;
 }
 
 export interface BiomeSummary {
@@ -40,15 +42,19 @@ export default function BiomeGameOverviewContent({ games, biomes }: BiomeGameOve
   const currentItems = useGameStore((state) => state.currentItems);
   const filteredCount = useGameStore((state) => state.filteredCount);
 
-  useEffect(() => {
-    setInitialGames(games);
-  }, [games, setInitialGames]);
+  const gamesWithBiomeName = React.useMemo(() => {
+    const biomeNames = new Map(
+      biomes.map((b) => [b.identifier, b.biomestext[0]?.biomeName ?? b.identifier]),
+    );
+    return games.map((game) => ({
+      ...game,
+      biomeName: biomeNames.get(game.biomeIdentifier) ?? game.biomeIdentifier,
+    }));
+  }, [games, biomes]);
 
-  const biomeNames = React.useMemo(
-    () => new Map(biomes.map((b) => [b.identifier, b.biomestext[0]?.biomeName ?? b.identifier])),
-    [biomes],
-  );
-  const getBiomeName = (identifier: string) => biomeNames.get(identifier) ?? identifier;
+  useEffect(() => {
+    setInitialGames(gamesWithBiomeName);
+  }, [gamesWithBiomeName, setInitialGames]);
 
   const hasItems = currentItems.length > 0;
 
@@ -59,11 +65,11 @@ export default function BiomeGameOverviewContent({ games, biomes }: BiomeGameOve
       {hasItems ? (
         <>
           <DesktopView>
-            <BiomeGameDesktopTable games={currentItems} getBiomeName={getBiomeName} />
+            <BiomeGameDesktopTable games={currentItems} />
           </DesktopView>
           <MobileCardList>
             {currentItems.map((game) => (
-              <BiomeGameMobileCard key={game.id} game={game} biomeName={getBiomeName(game.biomeIdentifier)} />
+              <BiomeGameMobileCard key={game.id} game={game} />
             ))}
           </MobileCardList>
         </>

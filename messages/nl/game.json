@@ -14,10 +14,10 @@
   "form": {
     "create_game": "Verrijkingsitem toevoegen",
     "edit_game": "Verrijkingsitem bewerken",
-    "save_game": "Verrijkingsitem opslaan",
     "basic_info": "Basisinformatie",
     "translations": "Vertalingen",
     "currency": "Valuta",
+    "language": "Taal",
     "messages": {
       "createSuccess": "Verrijkingsitem aangemaakt.",
       "editSuccess": "Verrijkingsitem bijgewerkt.",

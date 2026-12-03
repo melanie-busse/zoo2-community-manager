@@ -14,10 +14,10 @@
   "form": {
     "create_game": "Ajouter un élément d'enrichissement",
     "edit_game": "Modifier l'élément d'enrichissement",
-    "save_game": "Enregistrer l'élément d'enrichissement",
     "basic_info": "Informations de base",
     "translations": "Traductions",
     "currency": "Devise",
+    "language": "Langue",
     "messages": {
       "createSuccess": "Élément d'enrichissement créé.",
       "editSuccess": "Élément d'enrichissement mis à jour.",

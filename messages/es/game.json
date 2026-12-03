@@ -14,10 +14,10 @@
   "form": {
     "create_game": "Añadir elemento de enriquecimiento",
     "edit_game": "Editar elemento de enriquecimiento",
-    "save_game": "Guardar elemento de enriquecimiento",
     "basic_info": "Información básica",
     "translations": "Traducciones",
     "currency": "Moneda",
+    "language": "Idioma",
     "messages": {
       "createSuccess": "Elemento de enriquecimiento creado.",
       "editSuccess": "Elemento de enriquecimiento actualizado.",

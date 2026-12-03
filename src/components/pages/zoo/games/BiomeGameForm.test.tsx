@@ -52,6 +52,23 @@ vi.mock("@/components/ui/form/Selectbox", () => ({
     </select>
   ),
 }));
+vi.mock("@/components/ui/form/DynamicRowInput", () => ({
+  default: ({ rows, onAdd, onRemove, onChange, disabledAdd }: any) => (
+    <div>
+      {rows.map((row: any) => (
+        <div key={row.id} data-testid={`text-row-${row.id}`}>
+          <input
+            aria-label={`name-${row.id}`}
+            value={row.name}
+            onChange={(e) => onChange(row.id, "name", e.target.value)}
+          />
+          <button type="button" onClick={() => onRemove(row.id)}>remove-{row.id}</button>
+        </div>
+      ))}
+      <button type="button" onClick={onAdd} disabled={disabledAdd}>add-text</button>
+    </div>
+  ),
+}));
 vi.mock("@/components/ui/form/SubmitButton", () => ({
   default: ({ label, isSubmitting }: any) => (
     <button type="submit" disabled={isSubmitting}>{label}</button>
@@ -59,7 +76,15 @@ vi.mock("@/components/ui/form/SubmitButton", () => ({
 }));
 
 import { toast } from "react-toastify";
+import { ThemeProvider } from "styled-components";
+import { theme } from "@/styles/theme";
 import BiomeGameForm from "./BiomeGameForm";
+
+const renderForm = (ui: React.ReactElement) =>
+  render(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
+
+const getSubmitButton = () =>
+  screen.getByRole("button", { name: /^common\.(save|saving)$/ });
 
 const mockLanguages = [
   { code: "de", name: "Deutsch" },
@@ -86,30 +111,50 @@ describe("BiomeGameForm", () => {
   });
 
   test("rendert den Identifier als disabled Input", () => {
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
     const identifierInput = screen.getByDisplayValue("play_pond");
     expect(identifierInput).toBeDisabled();
   });
 
   test("zeigt vorhandene Texte in den Übersetzungsfeldern an", () => {
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
     expect(screen.getByDisplayValue("Teich")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Pond")).toBeInTheDocument();
   });
 
-  test("zeigt leere Felder für Sprachen ohne Text", () => {
+  test("zeigt nur Zeilen für vorhandene Übersetzungen", () => {
     const gameWithoutEn = { ...mockGame, texts: [{ languageCode: "de", name: "Teich" }] };
-    render(<BiomeGameForm game={gameWithoutEn} languages={mockLanguages} biomes={[]} />);
-    const inputs = screen.getAllByRole("textbox");
-    const emptyTextInput = inputs.find((el) => (el as HTMLInputElement).value === "");
-    expect(emptyTextInput).toBeInTheDocument();
+    renderForm(<BiomeGameForm game={gameWithoutEn} languages={mockLanguages} biomes={[]} />);
+    expect(screen.getByTestId("text-row-de")).toBeInTheDocument();
+    expect(screen.queryByTestId("text-row-en")).not.toBeInTheDocument();
+  });
+
+  test("fügt beim Hinzufügen die nächste freie Sprache hinzu", () => {
+    const gameWithoutEn = { ...mockGame, texts: [{ languageCode: "de", name: "Teich" }] };
+    renderForm(<BiomeGameForm game={gameWithoutEn} languages={mockLanguages} biomes={[]} />);
+    fireEvent.click(screen.getByText("add-text"));
+    expect(screen.getByTestId("text-row-en")).toBeInTheDocument();
+    expect(screen.getByText("add-text")).toBeDisabled();
+  });
+
+  test("entfernt eine Übersetzung und sendet sie nicht mit", async () => {
+    mockUpdateBiomeGameOnClient.mockResolvedValue({ id: 3 });
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    fireEvent.click(screen.getByText("remove-en"));
+    fireEvent.submit(getSubmitButton().closest("form")!);
+    await waitFor(() => {
+      expect(mockUpdateBiomeGameOnClient).toHaveBeenCalledWith(
+        3,
+        expect.objectContaining({ texts: [{ languageCode: "de", name: "Teich" }] }),
+      );
+    });
   });
 
   test("ruft updateBiomeGameOnClient beim Submit mit korrekten Daten auf", async () => {
     mockUpdateBiomeGameOnClient.mockResolvedValue({ id: 3 });
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
 
-    fireEvent.submit(screen.getByRole("button", { name: /game\.form\.save_game/i }).closest("form")!);
+    fireEvent.submit(getSubmitButton().closest("form")!);
 
     await waitFor(() => {
       expect(mockUpdateBiomeGameOnClient).toHaveBeenCalledWith(3, {
@@ -129,9 +174,9 @@ describe("BiomeGameForm", () => {
 
   test("zeigt Success-Toast und navigiert nach /zoo/games bei Erfolg", async () => {
     mockUpdateBiomeGameOnClient.mockResolvedValue({ id: 3 });
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
 
-    fireEvent.submit(screen.getByRole("button").closest("form")!);
+    fireEvent.submit(getSubmitButton().closest("form")!);
 
     await waitFor(() => {
       expect(toast.success).toHaveBeenCalledWith("game.form.messages.editSuccess");
@@ -139,11 +184,18 @@ describe("BiomeGameForm", () => {
     });
   });
 
+  test("Abbrechen navigiert ohne Speichern zurück zu /zoo/games", () => {
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    fireEvent.click(screen.getByRole("button", { name: "common.messages.cancel" }));
+    expect(mockPush).toHaveBeenCalledWith("/zoo/games");
+    expect(mockUpdateBiomeGameOnClient).not.toHaveBeenCalled();
+  });
+
   test("zeigt Error-Toast bei fehlgeschlagenem API-Call", async () => {
     mockUpdateBiomeGameOnClient.mockRejectedValue(new Error("Server error"));
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
 
-    fireEvent.submit(screen.getByRole("button").closest("form")!);
+    fireEvent.submit(getSubmitButton().closest("form")!);
 
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith("Server error");
@@ -153,9 +205,9 @@ describe("BiomeGameForm", () => {
   test("deaktiviert den Submit-Button während des Speicherns", async () => {
     let resolve: (v: any) => void;
     mockUpdateBiomeGameOnClient.mockReturnValue(new Promise((r) => { resolve = r; }));
-    render(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm game={mockGame} languages={mockLanguages} biomes={[]} />);
 
-    const button = screen.getByRole("button");
+    const button = getSubmitButton();
     fireEvent.submit(button.closest("form")!);
 
     await waitFor(() => expect(button).toBeDisabled());
@@ -169,15 +221,15 @@ describe("BiomeGameForm — Create-Modus (kein game prop)", () => {
   });
 
   test("rendert leere Felder ohne game prop", () => {
-    render(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
     const textInputs = screen.getAllByRole("textbox");
     const emptyInputs = textInputs.filter((el) => (el as HTMLInputElement).value === "");
     expect(emptyInputs.length).toBeGreaterThan(0);
   });
 
   test("zeigt Warn-Toast wenn Identifier leer ist", async () => {
-    render(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
-    fireEvent.submit(screen.getByRole("button").closest("form")!);
+    renderForm(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
+    fireEvent.submit(getSubmitButton().closest("form")!);
     await waitFor(() => {
       expect(toast.warn).toHaveBeenCalledWith("game.form.messages.requiredIdentifier");
     });
@@ -186,10 +238,10 @@ describe("BiomeGameForm — Create-Modus (kein game prop)", () => {
 
   test("ruft createBiomeGameOnClient beim Submit auf", async () => {
     mockCreateBiomeGameOnClient.mockResolvedValue({ id: 99 });
-    render(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
 
     fireEvent.change(screen.getByLabelText("game.identifier"), { target: { value: "play_new" } });
-    fireEvent.submit(screen.getByRole("button").closest("form")!);
+    fireEvent.submit(getSubmitButton().closest("form")!);
 
     await waitFor(() => {
       expect(mockCreateBiomeGameOnClient).toHaveBeenCalledWith(
@@ -200,10 +252,10 @@ describe("BiomeGameForm — Create-Modus (kein game prop)", () => {
 
   test("zeigt Success-Toast und navigiert nach /zoo/games bei Erfolg", async () => {
     mockCreateBiomeGameOnClient.mockResolvedValue({ id: 99 });
-    render(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
+    renderForm(<BiomeGameForm languages={mockLanguages} biomes={[]} />);
 
     fireEvent.change(screen.getByLabelText("game.identifier"), { target: { value: "play_new" } });
-    fireEvent.submit(screen.getByRole("button").closest("form")!);
+    fireEvent.submit(getSubmitButton().closest("form")!);
 
     await waitFor(() => {
       expect(toast.success).toHaveBeenCalledWith("game.form.messages.createSuccess");

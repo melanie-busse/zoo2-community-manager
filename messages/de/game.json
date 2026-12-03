@@ -14,10 +14,10 @@
   "form": {
     "create_game": "Spielgerät anlegen",
     "edit_game": "Spielgerät bearbeiten",
-    "save_game": "Spielgerät speichern",
     "basic_info": "Stammdaten",
     "translations": "Übersetzungen",
     "currency": "Währung",
+    "language": "Sprache",
     "messages": {
       "createSuccess": "Spielgerät erfolgreich angelegt",
       "editSuccess": "Spielgerät erfolgreich aktualisiert",
