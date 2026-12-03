@@ -212,13 +212,13 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
     id: g.id,
     name: g.texts[0]?.name ?? g.identifier,
     imagePath: g.biomeIdentifier ? `/images/biomes/${g.biomeIdentifier}/game/${g.identifier}/image.jpg` : undefined,
-  }));
+  })).sort((a, b) => a.name.localeCompare(b.name));
 
   const decorationItems = allDecorations.map((d) => ({
     id: d.id,
     name: d.texts[0]?.name ?? d.identifier,
     imagePath: `/images/biomes/${d.biome.identifier}/decoration/${d.identifier}/image.jpg`,
-  }));
+  })).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <form onSubmit={handleSubmit}>
@@ -284,7 +284,7 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
         </Column>
 
         <Column>
-          <InfoAccordion title={t("form.water_holes")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/water_hole.jpg` : "/images/icons/info.png"} iconSize={48} defaultOpen>
+          <InfoAccordion title={t("form.water_holes")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/water_hole.jpg` : "/images/icons/info.png"} defaultOpen>
             <SectionColumn>
               <FormGroup>
                 <Label htmlFor="waterPrice">{t("price")}</Label>
@@ -305,7 +305,7 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
         </Column>
 
         <Column>
-          <InfoAccordion title={t("form.troughs")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/trough.jpg` : "/images/icons/info.png"} iconSize={48} defaultOpen>
+          <InfoAccordion title={t("form.troughs")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/trough.jpg` : "/images/icons/info.png"} defaultOpen>
             <SectionColumn>
               <FormGroup>
                 <Label htmlFor="troughPrice">{t("price")}</Label>
@@ -319,7 +319,7 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
         </Column>
 
         <Column $fullWidth>
-          <InfoAccordion title={t("shelter_levels")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/shelter.png` : "/images/icons/info.png"} iconSize={48} defaultOpen>
+          <InfoAccordion title={t("shelter_levels")} icon={biome?.identifier ? `/images/biomes/${biome.identifier}/shelter.png` : "/images/icons/info.png"} defaultOpen>
             <ShelterTable>
               <thead>
                 <tr>
