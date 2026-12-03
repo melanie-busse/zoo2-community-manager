@@ -502,13 +502,12 @@ enum RequirementType {
 }
 
 model Collection {
-  id                  Int     @id @default(autoincrement())
-  identifier          String  @unique @db.VarChar(255)
+  id                  Int    @id @default(autoincrement())
+  identifier          String @unique @db.VarChar(255)
   stars               Int
   regionId            Int
   rewardAnimalId      Int?
   rewardSpecialCoatId Int?
-  rewardVariant       String? @db.VarChar(100)
 
   texts             CollectionText[]
   region            Region                  @relation(fields: [regionId], references: [id])
@@ -1028,7 +1027,7 @@ model PremiumVipAnimalEntry {
 }
 
 model Npc {
-  id                Int                    @id @default(autoincrement())
+  id                Int                     @id @default(autoincrement())
   identifier        String
   optainedFrom      String
   popularity        Int
