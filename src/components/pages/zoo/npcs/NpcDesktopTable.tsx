@@ -12,6 +12,8 @@ import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
+import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
+import { useNpcStore } from "@/store/useNpcStore";
 import type { NpcItem } from "@/store/useNpcStore";
 
 interface Props {
@@ -24,6 +26,9 @@ export default function NpcDesktopTable({ npcs }: Props) {
   const router = useRouter();
   const { data: session } = useSession();
   const isAdmin = hasMinimumRole(session, "Director");
+  const sortBy = useNpcStore((state) => state.sortBy);
+  const sortDirection = useNpcStore((state) => state.sortDirection);
+  const toggleSort = useNpcStore((state) => state.toggleSort);
 
   const handleDelete = async (id: number) => {
     const confirmed = await confirmDeleteDialog({
@@ -47,8 +52,20 @@ export default function NpcDesktopTable({ npcs }: Props) {
       <thead>
         <tr>
           <th></th>
-          <th>{t("name")}</th>
-          <th>{t("optainedFrom")}</th>
+          <SortableTableHeader
+            label={t("name")}
+            onSort={() => toggleSort("name")}
+            columnKey="name"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
+          <SortableTableHeader
+            label={t("optainedFrom")}
+            onSort={() => toggleSort("optainedFrom")}
+            columnKey="optainedFrom"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
           <th>{t("popularity")}</th>
           {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
         </tr>
