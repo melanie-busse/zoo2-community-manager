@@ -9,7 +9,7 @@ import PageWrapper from "@/components/page-structure/page/PageWrapper";
 import ContentWrapper from "@/components/page-structure/page/ContentWrapper";
 import PageHeader from "@/components/page-structure/page/PageHeader";
 import BonusAnimalForm from "@/components/pages/animals/bonus-animals/BonusAnimalForm";
-import { getAllAnimalsForBonusForm } from "@/service/PremiumVipAnimalService";
+import { getAllAnimalsForBonusForm, getAllNpcsForBonusForm } from "@/service/PremiumVipAnimalService";
 
 export default async function CreatePremiumAnimalPage({
   params,
@@ -23,8 +23,9 @@ export default async function CreatePremiumAnimalPage({
     redirect(`/${locale}/animals/premium-animals`);
   }
 
-  const [animals, t] = await Promise.all([
+  const [animals, npcs, t] = await Promise.all([
     getAllAnimalsForBonusForm(locale),
+    getAllNpcsForBonusForm(locale),
     getTranslations({ locale, namespace: "animals_bonus" }),
   ]);
 
@@ -32,7 +33,7 @@ export default async function CreatePremiumAnimalPage({
     <PageWrapper>
       <ContentWrapper>
         <PageHeader text={t("create_title")} />
-        <BonusAnimalForm animals={animals} defaultType="PREMIUM" mode="create" />
+        <BonusAnimalForm animals={animals} npcs={npcs} defaultType="PREMIUM" mode="create" />
       </ContentWrapper>
     </PageWrapper>
   );

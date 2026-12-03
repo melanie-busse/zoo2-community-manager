@@ -19,7 +19,14 @@ export type PremiumVipAnimalEntryWithAnimal = PremiumVipAnimalEntry & {
   } | null;
 };
 
-export type BonusAnimalFormAnimal = { id: number; name: string; identifier: string | null };
+export type BonusAnimalFormAnimal = {
+  id: number;
+  name: string;
+  identifier: string | null;
+  image?: string;
+};
+
+export type BonusAnimalFormNpc = { id: number; name: string; identifier: string; image: string };
 
 export type BonusAnimalCreateInput = {
   type: PremiumVipType;
@@ -27,6 +34,7 @@ export type BonusAnimalCreateInput = {
   startDate: string | null;
   endDate: string | null;
   animalId: number | null;
+  npcId: number | null;
   isNpc: boolean;
 };
 
@@ -164,7 +172,10 @@ export async function getEntryById(
 
 export async function getAllAnimalsForBonusForm(locale: string): Promise<BonusAnimalFormAnimal[]> {
   const animals = await prisma.animal.findMany({
-    include: { animaltext: { where: { languageCode: locale } } },
+    include: {
+      animaltext: { where: { languageCode: locale } },
+      biome: { select: { identifier: true } },
+    },
     orderBy: { id: "asc" },
   });
   return animals
@@ -172,6 +183,24 @@ export async function getAllAnimalsForBonusForm(locale: string): Promise<BonusAn
       id: a.id,
       name: a.animaltext[0]?.animalName ?? "",
       identifier: a.identifier ?? null,
+      image:
+        a.biome?.identifier && a.identifier
+          ? `/images/animals/${a.biome.identifier}/${a.identifier}/image.jpg`
+          : undefined,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function getAllNpcsForBonusForm(locale: string): Promise<BonusAnimalFormNpc[]> {
+  const npcs = await prisma.npc.findMany({
+    include: { texts: { where: { languageCode: locale } } },
+  });
+  return npcs
+    .map((n) => ({
+      id: n.id,
+      name: n.texts[0]?.name ?? n.identifier,
+      identifier: n.identifier,
+      image: `/images/npc/${n.identifier}/image.png`,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -184,6 +213,7 @@ export async function createEntry(data: BonusAnimalCreateInput): Promise<{ id: n
       startDate: data.startDate ? new Date(data.startDate) : null,
       endDate: data.endDate ? new Date(data.endDate) : null,
       animalId: data.animalId,
+      npcId: data.npcId,
       isNpc: data.isNpc,
     },
   });
@@ -202,6 +232,7 @@ export async function updateEntry(
       startDate: data.startDate ? new Date(data.startDate) : null,
       endDate: data.endDate ? new Date(data.endDate) : null,
       animalId: data.animalId,
+      npcId: data.npcId,
       isNpc: data.isNpc,
     },
   });

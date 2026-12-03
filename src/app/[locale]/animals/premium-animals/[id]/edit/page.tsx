@@ -9,7 +9,7 @@ import PageWrapper from "@/components/page-structure/page/PageWrapper";
 import ContentWrapper from "@/components/page-structure/page/ContentWrapper";
 import PageHeader from "@/components/page-structure/page/PageHeader";
 import BonusAnimalForm from "@/components/pages/animals/bonus-animals/BonusAnimalForm";
-import { getEntryById, getAllAnimalsForBonusForm } from "@/service/PremiumVipAnimalService";
+import { getEntryById, getAllAnimalsForBonusForm, getAllNpcsForBonusForm } from "@/service/PremiumVipAnimalService";
 
 export default async function EditPremiumAnimalPage({
   params,
@@ -26,9 +26,10 @@ export default async function EditPremiumAnimalPage({
   const entryId = parseInt(id, 10);
   if (isNaN(entryId)) notFound();
 
-  const [entry, animals, t] = await Promise.all([
+  const [entry, animals, npcs, t] = await Promise.all([
     getEntryById(entryId),
     getAllAnimalsForBonusForm(locale),
+    getAllNpcsForBonusForm(locale),
     getTranslations({ locale, namespace: "animals_bonus" }),
   ]);
 
@@ -38,7 +39,7 @@ export default async function EditPremiumAnimalPage({
     <PageWrapper>
       <ContentWrapper>
         <PageHeader text={t("edit_title")} />
-        <BonusAnimalForm animals={animals} initialData={entry} defaultType="PREMIUM" mode="edit" />
+        <BonusAnimalForm animals={animals} npcs={npcs} initialData={entry} defaultType="PREMIUM" mode="edit" />
       </ContentWrapper>
     </PageWrapper>
   );
