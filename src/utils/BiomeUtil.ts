@@ -22,6 +22,7 @@ export function getBiomeImage(biome: BiomeImageSource | null | undefined): Image
     name: biome.image || "placeholder.png",
     path: `/images/biomes/${identifier}/area.webp`,
     alt: biome.biomestext?.[0]?.biomeName || "Gehegebild",
+    habitat: identifier,
   };
 }
 

@@ -35,6 +35,7 @@ describe("Biome Utilities", () => {
         name: "grassland.png",
         path: "/images/biomes/grassland/area.webp",
         alt: "Grasland",
+        habitat: "grassland",
       });
     });
 
@@ -44,6 +45,7 @@ describe("Biome Utilities", () => {
         name: "placeholder.png",
         path: "/images/biomes/desert/area.webp",
         alt: "Gehegebild",
+        habitat: "desert",
       });
     });
 
