@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { toast } from "react-toastify";
+import styled from "styled-components";
 
 import { createBiomeDecorationOnClient, updateBiomeDecorationOnClient } from "@/service/frontend/BiomeDecoration";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
@@ -16,6 +17,8 @@ import Column from "@/components/ui/form/styling/Column";
 import SectionColumn from "@/components/ui/form/styling/SectionColumn";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
 import FormRow from "@/components/ui/form/styling/FormRow";
+import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
+import { FLAG_MAP } from "@/constants/languages";
 
 interface Language {
   code: string;
@@ -52,10 +55,9 @@ export default function BiomeDecorationForm({ decoration, languages, biomes }: B
   const [price, setPrice] = useState(decoration?.price?.toString() ?? "");
   const [pricetype, setPricetype] = useState(decoration?.pricetype?.toString() ?? "1");
   const [popularity, setPopularity] = useState(decoration?.popularity?.toString() ?? "");
-  const [texts, setTexts] = useState<{ languageCode: string; name: string }[]>(() => {
-    const textMap = new Map(decoration?.texts.map((tx) => [tx.languageCode, tx.name]) ?? []);
-    return languages.map((l) => ({ languageCode: l.code, name: textMap.get(l.code) ?? "" }));
-  });
+  const [texts, setTexts] = useState<{ languageCode: string; name: string }[]>(() =>
+    (decoration?.texts ?? []).map((tx) => ({ languageCode: tx.languageCode, name: tx.name ?? "" })),
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const currencyOptions = [
@@ -68,9 +70,24 @@ export default function BiomeDecorationForm({ decoration, languages, biomes }: B
     ...biomes.map((b) => ({ value: String(b.id), label: b.biomestext[0]?.biomeName ?? b.identifier })),
   ];
 
-  const updateText = (code: string, name: string) => {
-    setTexts((prev) => prev.map((tx) => (tx.languageCode === code ? { ...tx, name } : tx)));
+  const languageOptions = languages.map((l) => ({
+    value: l.code,
+    label: l.name,
+    icon: FLAG_MAP[l.code] || "fi-un",
+  }));
+  const allLanguagesUsed = languageOptions.length > 0 && texts.length >= languageOptions.length;
+
+  const onAddText = () => {
+    const usedCodes = texts.map((tx) => tx.languageCode);
+    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
+    if (next) {
+      setTexts((prev) => [...prev, { languageCode: next.value, name: "" }]);
+    }
   };
+  const onRemoveText = (id: number | string) =>
+    setTexts((prev) => prev.filter((tx) => tx.languageCode !== id));
+  const onChangeText = (id: number | string, field: string, val: string) =>
+    setTexts((prev) => prev.map((tx) => (tx.languageCode === id ? { ...tx, [field]: val } : tx)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -172,28 +189,52 @@ export default function BiomeDecorationForm({ decoration, languages, biomes }: B
         <Column>
           <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
             <SectionColumn>
-              {texts.map((tx) => {
-                const lang = languages.find((l) => l.code === tx.languageCode);
-                return (
-                  <FormGroup key={tx.languageCode}>
-                    <Label htmlFor={`name-${tx.languageCode}`}>{lang?.name ?? tx.languageCode}</Label>
-                    <InputField
-                      id={`name-${tx.languageCode}`}
-                      type="text"
-                      value={tx.name}
-                      onChange={(e) => updateText(tx.languageCode, e.target.value)}
-                    />
-                  </FormGroup>
-                );
-              })}
+              <DynamicRowInput
+                rows={texts.map((tx) => ({ id: tx.languageCode, languageCode: tx.languageCode, name: tx.name }))}
+                columns={[
+                  { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
+                  { key: "name", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
+                ]}
+                onAdd={onAddText}
+                onRemove={onRemoveText}
+                onChange={onChangeText}
+                disabledAdd={allLanguagesUsed}
+              />
             </SectionColumn>
           </InfoAccordion>
         </Column>
       </FormGrid>
-      <SubmitButton
-        label={isSubmitting ? tCommon("saving") : decoration ? t("form.save_decoration") : t("form.create_decoration")}
-        isSubmitting={isSubmitting}
-      />
+      <ButtonRow>
+        <SubmitButton
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
+          isSubmitting={isSubmitting}
+        />
+        <CancelButton type="button" onClick={() => router.push("/zoo/decorations")}>
+          {tCommon("messages.cancel")}
+        </CancelButton>
+      </ButtonRow>
     </form>
   );
 }
+
+const ButtonRow = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+`;
+
+const CancelButton = styled.button`
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.grey[100]};
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
+`;

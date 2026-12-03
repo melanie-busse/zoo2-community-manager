@@ -13,10 +13,10 @@
   "form": {
     "create_decoration": "Tilføj dekoration",
     "edit_decoration": "Rediger dekoration",
-    "save_decoration": "Gem dekoration",
     "basic_info": "Basisoplysninger",
     "translations": "Oversættelser",
     "currency": "Valuta",
+    "language": "Sprog",
     "biome": "Biom",
     "messages": {
       "createSuccess": "Dekoration oprettet",
