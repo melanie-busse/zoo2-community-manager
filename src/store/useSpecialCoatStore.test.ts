@@ -164,4 +164,39 @@ describe("useSpecialCoatStore", () => {
       expect(useSpecialCoatStore.getState().currentItems).toHaveLength(2);
     });
   });
+
+  describe("clearInventoryFilters", () => {
+    test("Inventar-Filter blenden ohne Zurücksetzen alle Farbvarianten der Übersicht aus", () => {
+      // Szenario: Auf "Meine Farbvarianten" wurde ein Regionsfilter gesetzt.
+      useSpecialCoatStore.setState({ filterRegionId: 5 });
+      useSpecialCoatStore.getState().setInitialSpecialCoats(mockCoats);
+      expect(useSpecialCoatStore.getState().filteredCount).toBe(0);
+    });
+
+    test("setzt nur die Inventar-Filter zurück und behält Suche und Biom", () => {
+      useSpecialCoatStore.setState({
+        filterRegionId: 5,
+        filterOwnedCount: 1,
+        filterLevel10: true,
+        filterLevel20: true,
+        filterGlitter: true,
+        inventoryStatus: "ready",
+        selectedShelterLevel: 1,
+      });
+
+      useSpecialCoatStore.getState().clearInventoryFilters();
+      useSpecialCoatStore.getState().setInitialSpecialCoats(mockCoats);
+
+      const state = useSpecialCoatStore.getState();
+      expect(state.filterRegionId).toBeNull();
+      expect(state.filterOwnedCount).toBeNull();
+      expect(state.filterLevel10).toBe(false);
+      expect(state.filterLevel20).toBe(false);
+      expect(state.filterGlitter).toBe(false);
+      expect(state.inventoryStatus).toBe("all");
+      // Filter der Übersicht bleiben erhalten
+      expect(state.selectedShelterLevel).toBe(1);
+      expect(state.filteredCount).toBe(2);
+    });
+  });
 });
