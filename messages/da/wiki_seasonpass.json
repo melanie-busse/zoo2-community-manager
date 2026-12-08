@@ -22,6 +22,11 @@
   "feathers_col_bundle": "Bundt",
   "feathers_col_feathers": "Fjer",
   "feathers_col_cost": "Pris",
+  "feathers_sizes": {
+    "small": "Lille",
+    "medium": "Mellem",
+    "large": "Stor"
+  },
 
   "schedule_title": "Sæsonplan",
   "schedule_body": "Hver sæson varer 10 uger (70 dage). Sæson 9 slutter den 17. december 2026. Nye sæsoner begynder kort efter, at den foregående er afsluttet.",

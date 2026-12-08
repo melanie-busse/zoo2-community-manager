@@ -22,6 +22,11 @@
   "feathers_col_bundle": "Lot",
   "feathers_col_feathers": "Plumes",
   "feathers_col_cost": "Coût",
+  "feathers_sizes": {
+    "small": "Petit",
+    "medium": "Moyen",
+    "large": "Grand"
+  },
 
   "schedule_title": "Calendrier des saisons",
   "schedule_body": "Chaque saison dure 10 semaines (70 jours). La saison 9 se termine le 17 décembre 2026. Les nouvelles saisons commencent peu après la fin de la précédente.",

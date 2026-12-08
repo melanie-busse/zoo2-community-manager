@@ -22,6 +22,11 @@
   "feathers_col_bundle": "Bundle",
   "feathers_col_feathers": "Feathers",
   "feathers_col_cost": "Cost",
+  "feathers_sizes": {
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large"
+  },
 
   "schedule_title": "Season Schedule",
   "schedule_body": "Each season lasts 10 weeks (70 days). Season 9 ends on December 17, 2026. New seasons begin shortly after the previous one ends.",
