@@ -8,9 +8,9 @@ import WikiTableWrapper from "@/components/pages/wiki/_elements/WikiTableWrapper
 import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 
 const FEATHER_BUNDLES: [string, string, string][] = [
-  ["Small", "200", "19 ◆"],
-  ["Medium", "2,000", "99 ◆"],
-  ["Large", "5,000", "199 ◆"],
+  ["Small", "200", "19 💎"],
+  ["Medium", "2,000", "99 💎"],
+  ["Large", "5,000", "199 💎"],
 ];
 export default function SeasonPassFeathers() {
   const t = useTranslations("wiki_seasonpass");
