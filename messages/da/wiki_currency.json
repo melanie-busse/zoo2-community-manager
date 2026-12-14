@@ -29,6 +29,9 @@
   "spending_coins_title": "Bruge mønter",
   "spending_coins_body": "Næsten alt i spillet, der kan købes med mønter, kommer på udsalg på et tidspunkt. Normale kister (blå møntekister), klubdonationskampagner og udstyrningsreparationer er aldrig på udsalg. Tålmodige spillere kan vente på en rabat på det ønskede objekt. Nogle spillere samler så mange mønter som muligt for at donere dem i klubkonkurrencer, når deres hold spiller et møntdyr. Andre bruger mønter til frugtbarhedsfoder for at øge chancerne for vellykket avl. Mange sparer mønter til events for at få alle genstande med køb-saml-sælg-tricket.",
 
+  "coins_tip_title": "Tips",
+  "coins_tip_body": "Sørg for at placere og opgradere alle butikker, der kan købes for mønter, med det samme. Spillere har opdaget, at butikkerne fyldes hurtigst, når spillet er lukket. Log ind hver eller hver anden time for at samle mønter. Jo flere popularitetspoint du har, desto flere besøgende handler i dine butikker. Spar dine mønter til et event eller et udsalg. Vent med at købe eller opgradere diamantbutikker, til de er på tilbud. Nogle spillere avler og sælger værdifulde møntdyr som Nordlig skaldet ibis eller Kongelig blå tangfisk for at tjene mønter — ethvert dyr, der kan købes for 100.000 mønter eller mere, er at foretrække. Diamantdyr kan ikke betale sig at sælge for mønter.",
+  "spending_no_sale_coins": "Møntvarer, der aldrig kommer på tilbud: Almindelige blå kister, terræneditor, bulldozer.",
   "diamonds_title": "Diamanter",
   "diamonds_body": "Diamanter er Zoo 2's premiumvaluta og kan tjenes gennem gameplay og lodtrækninger eller købes for rigtige penge. Forskellige dyr, dekorationer, grundudvidelser, avlspladser, kistenøgler, områdeoplåsninger og visse bygninger kræver diamanter. Denne valuta er meget sværere at få end mønter, men der er flere måder at tjene gratis diamanter på og nogle muligheder for klogt at købe dem for rigtige penge.",
   "free_diamonds_title": "Gratis diamanter",
@@ -73,11 +76,17 @@
   "deal_60_title": "7. Op til 60% mere",
   "deal_60_body": "Et hyppigt tilbud med forskellige kampagnenavne, såsom Sommerbonus, Happy Hearts og Vinterbonus. Loyalitetspakken, der kun er tilgængelig i browseren, er også det samme tilbud til 200-, 500- og 1.000-pakker.",
 
+  "spending_no_sale_diamonds_title": "Tips",
+  "spending_no_sale_diamonds": "Diamantvarer, der aldrig kommer på tilbud: Opgraderinger af indgangskasser, avlspladser*, nøgler (til kister), nulstilling af præmiehjulets timer, Zoo Academy-abonnementer, Season Pass-fjer. (*Bemærk: Selve avlscentret har været på tilbud, men de låste pladser i det er aldrig blevet sat ned direkte.)",
+  "spending_avoid": "Køb, du ikke bør bruge diamanter på: 3× diamant-foderspand (brug i stedet mønter på 2× foder); at beholde dyr som unger i stedet for at lade dem vokse op (læg ungerne i dit inventar, så de ikke vokser op).",
   "tickets_title": "Billetter",
   "tickets_body": "Billetter er en permanent specialvaluta, der bruges til at fuldføre puslespilsbrikker. Den aktuelle billetbeholdning er synlig på puslespilsbrikke-skærmen. Billetter kan fås fra den månedlige belønningskalendersti, ved at skrotte uønskede puslespilsbrikker, ved at dreje lykkehjulet, fra season pass-niveaubelønninger på ethvert niveau og sjældent fra nogle specielle quests og zootitelbelønninger.",
   "tickets_sale_title": "Skattekistesalg",
   "tickets_sale_body": "Når skattekistesalget er tilgængeligt, har billetter en aktiv 15%-bonus – dette forårsager en 15% stigning ved adskillelse af billetter og en 15% rabat ved fuldførelse af manglende puslespilsbrikker.",
 
+  "tickets_tips_title": "Tips",
+  "tickets_tips_body": "Hvis du mangler billetter, så vent på et kisteudsalg, hvor det er 15 % billigere at færdiggøre en genstand. Du kan også nulstille præmiehjulet for 10 diamanter (anbefales under et cashback-udsalg, der kommer hver anden måned) eller åbne mange almindelige blå kister, indtil du har nok materiale at skrotte. Hvis du prøver at færdiggøre en klubstatue uden alle puslespilsbrikker, så overvej at vente på et kisteudsalg — med 90 puslespilsbrikker kan du færdiggøre den med det samme for 10 diamanter eller under udsalget for 7 diamanter.",
+  "puzzles_body": "Vent om muligt på et kisteudsalg, før du skrotter puslespilsbrikker eller færdiggør genstande. Det er generelt bedst at færdiggøre den første puslespilsbrik til et diamantdyr med billetter, så den anden brik kan bruges til et andet dyr. App-brugere: Når bonustilbuds-reklamer er slået til, kan du færdiggøre puslespil med 10 % rabat ved at se en reklame. For spillere fra niveau 90 er Voliere en god investering for billetter — hver dag efter nulstillingen af login-kalenderen falder der 20 fjer ned fra himlen, og hver fjer har en chance for at give en volierepuslespilsbrik.",
   "keys_title": "Nøgler",
   "keys_body": "Nøgler bruges til at afsløre ekstra kort ved åbning af kister. Hver kiste indeholder otte kort, men kun de første fire kortafsløringer er gratis. Hver yderligere kortafsløring bruger en nøgle. Nøgler kan fås fra den månedlige belønningskalendersti, season pass-niveaubelønninger på ethvert niveau, køb for diamanter i det åbne kistevindue, nogle gange kan købes med fjer i season pass-butikken og ofte fra shell games som en gratis belønningspræmie.",
   "keys_tip_title": "Tip",
