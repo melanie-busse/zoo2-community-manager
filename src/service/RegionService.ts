@@ -28,7 +28,13 @@ export async function getRegionById(id: number, locale: string = "de") {
         guestLounges: true,
         desingBoutique: true,
         clubHouse: true,
-        shops: { include: { levels: { orderBy: { level: "asc" } } }, orderBy: { id: "asc" } },
+        shops: {
+          include: {
+            levels: { orderBy: { level: "asc" } },
+            texts: { where: { languageCode: locale } },
+          },
+          orderBy: { id: "asc" },
+        },
       },
     });
     if (!region) return null;
@@ -40,7 +46,15 @@ export async function getRegionById(id: number, locale: string = "de") {
         })
       : null;
 
-    return { ...region, terrainName: terrain?.terrainTexts[0]?.name ?? null };
+    return {
+      ...region,
+      // Without a translation, fall back to the default name from regionshop
+      shops: region.shops.map(({ texts, ...shop }) => ({
+        ...shop,
+        name: texts[0]?.name || shop.name,
+      })),
+      terrainName: terrain?.terrainTexts[0]?.name ?? null,
+    };
   } catch (error) {
     console.error(`[RegionService] Error in getRegionById (${id}, ${locale}):`, error);
     return null;

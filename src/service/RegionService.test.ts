@@ -1,7 +1,7 @@
 import { vi, describe, test, expect, beforeEach } from "vitest";
 import { prisma } from "@/lib/prisma";
 
-import { getAllRegions, getRegionByIdForEdit, deleteRegion } from "./RegionService";
+import { getAllRegions, getRegionById, getRegionByIdForEdit, deleteRegion } from "./RegionService";
 
 vi.mock("server-only", () => ({}));
 
@@ -73,6 +73,36 @@ describe("RegionService", () => {
     const result = await getAllRegions("de");
 
     expect(result).toEqual([]);
+  });
+});
+
+describe("getRegionById", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  test("zeigt Shopnamen in der gewählten Sprache, sonst den Standardnamen", async () => {
+    vi.mocked(prisma.region.findUnique).mockResolvedValue({
+      id: 1,
+      identifier: "MainZoo",
+      terrainid: null,
+      shops: [
+        { id: 1, name: "Ice Cream Cart", levels: [], texts: [{ languageCode: "fr", name: "Chariot à glaces" }] },
+        { id: 2, name: "Drink Cart", levels: [], texts: [] },
+      ],
+    } as any);
+
+    const result = await getRegionById(1, "fr");
+
+    expect(prisma.region.findUnique).toHaveBeenCalledWith({
+      where: { id: 1 },
+      include: expect.objectContaining({
+        shops: expect.objectContaining({
+          include: expect.objectContaining({ texts: { where: { languageCode: "fr" } } }),
+        }),
+      }),
+    });
+    expect(result?.shops.map((s) => s.name)).toEqual(["Chariot à glaces", "Drink Cart"]);
   });
 });
 
