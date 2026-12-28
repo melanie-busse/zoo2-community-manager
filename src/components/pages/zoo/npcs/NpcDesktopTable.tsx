@@ -9,6 +9,7 @@ import styled from "styled-components";
 import Table from "@/components/page-structure/Table/Table";
 import * as Styles from "@/components/page-structure/Table/Table.styles";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import { hasMinimumRole } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
@@ -100,7 +101,9 @@ export default function NpcDesktopTable({ npcs }: Props) {
                 <strong>{npc.localeName}</strong>
               </td>
               <td>{npc.optainedFrom}</td>
-              <td>{npc.popularity}</td>
+              <td>
+                <FormattedNumber value={npc.popularity} />
+              </td>
               {isAdmin && (
                 <Styles.TableCellRight onClick={(e) => e.stopPropagation()}>
                   <ActionGroupBadge

@@ -9,6 +9,7 @@ import { useRouter } from "@/i18n/routing";
 import Table from "@/components/page-structure/Table/Table";
 import * as Styles from "@/components/page-structure/Table/Table.styles";
 import CurrencyBadge from "@/components/ui/badges/CurrencyBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
@@ -120,7 +121,7 @@ export default function BiomeDecorationDesktopTable({ decorations }: BiomeDecora
               </Styles.TableCellRight>
               <Styles.TableCellRight>
                 <PopularityCell>
-                  <span>{deco.popularity}</span>
+                  <FormattedNumber value={deco.popularity} />
                   <Image src="/images/icons/visitors.jpg" alt="" width={16} height={16} style={{ objectFit: "contain", borderRadius: 2 }} />
                 </PopularityCell>
               </Styles.TableCellRight>

@@ -6,6 +6,7 @@ import ContestDetailView from "./ContestDetailView";
 
 vi.mock("next-intl", () => ({
   useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+  useLocale: () => "de",
 }));
 
 vi.mock("next/link", () => ({
@@ -212,5 +213,30 @@ describe("ContestDetailView", () => {
       />,
     );
     expect(screen.getByTestId("grand-total")).toHaveTextContent("5");
+  });
+
+  test("zeigt Tausenderpunkte in Punkten und Rechenweg", () => {
+    const { container } = render(
+      <ContestDetailView
+        contest={mockContest as any}
+        animals={
+          [
+            {
+              animal: mockAnimal,
+              stats: {
+                rankedUser: [{ name: "Alice", rawSum: 1250, multiplier: 40, weighted: 50000 }],
+                totalWeighted: 50000,
+              },
+            },
+          ] as any
+        }
+        onEdit={onEdit}
+        onDelete={onDelete}
+        canEdit={true}
+      />,
+    );
+    expect(container.querySelector("small")).toHaveTextContent("1.250 × 40");
+    expect(container.querySelector("strong")).toHaveTextContent("50.000");
+    expect(screen.getByTestId("grand-total")).toHaveTextContent("50.000");
   });
 });

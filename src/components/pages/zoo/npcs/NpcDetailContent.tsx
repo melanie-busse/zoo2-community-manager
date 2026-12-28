@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "@/i18n/routing";
 import { toast } from "react-toastify";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
@@ -102,7 +103,9 @@ export default function NpcDetailContent({ npc, locale }: Props) {
             </StatBox>
             <StatBox>
               <StatLabel>{t("popularity")}</StatLabel>
-              <StatValue>{npc.popularity}</StatValue>
+              <StatValue>
+                <FormattedNumber value={npc.popularity} />
+              </StatValue>
             </StatBox>
           </StatRow>
         </HeaderInfo>

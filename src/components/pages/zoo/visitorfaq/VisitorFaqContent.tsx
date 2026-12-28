@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
 interface Props {
   intro: string;
@@ -194,8 +195,12 @@ export default function VisitorFaqContent({
               {VISITOR_LEVELS.map(([level, toNext, cumul]) => (
                 <tr key={level}>
                   <td>{level}</td>
-                  <td>{toNext.toLocaleString()}</td>
-                  <td>{cumul.toLocaleString()}</td>
+                  <td>
+                    <FormattedNumber value={toNext} />
+                  </td>
+                  <td>
+                    <FormattedNumber value={cumul} />
+                  </td>
                 </tr>
               ))}
             </tbody>

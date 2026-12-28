@@ -5,28 +5,29 @@ import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 import WikiIntroText from "@/components/pages/wiki/_elements/WikiIntroText";
 import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiAccordionContentWrapper";
 import WikiAccordeon from "@/components/pages/wiki/_elements/WikiAccordeon";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
-const MEMBER_RANKS_DATA: [number, string, string][] = [
-  [1, "500", "0"],
-  [2, "1,000", "500"],
-  [3, "1,500", "1,500"],
-  [4, "2,500", "3,000"],
-  [5, "3,000", "5,500"],
-  [6, "4,000", "8,500"],
-  [7, "6,000", "12,500"],
-  [8, "8,000", "18,500"],
-  [9, "10,000", "26,500"],
-  [10, "20,000", "36,500"],
-  [11, "40,000", "56,500"],
-  [12, "60,000", "96,500"],
-  [13, "80,000", "156,500"],
-  [14, "100,000", "236,500"],
-  [15, "110,000", "336,500"],
-  [16, "120,000", "446,500"],
-  [17, "130,000", "566,500"],
-  [18, "140,000", "696,500"],
-  [19, "150,000", "836,500"],
-  [20, "MAX", "985,500"],
+const MEMBER_RANKS_DATA: [number, number | "MAX", number][] = [
+  [1, 500, 0],
+  [2, 1000, 500],
+  [3, 1500, 1500],
+  [4, 2500, 3000],
+  [5, 3000, 5500],
+  [6, 4000, 8500],
+  [7, 6000, 12500],
+  [8, 8000, 18500],
+  [9, 10000, 26500],
+  [10, 20000, 36500],
+  [11, 40000, 56500],
+  [12, 60000, 96500],
+  [13, 80000, 156500],
+  [14, 100000, 236500],
+  [15, 110000, 336500],
+  [16, 120000, 446500],
+  [17, 130000, 566500],
+  [18, 140000, 696500],
+  [19, 150000, 836500],
+  [20, "MAX", 985500],
 ];
 
 export default function ClubRank() {
@@ -52,8 +53,10 @@ export default function ClubRank() {
               <tr key={rank}>
                 <td>{rank}</td>
                 <td>{rankTitles[i] ?? ""}</td>
-                <td>{points}</td>
-                <td>{cumulative}</td>
+                <td>{points === "MAX" ? points : <FormattedNumber value={points} />}</td>
+                <td>
+                  <FormattedNumber value={cumulative} />
+                </td>
               </tr>
             ))}
           </tbody>

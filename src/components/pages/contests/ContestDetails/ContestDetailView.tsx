@@ -8,6 +8,7 @@ import * as Styles from "./ContestDetailView.styles";
 
 import PageHeader from "@/components/page-structure/page/PageHeader";
 import FormattedDate from "@/components/ui/Formatted/FormattedDate";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import ThumbnailBadge from "@/components/ui/badges/ThumbnailBadge";
 import { AnimalStats } from "@/utils/ContestUtil";
@@ -89,7 +90,8 @@ export default function ContestDetailView({
                   <Styles.TitleGroup>
                     <h3>{animalName}</h3>
                     <Styles.GrandTotal>
-                      {stats.totalWeighted.toLocaleString()} Pkt.
+                      <FormattedNumber value={stats.totalWeighted} />{" "}
+                      {t("contestOverview.details.points")}
                     </Styles.GrandTotal>
                   </Styles.TitleGroup>
                 </Styles.AnimalHeader>
@@ -107,9 +109,11 @@ export default function ContestDetailView({
                       <Styles.Name>{m.name}</Styles.Name>
                       <Styles.Points>
                         <small>
-                          {m.rawSum} × {m.multiplier}
+                          <FormattedNumber value={m.rawSum} /> × {m.multiplier}
                         </small>
-                        <strong>{m.weighted.toLocaleString()}</strong>
+                        <strong>
+                          <FormattedNumber value={m.weighted} />
+                        </strong>
                       </Styles.Points>
                     </Styles.Row>
                   ))}

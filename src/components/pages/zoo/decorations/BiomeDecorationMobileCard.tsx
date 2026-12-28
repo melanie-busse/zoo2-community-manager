@@ -13,6 +13,7 @@ import CardDivider from "@/components/page-structure/Card/CardDevider";
 import CardStatsRow from "@/components/page-structure/Card/CardStatsRow";
 import { Name } from "@/components/elements/Name/Name";
 import CurrencyBadge from "@/components/ui/badges/CurrencyBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
@@ -108,7 +109,7 @@ export default function BiomeDecorationMobileCard({ decoration }: { decoration: 
         <InfoRow>
           <span>{t("popularity")}</span>
           <PopularityValue>
-            <span>{decoration.popularity}</span>
+            <FormattedNumber value={decoration.popularity} />
             <Image src="/images/icons/visitors.jpg" alt="" width={16} height={16} style={{ objectFit: "contain", borderRadius: 2 }} />
           </PopularityValue>
         </InfoRow>

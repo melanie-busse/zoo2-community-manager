@@ -5,27 +5,28 @@ import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 import WikiIntroText from "@/components/pages/wiki/_elements/WikiIntroText";
 import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiAccordionContentWrapper";
 import WikiAccordeon from "@/components/pages/wiki/_elements/WikiAccordeon";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
-const CLUB_LEVELS: [number, number, string][] = [
-  [1, 5, "5,000"],
-  [2, 7, "7,500"],
-  [3, 8, "10,000"],
-  [4, 10, "12,500"],
-  [5, 13, "15,000"],
-  [6, 15, "17,500"],
-  [7, 16, "20,000"],
-  [8, 18, "22,500"],
-  [9, 18, "25,000"],
-  [10, 18, "47,500"],
-  [11, 18, "59,500"],
-  [12, 18, "72,500"],
-  [13, 18, "86,500"],
-  [14, 18, "101,500"],
-  [15, 18, "117,500"],
-  [16, 18, "134,500"],
-  [17, 18, "152,500"],
-  [18, 18, "171,500"],
-  [19, 18, "191,500"],
+const CLUB_LEVELS: [number, number, number | "MAX"][] = [
+  [1, 5, 5000],
+  [2, 7, 7500],
+  [3, 8, 10000],
+  [4, 10, 12500],
+  [5, 13, 15000],
+  [6, 15, 17500],
+  [7, 16, 20000],
+  [8, 18, 22500],
+  [9, 18, 25000],
+  [10, 18, 47500],
+  [11, 18, 59500],
+  [12, 18, 72500],
+  [13, 18, 86500],
+  [14, 18, 101500],
+  [15, 18, 117500],
+  [16, 18, 134500],
+  [17, 18, 152500],
+  [18, 18, 171500],
+  [19, 18, 191500],
   [20, 18, "MAX"],
 ];
 
@@ -50,7 +51,7 @@ export default function ClubLevel() {
               <tr key={level}>
                 <td>{level}</td>
                 <td>{members}</td>
-                <td>{xp}</td>
+                <td>{xp === "MAX" ? xp : <FormattedNumber value={xp} />}</td>
               </tr>
             ))}
           </tbody>

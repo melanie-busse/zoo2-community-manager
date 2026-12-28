@@ -5,6 +5,7 @@ import NextImage from "next/image";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import ItemWrapper from "@/components/page-structure/page/ItemWrapper";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
 interface PopularityDisplayProps {
   popularity: number | null | undefined;
@@ -17,7 +18,7 @@ export default function PopularityBadge({ popularity }: PopularityDisplayProps) 
 
   return (
     <ItemWrapper>
-      {hasValue && <span>{popularity.toLocaleString()}</span>}
+      {hasValue && <FormattedNumber value={popularity} />}
       <ImageContainer>
         <NextImage
           src="/images/icons/visitors.jpg"

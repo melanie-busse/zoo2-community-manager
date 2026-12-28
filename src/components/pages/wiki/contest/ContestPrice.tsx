@@ -12,6 +12,7 @@ import WikiHeader from "@/components/pages/wiki/_elements/WikiHeader";
 import WikiCard from "@/components/pages/wiki/_elements/WikiCard";
 import ContestFundraiser from "@/components/pages/wiki/contest/ContestFundraisers";
 import ContestBonus from "@/components/pages/wiki/contest/ContestBonus";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
 const STATUE_REWARDS: [string, number, number][] = [
   ["1", 10000, 100],
@@ -87,7 +88,9 @@ export default function ContestPrice() {
               {STATUE_REWARDS.map(([rank, exp, puzzle]) => (
                 <tr key={rank}>
                   <td>{rank}</td>
-                  <td>{exp.toLocaleString()}</td>
+                  <td>
+                    <FormattedNumber value={exp} />
+                  </td>
                   <td>{puzzle}%</td>
                 </tr>
               ))}
@@ -110,7 +113,9 @@ export default function ContestPrice() {
               {SPECIAL_COAT_REWARDS.map(([rank, exp, purchases]) => (
                 <tr key={rank}>
                   <td>{rank}</td>
-                  <td>{exp.toLocaleString()}</td>
+                  <td>
+                    <FormattedNumber value={exp} />
+                  </td>
                   <td>{purchases}</td>
                 </tr>
               ))}
