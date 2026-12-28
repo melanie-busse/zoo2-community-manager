@@ -339,6 +339,46 @@ export async function createCollection(data: CollectionInput): Promise<{ id: num
   });
 }
 
+type RequirementRef = Pick<
+  CollectionRequirementInput,
+  "type" | "animalId" | "specialCoatId" | "decorationId" | "requiredLevel"
+>;
+
+/** Identifies what a requirement asks for, independent of level and position. */
+function requirementKey(r: RequirementRef): string {
+  if (r.type === "DECORATION") return `DECORATION:${idOrNull(r.decorationId)}`;
+  if (r.type === "ANIMAL" && r.specialCoatId) return `COAT:${r.specialCoatId}`;
+  return `${r.type}:${idOrNull(r.animalId)}`;
+}
+
+/**
+ * Finds the stored row for each submitted requirement (undefined = new).
+ * Rows with the same level are matched first, so that the same item required
+ * at several levels keeps the right row.
+ */
+function matchRequirements<T extends RequirementRef>(
+  existing: T[],
+  submitted: CollectionRequirementInput[],
+): (T | undefined)[] {
+  const unused = new Set(existing);
+  const matches: (T | undefined)[] = submitted.map(() => undefined);
+
+  for (const sameLevel of [true, false]) {
+    submitted.forEach((r, i) => {
+      if (matches[i]) return;
+      const match = [...unused].find(
+        (e) =>
+          requirementKey(e) === requirementKey(r) &&
+          (!sameLevel || (e.requiredLevel ?? null) === (r.requiredLevel ?? null)),
+      );
+      if (!match) return;
+      matches[i] = match;
+      unused.delete(match);
+    });
+  }
+  return matches;
+}
+
 export async function updateCollection(id: number, data: CollectionInput): Promise<void> {
   await prisma.$transaction(async (tx) => {
     await tx.collection.update({
@@ -352,7 +392,6 @@ export async function updateCollection(id: number, data: CollectionInput): Promi
     });
 
     await tx.collectionText.deleteMany({ where: { collectionId: id } });
-    await tx.collectionRequirement.deleteMany({ where: { collectionId: id } });
 
     if (data.texts.length > 0) {
       await tx.collectionText.createMany({
@@ -362,9 +401,39 @@ export async function updateCollection(id: number, data: CollectionInput): Promi
       });
     }
 
-    if (data.requirements.length > 0) {
+    // Member progress (zooinventorycollection) points to the requirement ids,
+    // so unchanged requirements must keep their row instead of being recreated.
+    const existing = await tx.collectionRequirement.findMany({
+      where: { collectionId: id },
+      orderBy: { sortOrder: "asc" },
+    });
+    const matches = matchRequirements(existing, data.requirements);
+    const keptIds = new Set(matches.map((m) => m?.id));
+    const removedIds = existing.filter((e) => !keptIds.has(e.id)).map((e) => e.id);
+
+    if (removedIds.length > 0) {
+      await tx.collectionRequirement.deleteMany({ where: { id: { in: removedIds } } });
+    }
+
+    for (const [i, r] of data.requirements.entries()) {
+      const match = matches[i];
+      if (!match) continue;
+      await tx.collectionRequirement.update({
+        where: { id: match.id },
+        data: {
+          animalId: r.animalId,
+          specialCoatId: r.specialCoatId,
+          decorationId: r.decorationId,
+          requiredLevel: r.requiredLevel,
+          sortOrder: r.sortOrder,
+        },
+      });
+    }
+
+    const added = data.requirements.filter((_, i) => !matches[i]);
+    if (added.length > 0) {
       await tx.collectionRequirement.createMany({
-        data: data.requirements.map((r) => ({
+        data: added.map((r) => ({
           collectionId: id,
           type: r.type,
           animalId: r.animalId,
