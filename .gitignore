@@ -54,3 +54,4 @@ next-env.d.ts
 
 # local database dumps (contain user data)
 /prisma/dumps/
+/prisma/diff/
