@@ -35,6 +35,8 @@ interface RequirementRow {
   kind: RequirementKind;
   itemId: string;
   requiredLevel: string;
+  /** COAT only: stored animal, used if the coat is missing in the variant list. */
+  coatAnimalId?: number | null;
 }
 
 const toId = (value: number | null | undefined) => (value != null ? String(value) : "");
@@ -51,7 +53,13 @@ export function toRequirementRow(
     return { id: index, kind: "STATUE", itemId: toId(r.animalId), requiredLevel };
   }
   if (r.specialCoatId != null) {
-    return { id: index, kind: "COAT", itemId: toId(r.specialCoatId), requiredLevel };
+    return {
+      id: index,
+      kind: "COAT",
+      itemId: toId(r.specialCoatId),
+      requiredLevel,
+      coatAnimalId: r.animalId,
+    };
   }
   return { id: index, kind: "ANIMAL", itemId: toId(r.animalId), requiredLevel };
 }
@@ -71,7 +79,9 @@ export function toRequirementInput(
         ...base,
         type: "ANIMAL",
         specialCoatId: id,
-        animalId: row.itemId !== "" ? (variantAnimalIds.get(row.itemId) ?? null) : null,
+        // The variant list only holds coats with a color text in the current locale
+        animalId:
+          row.itemId !== "" ? (variantAnimalIds.get(row.itemId) ?? row.coatAnimalId ?? null) : null,
       };
     case "STATUE":
       return { ...base, type: "STATUE", animalId: id };
@@ -163,7 +173,10 @@ export default function CollectionForm({
       prev.map((r) => {
         if (r.id !== rowId) return r;
         // Beim Wechsel der Art das itemId zurücksetzen
-        if (key === "kind") return { ...r, kind: value as RequirementKind, itemId: "" };
+        if (key === "kind")
+          return { ...r, kind: value as RequirementKind, itemId: "", coatAnimalId: null };
+        // Das gespeicherte Tier gehört nur zur bisherigen Farbvariante
+        if (key === "itemId") return { ...r, itemId: value, coatAnimalId: null };
         return { ...r, [key]: value };
       }),
     );

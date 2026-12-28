@@ -35,6 +35,12 @@ describe("CollectionForm requirement mapping", () => {
     expect(toRequirementInput(row, 0, variantAnimalIds)).toEqual(input);
   });
 
+  test("Farbvariante ohne Farbtext in der aktuellen Sprache behält ihr Tier", () => {
+    const input = req({ type: "ANIMAL", animalId: 7, specialCoatId: 147 });
+    // 147 fehlt in der Variantenliste
+    expect(toRequirementInput(toRequirementRow(input, 0), 0, variantAnimalIds)).toEqual(input);
+  });
+
   test("leere Auswahl wird als null gespeichert", () => {
     const row = { id: 1, kind: "STATUE" as const, itemId: "", requiredLevel: "" };
     expect(toRequirementInput(row, 2, variantAnimalIds)).toEqual(
