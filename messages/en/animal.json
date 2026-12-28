@@ -38,6 +38,24 @@
       "language": "Language",
       "description": "Description",
       "descriptionPlaceholder": "Describe the animal..."
+    },
+    "deepl": {
+      "button": "Translate from English (DeepL)",
+      "translating": "Translating…",
+      "missingEnglish": "Enter an English name first to translate the other languages.",
+      "success": "Translations added. Please check them, then save.",
+      "confirmTitle": "Overwrite texts?",
+      "confirmText": "These languages already contain text that will be overwritten: {languages}",
+      "confirmButton": "Overwrite",
+      "errors": {
+        "invalid_input": "The English text is invalid or too long.",
+        "unauthorized": "You are not allowed to use this function.",
+        "quota": "The DeepL character limit has been used up.",
+        "rate_limit": "Too many requests to DeepL. Please try again in a moment.",
+        "not_configured": "DeepL is not set up correctly. Please check the API key.",
+        "unavailable": "DeepL is currently unavailable. Please try again later.",
+        "network": "No connection to the server. Please check your internet connection."
+      }
     }
   },
   "priceSection": {
