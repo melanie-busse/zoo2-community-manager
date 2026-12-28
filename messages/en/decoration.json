@@ -13,10 +13,10 @@
   "form": {
     "create_decoration": "Add Decoration",
     "edit_decoration": "Edit Decoration",
-    "save_decoration": "Save Decoration",
     "basic_info": "Basic Info",
     "translations": "Translations",
     "currency": "Currency",
+    "language": "Language",
     "biome": "Biome",
     "messages": {
       "createSuccess": "Decoration created successfully",

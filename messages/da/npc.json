@@ -19,7 +19,6 @@
     "description": "Beskrivelse",
     "create_npc": "Tilføj NPC",
     "edit_npc": "Rediger NPC",
-    "save_npc": "Gem NPC",
     "messages": {
       "requiredIdentifier": "Indtast venligst en betegnelse.",
       "requiredOptainedFrom": "Angiv venligst, hvordan NPC'en fås.",

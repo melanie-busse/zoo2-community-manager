@@ -17,7 +17,6 @@
   "form": {
     "create_shop": "Crear tienda",
     "edit_shop": "Editar tienda",
-    "save_shop": "Guardar tienda",
     "basic_info": "Información básica",
     "levels_section": "Niveles",
     "messages": {

@@ -1,7 +1,13 @@
 import { Biome } from "@/types/biome";
 import { Image } from "@/types/image";
 
-export function getBiomeImage(biome: Biome | null | undefined): Image {
+/** Minimal biome shape needed to build the area image; full Biome objects also satisfy it. */
+type BiomeImageSource = Pick<Biome, "identifier"> & {
+  image?: string | null;
+  biomestext?: { biomeName?: string | null }[];
+};
+
+export function getBiomeImage(biome: BiomeImageSource | null | undefined): Image {
   // Robustheits-Check für den Initial-Load
   if (!biome) {
     return {
@@ -16,6 +22,7 @@ export function getBiomeImage(biome: Biome | null | undefined): Image {
     name: biome.image || "placeholder.png",
     path: `/images/biomes/${identifier}/area.webp`,
     alt: biome.biomestext?.[0]?.biomeName || "Gehegebild",
+    habitat: identifier,
   };
 }
 

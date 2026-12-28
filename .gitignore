@@ -51,3 +51,7 @@ next-env.d.ts
 /public/images/icons/Screenshot_20260817_121033_Zoo 2 Animal Park.jpg
 /public/images/regions/Screenshot_20260817_121033_Zoo 2 Animal Park.jpg
 /.temp/
+
+# local database dumps (contain user data)
+/prisma/dumps/
+/prisma/diff/

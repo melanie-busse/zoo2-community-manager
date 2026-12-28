@@ -80,12 +80,11 @@ export default function AnimalTranslationSection({
   return (
     <InfoAccordion
       title={tAnimals("translationSection.title")}
-      icon="/images/icons/globus.png"
+      icon="/images/icons/info.png"
       defaultOpen={true}
     >
       <SectionColumn>
         <DynamicRowInput
-          label=""
           rows={rows}
           columns={[
             {
@@ -100,7 +99,7 @@ export default function AnimalTranslationSection({
               label: tAnimals("translationSection.fields.name"),
               type: "text",
               $flex: 0.7,
-              placeholder: "Name",
+              placeholder: tAnimals("translationSection.fields.name"),
             },
             {
               key: "animalDescription",

@@ -233,6 +233,38 @@
     "col_offer": "Tilbud",
     "col_limit": "Grænse",
     "col_details": "Detaljer",
+    "offers": {
+      "xp_boost": {
+        "type": "XP-boost",
+        "offer": "10% XP-bonus",
+        "limit": "3x / dag",
+        "details": "Gælder for alle XP-kilder i 30 min."
+      },
+      "fertility": {
+        "type": "Frugtbarhedsbonus",
+        "offer": "Frugtbarhed +10%",
+        "limit": "3x / dag",
+        "details": "Øger chancen for vellykket avl"
+      },
+      "video_chest": {
+        "type": "Videokiste",
+        "offer": "1 videokiste",
+        "limit": "5x / dag",
+        "details": "Indeholder tilfældige genstande eller dyr"
+      },
+      "coins": {
+        "type": "Møntbonus",
+        "offer": "2x mønter",
+        "limit": "2x / dag",
+        "details": "Fordobler mønt-indtægten i 1 time"
+      },
+      "energy": {
+        "type": "Energipåfyldning",
+        "offer": "50 energi",
+        "limit": "3x / dag",
+        "details": "Fylder energien op med det samme"
+      }
+    },
 
     "bonus_notes_title": "Bemærkninger til bonusser",
     "xp_bonus_title": "10 % XP-bonus",

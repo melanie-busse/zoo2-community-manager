@@ -79,11 +79,6 @@ describe("ContestCreateFormContent", () => {
     expect(screen.getByTestId("cancel-button")).toBeInTheDocument();
   });
 
-  test("zeigt keinen Abbrechen-Button ohne onCancel", () => {
-    render(<ContestCreateFormContent {...defaultProps} onCancel={undefined} />);
-    expect(screen.queryByTestId("cancel-button")).not.toBeInTheDocument();
-  });
-
   test("ruft onCancel auf beim Klick auf Abbrechen", async () => {
     render(<ContestCreateFormContent {...defaultProps} />);
     fireEvent.click(screen.getByTestId("cancel-button"));
@@ -92,12 +87,12 @@ describe("ContestCreateFormContent", () => {
 
   test("zeigt Speicher-Label wenn nicht submitting", () => {
     render(<ContestCreateFormContent {...defaultProps} />);
-    expect(screen.getByTestId("submit-button")).toHaveTextContent("contest.contestForm.saveContest");
+    expect(screen.getByTestId("submit-button")).toHaveTextContent("common.save");
   });
 
   test("zeigt Laden-Label während des Submitierens", () => {
     render(<ContestCreateFormContent {...defaultProps} isSubmitting={true} />);
-    expect(screen.getByTestId("submit-button")).toHaveTextContent("common.save_changes");
+    expect(screen.getByTestId("submit-button")).toHaveTextContent("common.saving");
   });
 
   test("zeigt Statuen-Zähler korrekt", () => {

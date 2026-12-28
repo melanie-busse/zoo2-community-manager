@@ -62,7 +62,7 @@
     "bonus_academy": "Zoo Academy: porcentaje base aumentado por bioma. Varía según la especie.",
     "bonus_fertility": "Alimento de fertilidad: Estándar da el % base; Premium da 4× el % base (acumulable); el anuncio de vídeo da el % base (límite 1 por cría, hasta 20 anuncios por 24 horas).",
     "bonus_failed": "Fallo de cría: añade el % base o el 10 % (el que sea menor) por intento fallido. Máximo 75 % de bonificación. Se transfiere entre regiones y espacios.",
-    "bonus_region": "Bonificación de región: +50 % de tasa base en la región correspondiente (Tannenwald=bosque, Kujali Park=llanuras y sabana, Oceanside=agua, Polar Park=hielo, Rainforest Park=jungla).",
+    "bonus_region": "Bonificación de región: +50 % de tasa base en la región correspondiente (Arboleda de abetos=bosque, Parque Kujali=llanuras y sabana, Zoo costero=agua, Parque polar=hielo, Parque de la selva=jungla).",
 
     "special_coats_title": "Colores de pelaje especiales",
     "special_coats_body": "Toca el botón de información azul en un refugio de cría para ver las posibilidades de colores de pelaje especiales para esa especie. Las posibilidades aumentan durante eventos especiales. El color de los padres influye en las opciones de color disponibles para el bebé.",
@@ -77,7 +77,15 @@
     "region_bonus_body": "Criar en la región correspondiente para una especie da +50 % en la tasa de pelaje especial base.",
 
     "col_region": "Región",
-    "col_biome": "Bioma"
+    "col_biome": "Bioma",
+    "region_biomes": {
+      "mainzoo": { "region": "Zoo principal", "biome": "Todos los biomas" },
+      "firgrove": { "region": "Arboleda de abetos", "biome": "Bosque" },
+      "kujalipark": { "region": "Parque Kujali", "biome": "Llanuras y sabana" },
+      "oceansidezoo": { "region": "Zoo costero", "biome": "Agua" },
+      "polarpark": { "region": "Parque polar", "biome": "Hielo" },
+      "rainforestpark": { "region": "Parque de la selva", "biome": "Jungla" }
+    }
   },
   "super_deals": {
     "title": "Super Ofertas",

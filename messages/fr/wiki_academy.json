@@ -3,7 +3,7 @@
   "intro": "La Zoo Academy est une fonctionnalité de compte premium qui vous permet de débloquer des cadeaux et des bonus quotidiens pour votre zoo lorsqu'elle est activée avec des diamants. Parmi les avantages, citons l'obtention d'expérience supplémentaire lors des soins aux animaux, la collecte de plus de pièces dans les boutiques et les guichets d'entrée, la réception de cadeaux quotidiens sous forme de pièces de coffres au trésor, et même des bonus pour divers aspects de l'élevage. Lorsque vous atteignez le niveau 10, Madame Yu, la directrice de la Zoo Academy, se présente et vous soumet les premières quêtes de Maîtrise.",
 
   "membership_title": "Niveaux d'abonnement",
-  "membership_body": "Il existe quatre niveaux d'abonnement : Bronze, Silver, Gold et Platinum. En progressant dans l'Académie, vous pouvez débloquer les avantages de chaque niveau en souscrivant à l'abonnement correspondant. Un abonnement Bronze vous donne accès à tous les avantages Bronze débloqués. Un abonnement Silver vous donne accès à tous les avantages Silver et Bronze débloqués. Un abonnement Gold vous donne accès à tous les avantages Gold, Silver et Bronze débloqués. Un abonnement Platinum vous donne accès à tous les avantages Platinum, Gold, Silver et Bronze débloqués. Cependant, si vous n'avez débloqué aucun avantage d'un niveau particulier, vous ne pouvez pas souscrire à l'abonnement de ce niveau tant que vous n'avez pas débloqué au moins un parchemin dans ce niveau.",
+  "membership_body": "Il existe quatre niveaux d'abonnement : Bronze, Argent, Or et Platine. En progressant dans l'Académie, vous pouvez débloquer les avantages de chaque niveau en souscrivant à l'abonnement correspondant. Un abonnement Bronze vous donne accès à tous les avantages Bronze débloqués. Un abonnement Argent vous donne accès à tous les avantages Argent et Bronze débloqués. Un abonnement Or vous donne accès à tous les avantages Or, Argent et Bronze débloqués. Un abonnement Platine vous donne accès à tous les avantages Platine, Or, Argent et Bronze débloqués. Cependant, si vous n'avez débloqué aucun avantage d'un niveau particulier, vous ne pouvez pas souscrire à l'abonnement de ce niveau tant que vous n'avez pas débloqué au moins un parchemin dans ce niveau.",
 
   "stamps_title": "Tampons",
   "stamps_body": "Lorsque vous prolongez un abonnement, vous pouvez acquérir des tampons. 10 tampons vous rapportent 1 Pièce VIP. Si votre abonnement a expiré et que vous en souscrivez un nouveau, vous ne recevrez pas de tampons ! Une astuce simple consiste à acheter 1 jour de Bronze, puis à prolonger avec un abonnement qui génère des tampons. À partir du 19 juin 2023, en complétant une carte de tampons, vous obtenez des Pièces VIP, ce qui vous permet de les accumuler et de choisir une récompense ultérieurement. Chaque niveau d'abonnement propose des animaux exclusifs. Lorsque votre carte de tampons est complète, vous pouvez échanger un animal correspondant à votre niveau d'abonnement actuel ou à un niveau inférieur.",
@@ -27,5 +27,12 @@
   "col_startup": "Coût de démarrage",
   "col_extend": "Coût de prolongation",
   "col_stamps": "Tampons",
-  "col_cost_per_stamp": "Coût par tampon"
+  "col_cost_per_stamp": "Coût par tampon",
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Argent",
+    "gold": "Or",
+    "platinum": "Platine"
+  },
+  "duration_days": "{count, plural, one {# jour} other {# jours}}"
 }

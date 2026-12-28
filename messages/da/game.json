@@ -2,6 +2,7 @@
   "overview_title": "Enrichment Items",
   "overview_unit": "Legetøj",
   "name": "Navn",
+  "biome": "Biom",
   "price": "Pris",
   "repair": "Reparationsomkostninger",
   "search_placeholder": "Søg enrichment items...",
@@ -13,10 +14,10 @@
   "form": {
     "create_game": "Tilføj enrichment item",
     "edit_game": "Rediger enrichment item",
-    "save_game": "Gem enrichment item",
     "basic_info": "Stamdata",
     "translations": "Oversættelser",
     "currency": "Valuta",
+    "language": "Sprog",
     "messages": {
       "createSuccess": "Enrichment item oprettet.",
       "editSuccess": "Enrichment item opdateret.",

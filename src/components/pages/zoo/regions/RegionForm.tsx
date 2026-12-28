@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { toast } from "react-toastify";
+import styled from "styled-components";
 
 import { mapRegionToForm } from "@/utils/RegionUtil";
 import { createRegionOnClient, updateRegionOnClient } from "@/service/frontend/Region";
@@ -12,8 +13,7 @@ import RegionBasicSection from "./form/RegionBasicSection";
 import RegionTranslationSection from "./form/RegionTranslationSection";
 import RegionBreedingCenterSection from "./form/RegionBreedingCenterSection";
 import RegionAdmissionsBoothSection from "./form/RegionAdmissionsBoothSection";
-import RegionBuildingField from "./form/RegionBuildingField";
-import RegionGuestLoungeSection from "./form/RegionGuestLoungeSection";
+import RegionBuildingsSection from "./form/RegionBuildingsSection";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGrid from "@/components/ui/form/styling/FormGrid";
 import Column from "@/components/ui/form/styling/Column";
@@ -29,7 +29,10 @@ interface Terrain {
 interface Shop {
   id: number;
   name: string;
+  identifier: string;
   regionId: number | null;
+  region?: { identifier: string } | null;
+  texts?: { name: string }[];
 }
 
 interface RegionFormProps {
@@ -38,8 +41,6 @@ interface RegionFormProps {
   terrains: Terrain[];
   allShops: Shop[];
 }
-
-const STAFF_ROOM_REGIONS = new Set(["Aviary", "Aquarium", "Terrarium", "NocturnalHouse"]);
 
 export default function RegionForm({ region, languages, terrains, allShops }: RegionFormProps) {
   const tRegion = useTranslations("region");
@@ -53,14 +54,15 @@ export default function RegionForm({ region, languages, terrains, allShops }: Re
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const adminBuildingTitle = STAFF_ROOM_REGIONS.has(formData.identifier)
-    ? tRegion("admin_building_room")
-    : tRegion("admin_building");
-
-  const shopItems = allShops.map((s) => ({
-    id: s.id,
-    name: s.name,
-  }));
+  const shopItems = allShops
+    .map((s) => ({
+      id: s.id,
+      name: s.texts?.[0]?.name ?? s.name,
+      imagePath: s.region?.identifier
+        ? `/images/regions/${s.region.identifier.toLowerCase()}/shops/${s.identifier}/image.jpg`
+        : undefined,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,13 +103,14 @@ export default function RegionForm({ region, languages, terrains, allShops }: Re
       <FormGrid>
         <Column>
           <RegionBasicSection formData={formData} setFormData={setFormData} terrains={terrains} />
+          <RegionBuildingsSection formData={formData} setFormData={setFormData} />
+        </Column>
+        <Column>
           <RegionTranslationSection
             formData={formData}
             setFormData={setFormData}
             dbLanguages={languages}
           />
-        </Column>
-        <Column>
           <RegionBreedingCenterSection
             formData={formData}
             setFormData={setFormData}
@@ -118,28 +121,6 @@ export default function RegionForm({ region, languages, terrains, allShops }: Re
             setFormData={setFormData}
             defaultOpen={!formData.id}
           />
-          <RegionBuildingField
-            formKey="adminBuilding"
-            title={adminBuildingTitle}
-            icon="/images/icons/buildings.png"
-            formData={formData}
-            setFormData={setFormData}
-          />
-          <RegionBuildingField
-            formKey="visitorCenter"
-            title={tRegion("visitor_center")}
-            icon="/images/icons/buildings.png"
-            formData={formData}
-            setFormData={setFormData}
-          />
-          <RegionBuildingField
-            formKey="transportStation"
-            title={tRegion("transport_station")}
-            icon="/images/icons/buildings.png"
-            formData={formData}
-            setFormData={setFormData}
-          />
-          <RegionGuestLoungeSection formData={formData} setFormData={setFormData} />
         </Column>
         <Column $fullWidth>
           <InfoAccordion title={tShop("overview_title")} icon="/images/icons/buildings.png" defaultOpen>
@@ -151,10 +132,37 @@ export default function RegionForm({ region, languages, terrains, allShops }: Re
           </InfoAccordion>
         </Column>
       </FormGrid>
-      <SubmitButton
-        label={isSubmitting ? tCommon("saving") : tRegion("form.save_region")}
-        isSubmitting={isSubmitting}
-      />
+      <ButtonRow>
+        <SubmitButton
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
+          isSubmitting={isSubmitting}
+        />
+        <CancelButton type="button" onClick={() => router.push("/zoo/regions")}>
+          {tCommon("messages.cancel")}
+        </CancelButton>
+      </ButtonRow>
     </form>
   );
 }
+
+const ButtonRow = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+`;
+
+const CancelButton = styled.button`
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.grey[100]};
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
+`;

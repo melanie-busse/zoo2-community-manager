@@ -5,6 +5,8 @@ import ContestCreateClient from "./ContestCreateClient";
 import { getAllStatues, getContestSpecialCoats } from "@/service/ContestService";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
+import PageWrapper from "@/components/page-structure/page/PageWrapper";
+import ContentWrapper from "@/components/page-structure/page/ContentWrapper";
 
 interface CreateContestPageProps {
   params: Promise<{ locale: string }>;
@@ -24,9 +26,13 @@ export default async function CreateContestPage({ params }: CreateContestPagePro
   ]);
 
   return (
-    <ContestCreateClient
-      statues={JSON.parse(JSON.stringify(allStatues))}
-      contestSpecialCoats={JSON.parse(JSON.stringify(allSpecialCoats))}
-    />
+    <PageWrapper>
+      <ContentWrapper>
+        <ContestCreateClient
+          statues={JSON.parse(JSON.stringify(allStatues))}
+          contestSpecialCoats={JSON.parse(JSON.stringify(allSpecialCoats))}
+        />
+      </ContentWrapper>
+    </PageWrapper>
   );
 }

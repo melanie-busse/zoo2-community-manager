@@ -58,6 +58,8 @@ interface SpecialCoatState {
   setFilterLevel20: (value: boolean) => void;
   setFilterGlitter: (value: boolean) => void;
   resetFilters: () => void;
+  /** Clears filters that only exist on the zoo inventory page (the overview has no controls for them). */
+  clearInventoryFilters: () => void;
 
   // 6. Aktionen für Edit & Delete
   setEditingSpecialCoat: (coat: SpecialCoat | null) => void;
@@ -308,6 +310,21 @@ export const useSpecialCoatStore = create<SpecialCoatState>((set, get) => {
           sortDirection: "asc" as const,
           currentPage: 1,
           selectedSpecialCoat: null,
+        };
+        return { ...clearedState, ...runPipeline(state.allSpecialCoats, clearedState) };
+      }),
+
+    clearInventoryFilters: () =>
+      set((state) => {
+        const clearedState = {
+          ...state,
+          inventoryStatus: "all" as const,
+          filterRegionId: null,
+          filterOwnedCount: null,
+          filterLevel10: false,
+          filterLevel20: false,
+          filterGlitter: false,
+          currentPage: 1,
         };
         return { ...clearedState, ...runPipeline(state.allSpecialCoats, clearedState) };
       }),

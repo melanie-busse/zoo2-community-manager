@@ -9,7 +9,7 @@ import PageWrapper from "@/components/page-structure/page/PageWrapper";
 import PageHeader from "@/components/page-structure/page/PageHeader";
 import { getAllAnimals } from "@/service/AnimalService";
 import { getAllRegions } from "@/service/RegionService";
-import { getAllContestStatues, getAllSpecialCoatVariants } from "@/service/CollectionService";
+import { getAllDecorationOptions, getAllSpecialCoatVariants } from "@/service/CollectionService";
 import CollectionForm from "@/components/pages/animals/collections/CollectionForm";
 
 interface CreateCollectionPageProps {
@@ -24,10 +24,10 @@ export default async function CreateCollectionPage({ params }: CreateCollectionP
     redirect(`/${locale}/animals/collections`);
   }
 
-  const [allAnimalsRaw, allRegionsRaw, allStatues, allVariants, t] = await Promise.all([
+  const [allAnimalsRaw, allRegionsRaw, allDecorations, allVariants, t] = await Promise.all([
     getAllAnimals(locale),
     getAllRegions(locale),
-    getAllContestStatues(),
+    getAllDecorationOptions(locale),
     getAllSpecialCoatVariants(locale),
     getTranslations({ locale, namespace: "collections" }),
   ]);
@@ -56,7 +56,7 @@ export default async function CreateCollectionPage({ params }: CreateCollectionP
         <PageHeader text={t("form.create_title")} />
         <CollectionForm
           allAnimals={allAnimals}
-          allStatues={allStatues}
+          allDecorations={allDecorations}
           allRegions={allRegions}
           allVariants={allVariants}
         />

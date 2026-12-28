@@ -17,7 +17,6 @@
   "form": {
     "create_shop": "Shop anlegen",
     "edit_shop": "Shop bearbeiten",
-    "save_shop": "Shop speichern",
     "basic_info": "Stammdaten",
     "levels_section": "Level-Stufen",
     "messages": {

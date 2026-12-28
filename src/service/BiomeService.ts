@@ -43,7 +43,12 @@ export async function getAllBiomeDecorations(locale: string = "de") {
   return prisma.biomeDecoration.findMany({
     include: {
       texts: { where: { languageCode: locale } },
-      biome: { select: { identifier: true } },
+      biome: {
+        select: {
+          identifier: true,
+          biomestext: { where: { languageCode: locale }, select: { biomeName: true } },
+        },
+      },
     },
     orderBy: { identifier: "asc" },
   });

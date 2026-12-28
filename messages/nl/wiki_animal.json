@@ -62,7 +62,7 @@
     "bonus_academy": "Zoo Academie: verhoogd basispercentage per biotoop. Varieert per soort.",
     "bonus_fertility": "Vruchtbaarheidsvoer: Standaard geeft basis-%; Premium geeft 4× basis-% (stapelbaar); Videoadvertentie geeft basis-% (limiet 1 per fok, tot 20 advertenties per 24 uur).",
     "bonus_failed": "Mislukte fok: voegt basis-% of 10% toe (afhankelijk van welke lager is) per mislukte poging. Maximum 75% bonus. Wordt overgedragen over regio's en sloten.",
-    "bonus_region": "Regio-bonus: +50% basisrate in de overeenkomstige regio (Tannenwald=Bos, Kujali Park=Vlakten & Savanne, Oceanside=Water, Polar Park=IJs, Regenwoud Park=Jungle).",
+    "bonus_region": "Regio-bonus: +50% basisrate in de overeenkomstige regio (Sparrenbos=Bos, Kujali Park=Vlakten & Savanne, Kustzoo=Water, Poolpark=IJs, Regenwoudpark=Jungle).",
 
     "special_coats_title": "Speciale vachtkleuren",
     "special_coats_body": "Tik op de blauwe info-knop bij een fokschuilplaats om de kansen op speciale vachtkleuren voor die soort te zien. De kansen worden verhoogd tijdens speciale evenementen. De kleuren van de ouders beïnvloeden welke kleuropties beschikbaar zijn voor de baby.",
@@ -77,7 +77,15 @@
     "region_bonus_body": "Fokken in de overeenkomstige regio voor een soort geeft +50% op de basisrate voor speciale vachten.",
 
     "col_region": "Regio",
-    "col_biome": "Biotoop"
+    "col_biome": "Biotoop",
+    "region_biomes": {
+      "mainzoo": { "region": "Hoofdzoo", "biome": "Alle biotopen" },
+      "firgrove": { "region": "Sparrenbos", "biome": "Bos" },
+      "kujalipark": { "region": "Kujali Park", "biome": "Vlakten & Savanne" },
+      "oceansidezoo": { "region": "Kustzoo", "biome": "Water" },
+      "polarpark": { "region": "Poolpark", "biome": "IJs" },
+      "rainforestpark": { "region": "Regenwoudpark", "biome": "Jungle" }
+    }
   },
   "super_deals": {
     "title": "Super Deals",

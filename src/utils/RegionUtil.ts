@@ -46,7 +46,7 @@ export function mapRegionToForm(
       unlocklevel: "0",
       price: "0",
       priceTypeId: "1",
-      regionTexts: languages.map(l => ({ languageCode: l.code, name: "" })),
+      regionTexts: [],
       breedingCenter: { ...DEFAULT_BUILDING },
       breedingCenterSlots: [],
       admissionsBooths: [],
@@ -58,15 +58,14 @@ export function mapRegionToForm(
     };
   }
 
-  // Build regionTexts: one entry per language, fill missing with empty
+  // Build regionTexts: only languages that already have a text, in language order
   const textMap = new Map<string, string>();
   for (const t of region.regionTexts ?? []) {
-    textMap.set(t.languageCode, t.name);
+    textMap.set(t.languageCode, t.name ?? "");
   }
-  const regionTexts = languages.map(l => ({
-    languageCode: l.code,
-    name: textMap.get(l.code) ?? "",
-  }));
+  const regionTexts = languages
+    .filter(l => textMap.has(l.code))
+    .map(l => ({ languageCode: l.code, name: textMap.get(l.code) ?? "" }));
 
   const hasGuestLounge = (region.guestLounges?.length ?? 0) > 0;
 

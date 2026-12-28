@@ -73,7 +73,7 @@ export default function CollectionsOverviewContent({
       );
       if (!inReward && !inRequirements) return false;
     }
-    if (onlyWithStatue && !c.requirements.some((r) => r.type === "DECORATION" && r.animal))
+    if (onlyWithStatue && !c.requirements.some((r) => r.type === "STATUE"))
       return false;
     if (onlyWithDecoration && !c.requirements.some((r) => r.decoration)) return false;
     return true;

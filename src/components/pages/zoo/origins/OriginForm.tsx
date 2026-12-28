@@ -9,10 +9,12 @@ import { toast } from "react-toastify";
 import { createOriginOnClient, updateOriginOnClient } from "@/service/frontend/Origin";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import InputField from "@/components/ui/form/InputField";
-import FormTextarea from "@/components/ui/form/Textarea";
 import Label from "@/components/ui/form/Label";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
+import SectionColumn from "@/components/ui/form/styling/SectionColumn";
+import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
+import { FLAG_MAP } from "@/constants/languages";
 
 interface Language {
   code: string;
@@ -38,21 +40,39 @@ export default function OriginForm({ origin, languages }: OriginFormProps) {
   const [identifier, setIdentifier] = useState(origin?.identifier ?? "");
   const [texts, setTexts] = useState<
     { languageCode: string; originName: string; originDescription: string }[]
-  >(() => {
-    const map = new Map(origin?.origintext.map((tx) => [tx.languageCode, tx]) ?? []);
-    return languages.map((l) => ({
-      languageCode: l.code,
-      originName: map.get(l.code)?.originName ?? "",
-      originDescription: map.get(l.code)?.originDescription ?? "",
-    }));
-  });
+  >(() =>
+    (origin?.origintext ?? [])
+      // The old form stored an empty row for every language; don't show those as translations.
+      .filter((tx) => tx.originName || tx.originDescription)
+      .map((tx) => ({
+        languageCode: tx.languageCode,
+        originName: tx.originName ?? "",
+        originDescription: tx.originDescription ?? "",
+      })),
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const updateText = (code: string, field: "originName" | "originDescription", value: string) => {
-    setTexts((prev) =>
-      prev.map((tx) => (tx.languageCode === code ? { ...tx, [field]: value } : tx)),
-    );
+  const languageOptions = languages.map((l) => ({
+    value: l.code,
+    label: l.name,
+    icon: FLAG_MAP[l.code] || "fi-un",
+  }));
+  const allLanguagesUsed = languageOptions.length > 0 && texts.length >= languageOptions.length;
+
+  const onAddText = () => {
+    const usedCodes = texts.map((tx) => tx.languageCode);
+    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
+    if (next) {
+      setTexts((prev) => [
+        ...prev,
+        { languageCode: next.value, originName: "", originDescription: "" },
+      ]);
+    }
   };
+  const onRemoveText = (id: number | string) =>
+    setTexts((prev) => prev.filter((tx) => tx.languageCode !== id));
+  const onChangeText = (id: number | string, field: string, val: string) =>
+    setTexts((prev) => prev.map((tx) => (tx.languageCode === id ? { ...tx, [field]: val } : tx)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,46 +117,36 @@ export default function OriginForm({ origin, languages }: OriginFormProps) {
       </InfoAccordion>
 
       <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-        <TranslationsGrid>
-          {texts.map((tx) => {
-            const lang = languages.find((l) => l.code === tx.languageCode);
-            const langLabel = lang?.name ?? tx.languageCode;
-            return (
-              <LangCard key={tx.languageCode}>
-                <LangHeader>{langLabel}</LangHeader>
-                <FormGroup>
-                  <Label htmlFor={`name-${tx.languageCode}`}>{t("name")}</Label>
-                  <InputField
-                    id={`name-${tx.languageCode}`}
-                    type="text"
-                    value={tx.originName}
-                    onChange={(e) => updateText(tx.languageCode, "originName", e.target.value)}
-                  />
-                </FormGroup>
-                <FormTextarea
-                  id={`desc-${tx.languageCode}`}
-                  label={t("form.description")}
-                  value={tx.originDescription}
-                  onChange={(e) =>
-                    updateText(tx.languageCode, "originDescription", e.target.value)
-                  }
-                />
-              </LangCard>
-            );
-          })}
-        </TranslationsGrid>
+        <SectionColumn>
+          <DynamicRowInput
+            rows={texts.map((tx) => ({ id: tx.languageCode, ...tx }))}
+            columns={[
+              { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
+              { key: "originName", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
+              {
+                key: "originDescription",
+                label: t("form.description"),
+                type: "textarea",
+                placeholder: t("form.description"),
+              },
+            ]}
+            onAdd={onAddText}
+            onRemove={onRemoveText}
+            onChange={onChangeText}
+            disabledAdd={allLanguagesUsed}
+          />
+        </SectionColumn>
       </InfoAccordion>
 
-      <SubmitButton
-        label={
-          isSubmitting
-            ? tCommon("saving")
-            : origin
-              ? t("form.save_origin")
-              : t("form.create_origin")
-        }
-        isSubmitting={isSubmitting}
-      />
+      <ButtonRow>
+        <SubmitButton
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
+          isSubmitting={isSubmitting}
+        />
+        <CancelButton type="button" onClick={() => router.push("/zoo/origins")}>
+          {tCommon("messages.cancel")}
+        </CancelButton>
+      </ButtonRow>
     </Form>
   );
 }
@@ -145,27 +155,24 @@ const Form = styled.form`
   width: 100%;
 `;
 
-const TranslationsGrid = styled.div`
+const ButtonRow = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 10px 0;
+  gap: 12px;
+  margin-top: 8px;
 `;
 
-const LangCard = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #f9fbf5;
-  border: 1px solid #e8f0d8;
-  border-radius: 8px;
-  padding: 12px;
-`;
-
-const LangHeader = styled.div`
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: #5d7a2a;
-  letter-spacing: 0.05em;
+const CancelButton = styled.button`
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.grey[100]};
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
 `;

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/routing";
 export default function Logo() {
   return (
     <Link href="/" style={{ textDecoration: "none" }}>
-      <StyledImage src="/images/logo.png" alt="Klub der tollen Tiere Logo" />
+      <StyledImage src="/images/westielogo.png" alt="Zoo2 Community Manager Logo" />
     </Link>
   );
 }

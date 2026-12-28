@@ -10,9 +10,9 @@
   "form": {
     "create_origin": "Tilføj oprindelse",
     "edit_origin": "Rediger oprindelse",
-    "save_origin": "Gem oprindelse",
     "basic_info": "Stamdata",
     "translations": "Oversættelser",
+    "language": "Sprog",
     "description": "Beskrivelse",
     "messages": {
       "createSuccess": "Oprindelse oprettet",

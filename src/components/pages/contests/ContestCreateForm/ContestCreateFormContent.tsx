@@ -11,14 +11,14 @@ interface ContestCreateFormContentProps {
   handleFormSubmit: (e: React.SubmitEvent) => Promise<void>;
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
-  selectedStatues: { id: number; name: string }[];
-  availableStatues: { id: number; name: string }[];
+  selectedStatues: { id: number; name: string; imagePath?: string }[];
+  availableStatues: { id: number; name: string; imagePath?: string }[];
   onStatueIdsChange: (ids: number[]) => void;
-  specialCoatItems: { id: number; name: string }[];
+  specialCoatItems: { id: number; name: string; imagePath?: string }[];
   selectedSpecialCoatIds: number[];
   onSpecialCoatIdsChange: (ids: number[]) => void;
   isSubmitting: boolean;
-  onCancel?: () => void;
+  onCancel: () => void;
 }
 
 export function ContestCreateFormContent({
@@ -107,14 +107,12 @@ export function ContestCreateFormContent({
 
       <Styles.ButtonRow>
         <SubmitButton
-          label={isSubmitting ? tCommon("save_changes") : t("contestForm.saveContest")}
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
           isSubmitting={isSubmitting}
         />
-        {onCancel && (
-          <Styles.CancelButton type="button" onClick={onCancel}>
-            {tCommon("messages.cancel")}
-          </Styles.CancelButton>
-        )}
+        <Styles.CancelButton type="button" onClick={onCancel}>
+          {tCommon("messages.cancel")}
+        </Styles.CancelButton>
       </Styles.ButtonRow>
     </form>
   );

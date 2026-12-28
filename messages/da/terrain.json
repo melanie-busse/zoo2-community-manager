@@ -7,9 +7,9 @@
   "form": {
     "create_terrain": "Opret terræntype",
     "edit_terrain": "Rediger terræntype",
-    "save_terrain": "Gem terræntype",
     "basic_info": "Stamdata",
     "translations": "Oversættelser",
+    "language": "Sprog",
     "messages": {
       "createSuccess": "Terræntype oprettet",
       "editSuccess": "Terræntype opdateret",

@@ -19,7 +19,6 @@
     "description": "Description",
     "create_npc": "Ajouter un PNJ",
     "edit_npc": "Modifier le PNJ",
-    "save_npc": "Enregistrer le PNJ",
     "messages": {
       "requiredIdentifier": "Veuillez saisir un identifiant.",
       "requiredOptainedFrom": "Veuillez indiquer comment le PNJ est obtenu.",

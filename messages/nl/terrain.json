@@ -7,9 +7,9 @@
   "form": {
     "create_terrain": "Terreintype aanmaken",
     "edit_terrain": "Terreintype bewerken",
-    "save_terrain": "Terreintype opslaan",
     "basic_info": "Basisgegevens",
     "translations": "Vertalingen",
+    "language": "Taal",
     "messages": {
       "createSuccess": "Terreintype succesvol aangemaakt",
       "editSuccess": "Terreintype succesvol bijgewerkt",

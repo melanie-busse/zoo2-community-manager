@@ -55,10 +55,9 @@ export default function NpcTranslationSection({
   const allLanguagesUsed = languageOptions.length > 0 && texts.length >= languageOptions.length;
 
   return (
-    <InfoAccordion title={t("form.translations")} icon="/images/icons/globus.png" defaultOpen>
+    <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
       <SectionColumn>
         <DynamicRowInput
-          label=""
           rows={rows}
           columns={[
             {
@@ -80,7 +79,7 @@ export default function NpcTranslationSection({
               label: t("form.description"),
               type: "textarea",
               $flex: 1.2,
-              placeholder: "",
+              placeholder: t("form.description"),
             },
           ]}
           onAdd={onAdd}

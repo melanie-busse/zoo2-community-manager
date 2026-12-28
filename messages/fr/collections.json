@@ -36,7 +36,6 @@
   "form": {
     "create_title": "Sammelalbum anlegen",
     "edit_title": "Sammelalbum bearbeiten",
-    "save": "Speichern",
     "region": "Region",
     "reward_animal": "Belohnungs-Tier",
     "reward_variant": "Farbvariante",
@@ -46,6 +45,9 @@
     "type": "Typ",
     "animal": "Tier",
     "statue": "Statue",
+    "variant": "Variante de couleur",
+    "decoration": "Décoration",
+    "item": "Élément",
     "level": "Level",
     "messages": {
       "createSuccess": "Sammelalbum wurde angelegt",

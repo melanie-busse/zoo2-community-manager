@@ -7,9 +7,9 @@
   "form": {
     "create_terrain": "Crear tipo de terreno",
     "edit_terrain": "Editar tipo de terreno",
-    "save_terrain": "Guardar tipo de terreno",
     "basic_info": "Información básica",
     "translations": "Traducciones",
+    "language": "Idioma",
     "messages": {
       "createSuccess": "Tipo de terreno creado correctamente",
       "editSuccess": "Tipo de terreno actualizado correctamente",

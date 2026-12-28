@@ -17,7 +17,7 @@ export interface BiomeDecorationItem {
   price: number;
   pricetype: number;
   popularity: number;
-  biome: { identifier: string };
+  biome: { identifier: string; biomestext?: { biomeName: string }[] };
   texts: { name: string }[];
 }
 

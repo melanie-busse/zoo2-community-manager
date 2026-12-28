@@ -10,13 +10,24 @@ export interface BiomeItem {
   priceType: { name: string } | null;
 }
 
+function getBiomeName(biome: BiomeItem): string {
+  return biome.biomestext[0]?.biomeName ?? biome.identifier;
+}
+
 function filterBiomes(biomes: BiomeItem[], searchTerm: string): BiomeItem[] {
   if (!searchTerm) return biomes;
   const lower = searchTerm.toLowerCase();
-  return biomes.filter((biome) => {
-    const name = biome.biomestext[0]?.biomeName ?? biome.identifier;
-    return name.toLowerCase().includes(lower);
-  });
+  return biomes.filter((biome) => getBiomeName(biome).toLowerCase().includes(lower));
+}
+
+function sortBiomes(
+  biomes: BiomeItem[],
+  sortBy: string,
+  sortDirection: "asc" | "desc",
+): BiomeItem[] {
+  if (sortBy !== "name") return biomes;
+  const sorted = [...biomes].sort((a, b) => getBiomeName(a).localeCompare(getBiomeName(b)));
+  return sortDirection === "asc" ? sorted : sorted.reverse();
 }
 
 interface BiomeState {
@@ -26,23 +37,27 @@ interface BiomeState {
   currentPage: number;
   itemsPerPage: number;
   searchTerm: string;
+  sortBy: string;
+  sortDirection: "asc" | "desc";
 
   setInitialBiomes: (biomes: BiomeItem[]) => void;
   setSearchTerm: (term: string) => void;
+  toggleSort: (key: string) => void;
   nextPage: () => void;
   prevPage: () => void;
 }
 
-function runPipeline(
-  allBiomes: BiomeItem[],
-  searchTerm: string,
-  currentPage: number,
-  itemsPerPage: number,
-) {
-  const filtered = filterBiomes(allBiomes, searchTerm);
+type PipelineState = Pick<
+  BiomeState,
+  "searchTerm" | "sortBy" | "sortDirection" | "currentPage" | "itemsPerPage"
+>;
+
+function runPipeline(allBiomes: BiomeItem[], state: PipelineState) {
+  const filtered = filterBiomes(allBiomes, state.searchTerm);
+  const sorted = sortBiomes(filtered, state.sortBy, state.sortDirection);
   return {
     filteredCount: filtered.length,
-    currentItems: paginate(filtered, currentPage, itemsPerPage),
+    currentItems: paginate(sorted, state.currentPage, state.itemsPerPage),
   };
 }
 
@@ -53,35 +68,52 @@ export const useBiomeStore = create<BiomeState>((set) => ({
   currentPage: 1,
   itemsPerPage: 20,
   searchTerm: "",
+  sortBy: "name",
+  sortDirection: "asc",
 
   setInitialBiomes: (biomes) =>
     set((state) => ({
       allBiomes: biomes,
       currentPage: 1,
-      ...runPipeline(biomes, state.searchTerm, 1, state.itemsPerPage),
+      ...runPipeline(biomes, { ...state, currentPage: 1 }),
     })),
 
   setSearchTerm: (term) =>
     set((state) => ({
       searchTerm: term,
       currentPage: 1,
-      ...runPipeline(state.allBiomes, term, 1, state.itemsPerPage),
+      ...runPipeline(state.allBiomes, { ...state, searchTerm: term, currentPage: 1 }),
     })),
+
+  toggleSort: (key) =>
+    set((state) => {
+      const nextDirection: "asc" | "desc" =
+        state.sortBy === key && state.sortDirection === "asc" ? "desc" : "asc";
+      return {
+        sortBy: key,
+        sortDirection: nextDirection,
+        ...runPipeline(state.allBiomes, { ...state, sortBy: key, sortDirection: nextDirection }),
+      };
+    }),
 
   nextPage: () =>
     set((state) => {
       const totalPages = Math.ceil(state.filteredCount / state.itemsPerPage);
       if (state.currentPage >= totalPages) return {};
       const next = state.currentPage + 1;
-      const filtered = filterBiomes(state.allBiomes, state.searchTerm);
-      return { currentPage: next, currentItems: paginate(filtered, next, state.itemsPerPage) };
+      return {
+        currentPage: next,
+        currentItems: runPipeline(state.allBiomes, { ...state, currentPage: next }).currentItems,
+      };
     }),
 
   prevPage: () =>
     set((state) => {
       if (state.currentPage <= 1) return {};
       const prev = state.currentPage - 1;
-      const filtered = filterBiomes(state.allBiomes, state.searchTerm);
-      return { currentPage: prev, currentItems: paginate(filtered, prev, state.itemsPerPage) };
+      return {
+        currentPage: prev,
+        currentItems: runPipeline(state.allBiomes, { ...state, currentPage: prev }).currentItems,
+      };
     }),
 }));

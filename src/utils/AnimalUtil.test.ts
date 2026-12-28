@@ -6,6 +6,8 @@ import {
   calculateTotalXP,
   getAnimalImage,
   getAnimalName,
+  createEmptyForm,
+  mapAnimalToForm,
 } from "./AnimalUtil";
 
 vi.mock("@/utils/BiomeUtil", () => ({
@@ -274,6 +276,30 @@ describe("Animal Utilities", () => {
       const emptyAnimal = { animaltext: [] } as any;
       const name = getAnimalName(emptyAnimal, "Unbekanntes Tier");
       expect(name).toBe("Unbekanntes Tier");
+    });
+  });
+
+  describe("Übersetzungen im Formular", () => {
+    const langs = [{ code: "en" }, { code: "de" }];
+
+    test("createEmptyForm startet nur mit einer deutschen Zeile", () => {
+      expect(createEmptyForm(langs).animaltext).toEqual([
+        { languageCode: "de", animalName: "", animalDescription: "" },
+      ]);
+    });
+
+    test("mapAnimalToForm blendet leere Übersetzungen aus", () => {
+      const form = mapAnimalToForm(
+        {
+          animaltext: [
+            { languageCode: "de", animalName: "Löwe", animalDescription: "" },
+            { languageCode: "en", animalName: "", animalDescription: "" },
+            { languageCode: "fr", animalName: "", animalDescription: "Grand chat" },
+          ],
+        },
+        langs,
+      );
+      expect(form.animaltext.map((t: any) => t.languageCode)).toEqual(["de", "fr"]);
     });
   });
 });

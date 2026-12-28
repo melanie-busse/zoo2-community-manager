@@ -75,6 +75,7 @@ export async function POST(request: Request) {
       startDate: body.startDate ?? null,
       endDate: body.endDate ?? null,
       animalId: body.animalId ?? null,
+      npcId: body.npcId ?? null,
       isNpc: body.isNpc ?? false,
     });
 
@@ -119,6 +120,7 @@ export async function PUT(request: Request) {
       startDate: body.startDate ?? null,
       endDate: body.endDate ?? null,
       animalId: body.animalId ?? null,
+      npcId: body.npcId ?? null,
       isNpc: body.isNpc ?? false,
     });
 

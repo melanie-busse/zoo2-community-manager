@@ -1,5 +1,10 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render as rtlRender, screen, fireEvent, waitFor } from "@testing-library/react";
+import { ThemeProvider } from "styled-components";
+import { theme } from "@/styles/theme";
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 import { useAnimalStore } from "@/store/useAnimalStore";
@@ -144,7 +149,7 @@ describe("AnimalForm Integration Tests", () => {
   test("zeigt eine Warnung (Toast), wenn versucht wird ohne Gehege/Biome zu speichern", async () => {
     render(<AnimalForm languages={mockLanguages} biomes={mockBiomes} originsData={mockOrigins} />);
 
-    const submitBtn = screen.getByRole("button", { name: "animal.form.saveAnimal" });
+    const submitBtn = screen.getByRole("button", { name: "common.save" });
     fireEvent.click(submitBtn);
 
     expect(toast.warn).toHaveBeenCalledWith("animal.form.requiredBiome");
@@ -162,7 +167,7 @@ describe("AnimalForm Integration Tests", () => {
     fireEvent.change(dateInput, { target: { value: "2026-06-24" } });
     fireEvent.change(biomeSelect, { target: { value: "1" } }); // Biom ID 1 auswählen
 
-    const submitBtn = screen.getByRole("button", { name: "animal.form.saveAnimal" });
+    const submitBtn = screen.getByRole("button", { name: "common.save" });
     fireEvent.click(submitBtn);
 
     expect(mockSaveAnimal).toHaveBeenCalledWith(

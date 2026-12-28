@@ -7,7 +7,6 @@
   "form": {
     "createSpecialCoat": "Kleurvariant aanmaken",
     "editSpecialCoat": "Kleurvariant bewerken",
-    "saveSpecialCoat": "Opslaan",
     "translationSection": {
       "title": "Vertalingen (Naam & Kleur)",
       "fields": {

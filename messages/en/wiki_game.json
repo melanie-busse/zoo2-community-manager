@@ -234,6 +234,38 @@
     "col_offer": "Offer",
     "col_limit": "Limit",
     "col_details": "Details",
+    "offers": {
+      "xp_boost": {
+        "type": "XP Boost",
+        "offer": "10% XP Bonus",
+        "limit": "3x / day",
+        "details": "Applies to all XP sources for 30 min"
+      },
+      "fertility": {
+        "type": "Fertility Bonus",
+        "offer": "Fertility +10%",
+        "limit": "3x / day",
+        "details": "Increases breeding success rate"
+      },
+      "video_chest": {
+        "type": "Video Chest",
+        "offer": "1 Video Chest",
+        "limit": "5x / day",
+        "details": "Contains random items or animals"
+      },
+      "coins": {
+        "type": "Coin Bonus",
+        "offer": "2x Coins",
+        "limit": "2x / day",
+        "details": "Doubles coin income for 1 hour"
+      },
+      "energy": {
+        "type": "Energy Refill",
+        "offer": "50 Energy",
+        "limit": "3x / day",
+        "details": "Instantly refills energy"
+      }
+    },
 
     "bonus_notes_title": "Notes on Bonuses",
     "xp_bonus_title": "10% XP Bonus",

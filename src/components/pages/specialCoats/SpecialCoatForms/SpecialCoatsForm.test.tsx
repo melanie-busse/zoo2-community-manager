@@ -1,5 +1,10 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render as rtlRender, screen, fireEvent, waitFor } from "@testing-library/react";
+import { ThemeProvider } from "styled-components";
+import { theme } from "@/styles/theme";
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 import { useSpecialCoatStore } from "@/store/useSpecialCoatStore";
@@ -187,6 +192,23 @@ describe("SpecialCoatForm Integration Tests", () => {
     expect(mockSetEditingSpecialCoat).toHaveBeenCalledWith(mockSpecialCoat);
   });
 
+  test("Abbrechen leert den Store und navigiert ohne Speichern zur Übersicht", () => {
+    render(
+      <SpecialCoatForm
+        animalData={mockAnimalData}
+        languages={mockLanguages}
+        originsData={mockOrigins}
+      />,
+    );
+    mockClearEditingSpecialCoat.mockClear();
+
+    fireEvent.click(screen.getByRole("button", { name: "common.messages.cancel" }));
+
+    expect(mockClearEditingSpecialCoat).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledWith("/specialcoats");
+    expect(mockSaveSpecialCoat).not.toHaveBeenCalled();
+  });
+
   test("ruft saveSpecialCoat auf, wenn das Formular abgesendet wird", async () => {
     mockSaveSpecialCoat.mockResolvedValue(42);
 
@@ -198,7 +220,7 @@ describe("SpecialCoatForm Integration Tests", () => {
       />,
     );
 
-    const submitBtn = screen.getByRole("button", { name: "specialCoat.form.saveSpecialCoat" });
+    const submitBtn = screen.getByRole("button", { name: "common.save" });
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
@@ -217,7 +239,7 @@ describe("SpecialCoatForm Integration Tests", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "specialCoat.form.saveSpecialCoat" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockClearEditingSpecialCoat).toHaveBeenCalled();
@@ -235,7 +257,7 @@ describe("SpecialCoatForm Integration Tests", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "specialCoat.form.saveSpecialCoat" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith("/specialcoats");
@@ -256,7 +278,7 @@ describe("SpecialCoatForm Integration Tests", () => {
     vi.clearAllMocks();
     mockSaveSpecialCoat.mockResolvedValue(false);
 
-    fireEvent.click(screen.getByRole("button", { name: "specialCoat.form.saveSpecialCoat" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockSaveSpecialCoat).toHaveBeenCalled();
@@ -288,7 +310,7 @@ describe("SpecialCoatForm Integration Tests", () => {
     fireEvent.click(parentCheckbox);
     fireEvent.change(chanceInput, { target: { value: "2.5" } });
 
-    fireEvent.click(screen.getByRole("button", { name: "specialCoat.form.saveSpecialCoat" }));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => {
       expect(mockSaveSpecialCoat).toHaveBeenCalledWith(

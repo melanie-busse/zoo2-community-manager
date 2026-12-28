@@ -36,7 +36,6 @@
   "form": {
     "create_title": "Create Collection",
     "edit_title": "Edit Collection",
-    "save": "Save",
     "region": "Region",
     "reward_animal": "Reward Animal",
     "reward_variant": "Color Variant",
@@ -46,6 +45,9 @@
     "type": "Type",
     "animal": "Animal",
     "statue": "Statue",
+    "variant": "Color variant",
+    "decoration": "Decoration",
+    "item": "Item",
     "level": "Level",
     "messages": {
       "createSuccess": "Collection has been created",

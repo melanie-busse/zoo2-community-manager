@@ -27,6 +27,7 @@
   "visitor_center": "Bezoekerscentrum",
   "transport_station": "Transportstation",
   "guest_lounge": "Gastenlounge",
+  "buildings": "Gebouwen",
   "design_boutique": "Designer Boetiek",
   "clubhouse": "Clubhuis",
   "terrain": "Terrein",
@@ -44,13 +45,13 @@
   "form": {
     "create_region": "Regio aanmaken",
     "edit_region": "Regio bewerken",
-    "save_region": "Regio opslaan",
     "basic_info": "Basisgegevens",
     "identifier": "Identifier",
     "releasedate": "Releasedatum",
     "unlocklevel": "Vrijschakel-niveau",
     "terrain": "Terrein",
     "translations": "Vertalingen",
+    "language": "Taal",
     "messages": {
       "createSuccess": "Regio succesvol aangemaakt",
       "editSuccess": "Regio succesvol bijgewerkt",

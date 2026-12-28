@@ -29,6 +29,8 @@ describe("useGameStore", () => {
       itemsPerPage: 20,
       searchTerm: "",
       selectedBiomeIdentifier: null,
+      sortBy: "name",
+      sortDirection: "asc",
     });
   });
 
@@ -154,5 +156,35 @@ describe("useGameStore", () => {
     const state = useGameStore.getState();
     expect(state.filteredCount).toBe(1);
     expect(state.currentItems[0].identifier).toBe("play_pond");
+  });
+
+  // ── sorting ──────────────────────────────────────────────────────────────
+  const sortFixture: BiomeGame[] = [
+    { ...makeGames(1)[0], id: 1, texts: [{ name: "Schaukel" }], biomeName: "Savanne" },
+    { ...makeGames(1)[0], id: 2, texts: [{ name: "Ball" }], biomeName: "Arktis" },
+    { ...makeGames(1)[0], id: 3, texts: [{ name: "Rutsche" }], biomeName: "Dschungel" },
+  ];
+
+  test("sortiert standardmäßig aufsteigend nach Name", () => {
+    useGameStore.getState().setInitialGames(sortFixture);
+    const names = useGameStore.getState().currentItems.map((g) => g.texts[0].name);
+    expect(names).toEqual(["Ball", "Rutsche", "Schaukel"]);
+  });
+
+  test("toggleSort auf name kehrt die Richtung um", () => {
+    useGameStore.getState().setInitialGames(sortFixture);
+    useGameStore.getState().toggleSort("name");
+    const names = useGameStore.getState().currentItems.map((g) => g.texts[0].name);
+    expect(useGameStore.getState().sortDirection).toBe("desc");
+    expect(names).toEqual(["Schaukel", "Rutsche", "Ball"]);
+  });
+
+  test("toggleSort auf biomeName sortiert aufsteigend nach Biom", () => {
+    useGameStore.getState().setInitialGames(sortFixture);
+    useGameStore.getState().toggleSort("biomeName");
+    const biomes = useGameStore.getState().currentItems.map((g) => g.biomeName);
+    expect(useGameStore.getState().sortBy).toBe("biomeName");
+    expect(useGameStore.getState().sortDirection).toBe("asc");
+    expect(biomes).toEqual(["Arktis", "Dschungel", "Savanne"]);
   });
 });

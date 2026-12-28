@@ -19,7 +19,6 @@
     "description": "Beschrijving",
     "create_npc": "NPC toevoegen",
     "edit_npc": "NPC bewerken",
-    "save_npc": "NPC opslaan",
     "messages": {
       "requiredIdentifier": "Voer een aanduiding in.",
       "requiredOptainedFrom": "Geef aan hoe de NPC te verkrijgen is.",

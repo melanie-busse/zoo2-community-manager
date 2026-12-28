@@ -20,6 +20,8 @@ describe("useBiomeStore", () => {
       currentPage: 1,
       itemsPerPage: 20,
       searchTerm: "",
+      sortBy: "name",
+      sortDirection: "asc",
     });
   });
 
@@ -74,5 +76,27 @@ describe("useBiomeStore", () => {
     useBiomeStore.getState().setSearchTerm("xyz");
     useBiomeStore.getState().setSearchTerm("");
     expect(useBiomeStore.getState().filteredCount).toBe(25);
+  });
+
+  test("sortiert standardmäßig aufsteigend nach Name", () => {
+    const unsorted: BiomeItem[] = ["Savanne", "Arktis", "Dschungel"].map((name, i) => ({
+      id: i + 1,
+      identifier: `b${i}`,
+      price: null,
+      expansionsCost: null,
+      biomestext: [{ biomeName: name }],
+      priceType: null,
+    }));
+    useBiomeStore.getState().setInitialBiomes(unsorted);
+    const names = useBiomeStore.getState().currentItems.map((b) => b.biomestext[0].biomeName);
+    expect(names).toEqual(["Arktis", "Dschungel", "Savanne"]);
+  });
+
+  test("toggleSort auf name kehrt die Richtung um", () => {
+    useBiomeStore.getState().setInitialBiomes(mockBiomes);
+    useBiomeStore.getState().toggleSort("name");
+    const state = useBiomeStore.getState();
+    expect(state.sortDirection).toBe("desc");
+    expect(state.currentItems[0].biomestext[0].biomeName).toBe("Biom 9");
   });
 });

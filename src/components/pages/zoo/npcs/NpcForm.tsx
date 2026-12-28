@@ -40,14 +40,15 @@ export default function NpcForm({ npc, languages }: Props) {
   const [optainedFrom, setOptainedFrom] = useState(npc?.optainedFrom ?? "");
   const [popularity, setPopularity] = useState(String(npc?.popularity ?? ""));
   const [texts, setTexts] = useState<{ languageCode: string; name: string; description: string }[]>(
-    () => {
-      const map = new Map(npc?.texts.map((tx) => [tx.languageCode, tx]) ?? []);
-      return languages.map((l) => ({
-        languageCode: l.code,
-        name: map.get(l.code)?.name ?? "",
-        description: map.get(l.code)?.description ?? "",
-      }));
-    },
+    () =>
+      (npc?.texts ?? [])
+        // The old form stored an empty row for every language; don't show those as translations.
+        .filter((tx) => tx.name || tx.description)
+        .map((tx) => ({
+          languageCode: tx.languageCode,
+          name: tx.name ?? "",
+          description: tx.description ?? "",
+        })),
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -122,20 +123,41 @@ export default function NpcForm({ npc, languages }: Props) {
 
       <NpcTranslationSection texts={texts} setTexts={setTexts} dbLanguages={languages} />
 
-      <SubmitButton
-        label={
-          isSubmitting
-            ? tCommon("saving")
-            : npc
-              ? t("form.save_npc")
-              : t("form.create_npc")
-        }
-        isSubmitting={isSubmitting}
-      />
+      <ButtonRow>
+        <SubmitButton
+          label={isSubmitting ? tCommon("saving") : tCommon("save")}
+          isSubmitting={isSubmitting}
+        />
+        <CancelButton type="button" onClick={() => router.push("/zoo/npcs")}>
+          {tCommon("messages.cancel")}
+        </CancelButton>
+      </ButtonRow>
     </Form>
   );
 }
 
 const Form = styled.form`
   width: 100%;
+`;
+
+const ButtonRow = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+`;
+
+const CancelButton = styled.button`
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.grey[100]};
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
 `;

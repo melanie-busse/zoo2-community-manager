@@ -20,6 +20,8 @@ export interface BiomeGame {
   repair: number;
   repairpricetype: number;
   texts: { name: string }[];
+  /** Localized biome name, resolved client-side from the biome list. */
+  biomeName?: string;
 }
 
 export interface BiomeSummary {
@@ -40,9 +42,19 @@ export default function BiomeGameOverviewContent({ games, biomes }: BiomeGameOve
   const currentItems = useGameStore((state) => state.currentItems);
   const filteredCount = useGameStore((state) => state.filteredCount);
 
+  const gamesWithBiomeName = React.useMemo(() => {
+    const biomeNames = new Map(
+      biomes.map((b) => [b.identifier, b.biomestext[0]?.biomeName ?? b.identifier]),
+    );
+    return games.map((game) => ({
+      ...game,
+      biomeName: biomeNames.get(game.biomeIdentifier) ?? game.biomeIdentifier,
+    }));
+  }, [games, biomes]);
+
   useEffect(() => {
-    setInitialGames(games);
-  }, [games, setInitialGames]);
+    setInitialGames(gamesWithBiomeName);
+  }, [gamesWithBiomeName, setInitialGames]);
 
   const hasItems = currentItems.length > 0;
 

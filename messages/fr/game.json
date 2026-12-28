@@ -2,6 +2,7 @@
   "overview_title": "Éléments d'enrichissement",
   "overview_unit": "Jouets",
   "name": "Nom",
+  "biome": "Biome",
   "price": "Prix",
   "repair": "Coûts de réparation",
   "search_placeholder": "Rechercher des éléments d'enrichissement...",
@@ -13,10 +14,10 @@
   "form": {
     "create_game": "Ajouter un élément d'enrichissement",
     "edit_game": "Modifier l'élément d'enrichissement",
-    "save_game": "Enregistrer l'élément d'enrichissement",
     "basic_info": "Informations de base",
     "translations": "Traductions",
     "currency": "Devise",
+    "language": "Langue",
     "messages": {
       "createSuccess": "Élément d'enrichissement créé.",
       "editSuccess": "Élément d'enrichissement mis à jour.",

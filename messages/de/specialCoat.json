@@ -7,7 +7,6 @@
   "form": {
     "createSpecialCoat": "Farbvariante erstellen",
     "editSpecialCoat": "Farbvariante editieren",
-    "saveSpecialCoat": "Speichern",
     "translationSection": {
       "title": "Übersetzungen (Name & Farbe)",
       "fields": {

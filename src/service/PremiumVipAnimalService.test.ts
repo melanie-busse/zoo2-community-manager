@@ -1,11 +1,22 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
-import { getPremiumVipAnimals, getAvailableYears } from "./PremiumVipAnimalService";
+import {
+  getPremiumVipAnimals,
+  getAvailableYears,
+  getAllNpcsForBonusForm,
+  createEntry,
+  updateEntry,
+} from "./PremiumVipAnimalService";
 
 vi.mock("@/lib/prisma", () => ({
   default: {
     premiumVipAnimalEntry: {
       findMany: vi.fn(),
       count: vi.fn(),
+      create: vi.fn(),
+      update: vi.fn(),
+    },
+    npc: {
+      findMany: vi.fn(),
     },
   },
 }));
@@ -100,5 +111,50 @@ describe("getAvailableYears", () => {
 
     const years = await getAvailableYears("PREMIUM");
     expect(years).toEqual([2026, 2025, 2024]);
+  });
+});
+
+describe("special guest (NPC)", () => {
+  const input = {
+    type: "VIP" as const,
+    identifier: "Derek",
+    startDate: null,
+    endDate: null,
+    animalId: null,
+    npcId: 33,
+    isNpc: true,
+  };
+
+  test("getAllNpcsForBonusForm returns sorted NPCs with name and image", async () => {
+    (prisma.npc.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { id: 33, identifier: "derek", texts: [{ name: "Derek" }] },
+      { id: 15, identifier: "mr_mayor", texts: [] },
+      { id: 16, identifier: "zoo_cat_orange", texts: [{ name: "Bürokatze" }] },
+    ]);
+
+    const result = await getAllNpcsForBonusForm("de");
+
+    expect(result).toEqual([
+      { id: 16, name: "Bürokatze", identifier: "zoo_cat_orange", image: "/images/npc/zoo_cat_orange/image.png" },
+      { id: 33, name: "Derek", identifier: "derek", image: "/images/npc/derek/image.png" },
+      { id: 15, name: "mr_mayor", identifier: "mr_mayor", image: "/images/npc/mr_mayor/image.png" },
+    ]);
+  });
+
+  test("createEntry stores npcId and isNpc", async () => {
+    (prisma.premiumVipAnimalEntry.create as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1 });
+    await createEntry(input);
+    expect(prisma.premiumVipAnimalEntry.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ npcId: 33, isNpc: true, animalId: null }),
+    });
+  });
+
+  test("updateEntry stores npcId and isNpc", async () => {
+    (prisma.premiumVipAnimalEntry.update as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 5 });
+    await updateEntry(5, { ...input, npcId: null, isNpc: false, animalId: 7 });
+    expect(prisma.premiumVipAnimalEntry.update).toHaveBeenCalledWith({
+      where: { id: 5 },
+      data: expect.objectContaining({ npcId: null, isNpc: false, animalId: 7 }),
+    });
   });
 });

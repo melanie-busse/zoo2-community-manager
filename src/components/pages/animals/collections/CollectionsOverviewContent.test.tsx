@@ -105,7 +105,6 @@ const makeRequirement = (
   animal: makeAnimal(id * 10, `Tier ${id}`),
   specialCoat: null,
   decoration: null,
-  statue: null,
   ...overrides,
 });
 
@@ -250,7 +249,7 @@ describe("CollectionsOverviewContent", () => {
   test("Statue-Filter zeigt nur Collections mit Statue-Requirement", () => {
     const collections = [
       makeCollection(1, "Kollektion A", {
-        requirements: [makeRequirement(10, { type: "DECORATION", animal: makeAnimal(99, "Löwe") })],
+        requirements: [makeRequirement(10, { type: "STATUE", animal: makeAnimal(99, "Löwe") })],
       }),
       makeCollection(2, "Kollektion B", {
         requirements: [makeRequirement(20)],

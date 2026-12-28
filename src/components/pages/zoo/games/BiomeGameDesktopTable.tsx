@@ -13,6 +13,10 @@ import { useRouter } from "@/i18n/routing";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteBiomeGameOnClient } from "@/service/frontend/BiomeGame";
+import SortableTableHeader from "@/components/page-structure/Table/SortableTableHeader";
+import BiomeBadge from "@/components/ui/badges/BiomeBadge";
+import { getBiomeImage } from "@/utils/BiomeUtil";
+import { useGameStore } from "@/store/useGameStore";
 import type { BiomeGame } from "./BiomeGameOverviewContent";
 
 function toCurrencyType(pricetype: number): "Diamond" | "Zoodollar" {
@@ -25,6 +29,9 @@ interface BiomeGameDesktopTableProps {
 
 export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTableProps) {
   const t = useTranslations("game");
+  const sortBy = useGameStore((state) => state.sortBy);
+  const sortDirection = useGameStore((state) => state.sortDirection);
+  const toggleSort = useGameStore((state) => state.toggleSort);
   const tCommon = useTranslations("common");
   const router = useRouter();
   const { data: session } = useSession();
@@ -52,7 +59,20 @@ export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTablePr
       <thead>
         <tr>
           <th></th>
-          <th>{t("name")}</th>
+          <SortableTableHeader
+            label={t("name")}
+            onSort={() => toggleSort("name")}
+            columnKey="name"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
+          <SortableTableHeader
+            label={t("biome")}
+            onSort={() => toggleSort("biomeName")}
+            columnKey="biomeName"
+            currentSortBy={sortBy}
+            sortDirection={sortDirection}
+          />
           <Styles.TableHeaderRight>{t("price")}</Styles.TableHeaderRight>
           <Styles.TableHeaderRight>{t("repair")}</Styles.TableHeaderRight>
           {isAdmin && <Styles.TableHeaderRight>{tCommon("actions")}</Styles.TableHeaderRight>}
@@ -78,6 +98,12 @@ export default function BiomeGameDesktopTable({ games }: BiomeGameDesktopTablePr
               </td>
               <td>
                 <strong>{name}</strong>
+              </td>
+              <td>
+                <BiomeBadge
+                  image={getBiomeImage({ identifier: game.biomeIdentifier })}
+                  tooltipLabel={game.biomeName ?? game.biomeIdentifier}
+                />
               </td>
               <Styles.TableCellRight>
                 <CurrencyBadge value={game.price} type={toCurrencyType(game.pricetype)} />

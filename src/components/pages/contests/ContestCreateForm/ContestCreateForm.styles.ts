@@ -67,49 +67,22 @@ export const checkboxContainer = styled.div`
 
 export const ButtonRow = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 12px;
   margin-top: 24px;
 `;
 
 export const CancelButton = styled.button`
-  display: flex;
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  margin-top: 30px;
-  padding: 16px 32px;
-
-  font-family: ${({ theme }) => theme.fonts.text}, sans-serif;
-  font-size: 1.1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: ${({ theme }) => theme.colors.ui.textMain};
-
-  background: linear-gradient(180deg, rgba(160, 160, 160, 0.25) 0%, rgba(120, 120, 120, 0.15) 100%);
-  border: none;
-  border-radius: 12px;
-  border-bottom: 4px solid rgba(100, 100, 100, 0.2);
-
+  padding: 12px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.white[100]};
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-
+  color: ${({ theme }) => theme.colors.grey[100]};
   &:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(
-      180deg,
-      rgba(160, 160, 160, 0.35) 0%,
-      rgba(120, 120, 120, 0.25) 100%
-    );
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  }
-
-  &:active {
-    transform: translateY(2px);
-    border-bottom-width: 0;
-    margin-bottom: 4px;
+    border-color: ${({ theme }) => theme.colors.primary[500]};
+    color: ${({ theme }) => theme.colors.primary[500]};
   }
 `;

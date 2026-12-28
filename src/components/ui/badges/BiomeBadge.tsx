@@ -23,7 +23,7 @@ export default function BiomeBadge({
   tooltipLabel,
 }: BiomeBadgeProps) {
   const BadgeContent = (
-    <StyledBadge $biomeType={image.name}>
+    <StyledBadge $biomeType={image.habitat ?? image.name}>
       <NextImage
         src={image.path}
         alt={image.alt}

@@ -12,11 +12,15 @@ import {
   createBonusAnimal,
   updateBonusAnimal,
 } from "@/service/frontend/PremiumVipAnimal";
-import type { BonusAnimalFormAnimal } from "@/service/PremiumVipAnimalService";
-import type { PremiumVipAnimalEntryWithAnimal } from "@/service/PremiumVipAnimalService";
+import type {
+  BonusAnimalFormAnimal,
+  BonusAnimalFormNpc,
+  PremiumVipAnimalEntryWithAnimal,
+} from "@/service/PremiumVipAnimalService";
 
 interface Props {
   animals: BonusAnimalFormAnimal[];
+  npcs: BonusAnimalFormNpc[];
   initialData?: PremiumVipAnimalEntryWithAnimal;
   defaultType: "PREMIUM" | "VIP";
   mode: "create" | "edit";
@@ -27,7 +31,7 @@ function toDateInput(d: Date | null | undefined): string {
   return new Date(d).toISOString().slice(0, 10);
 }
 
-export default function BonusAnimalForm({ animals, initialData, defaultType, mode }: Props) {
+export default function BonusAnimalForm({ animals, npcs, initialData, defaultType, mode }: Props) {
   const t = useTranslations("animals_bonus");
   const tCommon = useTranslations("common");
   const router = useRouter();
@@ -41,12 +45,20 @@ export default function BonusAnimalForm({ animals, initialData, defaultType, mod
   const [animalId, setAnimalId] = useState<string>(
     initialData?.animalId != null ? String(initialData.animalId) : "",
   );
-  const [isNpc, setIsNpc] = useState(initialData?.isNpc ?? false);
+  const [npcId, setNpcId] = useState<string>(
+    initialData?.npcId != null ? String(initialData.npcId) : "",
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const animalOptions = animals.map((a) => ({
     value: String(a.id),
     label: a.name,
+    image: a.image,
+  }));
+  const npcOptions = npcs.map((n) => ({
+    value: String(n.id),
+    label: n.name,
+    image: n.image,
   }));
 
   const backPath = type === "PREMIUM" ? "/animals/premium-animals" : "/animals/vip-animals";
@@ -68,7 +80,9 @@ export default function BonusAnimalForm({ animals, initialData, defaultType, mod
         startDate: startDate || null,
         endDate: endDate || null,
         animalId: animalId ? parseInt(animalId, 10) : null,
-        isNpc,
+        npcId: npcId ? parseInt(npcId, 10) : null,
+        // An entry is an NPC entry exactly when a special guest is linked.
+        isNpc: npcId !== "",
       };
 
       if (mode === "create") {
@@ -138,15 +152,14 @@ export default function BonusAnimalForm({ animals, initialData, defaultType, mod
         </FieldGroup>
 
         <FieldGroup>
-          <CheckboxRow>
-            <input
-              type="checkbox"
-              id="isNpc"
-              checked={isNpc}
-              onChange={(e) => setIsNpc(e.target.checked)}
-            />
-            <CheckboxLabel htmlFor="isNpc">{t("form_is_npc")}</CheckboxLabel>
-          </CheckboxRow>
+          <Label>{t("form_npc_link")}</Label>
+          <SearchableSelect
+            value={npcId}
+            onChange={setNpcId}
+            options={npcOptions}
+            placeholder={t("form_no_npc")}
+            searchPlaceholder={t("form_npc_link_search")}
+          />
         </FieldGroup>
       </Fields>
 
@@ -218,18 +231,6 @@ const StyledSelect = styled.select`
   &:focus {
     border-color: ${({ theme }) => theme.colors.primary[500]};
   }
-`;
-
-const CheckboxRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-`;
-
-const CheckboxLabel = styled.label`
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
 `;
 
 const ButtonRow = styled.div`

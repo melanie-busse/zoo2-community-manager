@@ -9,14 +9,16 @@ import { WikiBulletList } from "@/components/pages/wiki/_elements/WikiBulletList
 import WikiTableWrapper from "@/components/pages/wiki/_elements/WikiTableWrapper";
 import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 
-const REGION_BIOMES: string[][] = [
-  ["Main Zoo", "All biomes"],
-  ["Fir Grove", "Forest"],
-  ["Kujali Park", "Plains & Savanna"],
-  ["Oceanside Zoo", "Water"],
-  ["Polar Park", "Ice"],
-  ["Rainforest Park", "Jungle"],
-];
+// Texts live in messages/<locale>/wiki_animal.json under animal_breeding.region_biomes.<id>.
+const REGION_IDS = [
+  "mainzoo",
+  "firgrove",
+  "kujalipark",
+  "oceansidezoo",
+  "polarpark",
+  "rainforestpark",
+] as const;
+
 export default function AnimalBreedingContent() {
   const t = useTranslations("wiki_animal.animal_breeding");
 
@@ -55,11 +57,10 @@ export default function AnimalBreedingContent() {
               </tr>
             </thead>
             <tbody>
-              {REGION_BIOMES.map((row, i) => (
-                <tr key={i}>
-                  {row.map((cell, j) => (
-                    <td key={j}>{cell}</td>
-                  ))}
+              {REGION_IDS.map((id) => (
+                <tr key={id}>
+                  <td>{t(`region_biomes.${id}.region`)}</td>
+                  <td>{t(`region_biomes.${id}.biome`)}</td>
                 </tr>
               ))}
             </tbody>

@@ -34,7 +34,7 @@ export default async function EditRegionPage({ params }: EditRegionPageProps) {
     getRegionByIdForEdit(regionId),
     getAllLanguages(),
     getTerrains(locale),
-    getAllShops(),
+    getAllShops(locale),
   ]);
 
   if (!regionRaw) {

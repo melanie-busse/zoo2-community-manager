@@ -10,9 +10,9 @@
   "form": {
     "create_origin": "Add Origin",
     "edit_origin": "Edit Origin",
-    "save_origin": "Save Origin",
     "basic_info": "Basic Info",
     "translations": "Translations",
+    "language": "Language",
     "description": "Description",
     "messages": {
       "createSuccess": "Origin successfully created",

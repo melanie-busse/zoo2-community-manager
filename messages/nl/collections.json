@@ -36,7 +36,6 @@
   "form": {
     "create_title": "Verzamelalbum toevoegen",
     "edit_title": "Verzamelalbum bewerken",
-    "save": "Opslaan",
     "region": "Regio",
     "reward_animal": "Beloningsdier",
     "reward_variant": "Kleurvariant",
@@ -46,6 +45,9 @@
     "type": "Type",
     "animal": "Dier",
     "statue": "Standbeeld",
+    "variant": "Kleurvariant",
+    "decoration": "Decoratie",
+    "item": "Item",
     "level": "Niveau",
     "messages": {
       "createSuccess": "Verzamelalbum is aangemaakt",

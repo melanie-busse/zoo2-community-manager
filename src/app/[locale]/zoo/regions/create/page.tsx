@@ -28,7 +28,7 @@ export default async function CreateRegionPage({ params }: CreateRegionPageProps
   const [languages, terrains, allShops] = await Promise.all([
     getAllLanguages(),
     getTerrains(locale),
-    getAllShops(),
+    getAllShops(locale),
   ]);
 
   const tRegion = await getTranslations({ locale, namespace: "region" });

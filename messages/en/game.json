@@ -2,6 +2,7 @@
   "overview_title": "Enrichment Items",
   "overview_unit": "Enrichment Games",
   "name": "Name",
+  "biome": "Biome",
   "price": "Price",
   "repair": "Repair Costs",
   "search_placeholder": "Search enrichment items...",
@@ -13,10 +14,10 @@
   "form": {
     "create_game": "Add Enrichment Item",
     "edit_game": "Edit Enrichment Item",
-    "save_game": "Save Enrichment Item",
     "basic_info": "Basic Info",
     "translations": "Translations",
     "currency": "Currency",
+    "language": "Language",
     "messages": {
       "createSuccess": "Enrichment item created successfully.",
       "editSuccess": "Enrichment item updated successfully.",

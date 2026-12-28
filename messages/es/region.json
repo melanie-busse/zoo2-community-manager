@@ -27,6 +27,7 @@
   "visitor_center": "Centro de visitantes",
   "transport_station": "Estación de transporte",
   "guest_lounge": "Salón de invitados",
+  "buildings": "Edificios",
   "design_boutique": "Boutique de diseñador",
   "clubhouse": "Casa club",
   "terrain": "Terreno",
@@ -44,13 +45,13 @@
   "form": {
     "create_region": "Crear región",
     "edit_region": "Editar región",
-    "save_region": "Guardar región",
     "basic_info": "Información básica",
     "identifier": "Identificador",
     "releasedate": "Fecha de lanzamiento",
     "unlocklevel": "Nivel de desbloqueo",
     "terrain": "Terreno",
     "translations": "Traducciones",
+    "language": "Idioma",
     "messages": {
       "createSuccess": "Región creada correctamente",
       "editSuccess": "Región actualizada correctamente",
