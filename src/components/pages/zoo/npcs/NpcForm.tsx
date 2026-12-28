@@ -8,10 +8,12 @@ import { toast } from "react-toastify";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import InputField from "@/components/ui/form/InputField";
 import Label from "@/components/ui/form/Label";
+import Selectbox from "@/components/ui/form/Selectbox";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
 import NpcTranslationSection from "@/components/ui/form/sections/NpcTranslationSection";
 import { createNpcOnClient, updateNpcOnClient } from "@/service/frontend/Npc";
+import { getNpcSourceOptions, normalizeNpcSource } from "@/utils/NpcUtil";
 
 interface Language {
   code: string;
@@ -37,7 +39,7 @@ export default function NpcForm({ npc, languages }: Props) {
   const router = useRouter();
 
   const [identifier, setIdentifier] = useState(npc?.identifier ?? "");
-  const [optainedFrom, setOptainedFrom] = useState(npc?.optainedFrom ?? "");
+  const [optainedFrom, setOptainedFrom] = useState(normalizeNpcSource(npc?.optainedFrom ?? ""));
   const [popularity, setPopularity] = useState(String(npc?.popularity ?? ""));
   const [texts, setTexts] = useState<{ languageCode: string; name: string; description: string }[]>(
     () =>
@@ -103,11 +105,12 @@ export default function NpcForm({ npc, languages }: Props) {
         </FormGroup>
         <FormGroup>
           <Label htmlFor="optainedFrom">{t("optainedFrom")}</Label>
-          <InputField
+          <Selectbox
             id="optainedFrom"
-            type="text"
             value={optainedFrom}
             onChange={(e) => setOptainedFrom(e.target.value)}
+            options={getNpcSourceOptions(t, npc?.optainedFrom)}
+            placeholder={tCommon("pleaseSelect")}
           />
         </FormGroup>
         <FormGroup>

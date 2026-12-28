@@ -44,8 +44,9 @@ vi.mock("@/components/ui/form/InputField", () => ({
   ),
 }));
 vi.mock("@/components/ui/form/Selectbox", () => ({
-  default: ({ id, value, onChange, options }: any) => (
+  default: ({ id, value, onChange, options, placeholder }: any) => (
     <select id={id} value={value} onChange={onChange}>
+      {placeholder && <option value="">{placeholder}</option>}
       {options?.map((o: any) => (
         <option key={o.value} value={o.value}>{o.label}</option>
       ))}
@@ -147,6 +148,52 @@ describe("NpcForm", () => {
       });
     });
     expect(mockPush).toHaveBeenCalledWith("/zoo/npcs");
+  });
+
+  test("bietet die Bezugsquellen übersetzt in einer Auswahlliste an", () => {
+    renderForm(<NpcForm languages={mockLanguages} />);
+    const select = screen.getByLabelText("npc.optainedFrom") as HTMLSelectElement;
+    expect(select.tagName).toBe("SELECT");
+    expect(select.value).toBe("");
+    expect(Array.from(select.options).map((o) => o.text)).toEqual([
+      "common.pleaseSelect",
+      "npc.sources.quest",
+      "npc.sources.recruitment",
+      "npc.sources.diamond_purchase",
+      "npc.sources.vip_bonus",
+    ]);
+  });
+
+  test("wählt abweichende Schreibweisen vor und speichert den ausgewählten Wert", async () => {
+    mockUpdate.mockResolvedValue({ id: 9 });
+    renderForm(
+      <NpcForm npc={{ ...mockNpc, optainedFrom: "Diamonds purchase" }} languages={mockLanguages} />,
+    );
+    const select = screen.getByLabelText("npc.optainedFrom") as HTMLSelectElement;
+    expect(select.selectedOptions[0].text).toBe("npc.sources.diamond_purchase");
+    expect(select.options).toHaveLength(5);
+    fireEvent.change(select, { target: { value: "VIP Bonus" } });
+    fireEvent.submit(getSubmitButton().closest("form")!);
+    await waitFor(() => {
+      expect(mockUpdate).toHaveBeenCalledWith(
+        9,
+        expect.objectContaining({ optainedFrom: "VIP Bonus" }),
+      );
+    });
+  });
+
+  test("behält einen unbekannten gespeicherten Wert als Auswahl", () => {
+    renderForm(<NpcForm npc={mockNpc} languages={mockLanguages} />);
+    const select = screen.getByLabelText("npc.optainedFrom") as HTMLSelectElement;
+    expect(select.value).toBe("Shop");
+    expect(select.options).toHaveLength(6);
+  });
+
+  test("speichert nicht ohne ausgewählte Bezugsquelle", () => {
+    renderForm(<NpcForm npc={{ ...mockNpc, optainedFrom: "" }} languages={mockLanguages} />);
+    fireEvent.submit(getSubmitButton().closest("form")!);
+    expect(toast.warn).toHaveBeenCalledWith("npc.form.messages.requiredOptainedFrom");
+    expect(mockUpdate).not.toHaveBeenCalled();
   });
 
   test("fügt beim Anlegen die erste Sprache hinzu", () => {
