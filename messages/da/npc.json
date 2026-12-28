@@ -5,6 +5,12 @@
   "name": "Navn",
   "identifier": "Betegnelse",
   "optainedFrom": "Fås fra",
+  "sources": {
+    "quest": "Quest",
+    "recruitment": "Rekruttering",
+    "diamond_purchase": "Diamantkøb",
+    "vip_bonus": "VIP-bonus"
+  },
   "popularity": "Popularitet",
   "emptyState": {
     "title": "Ingen NPC'er fundet."

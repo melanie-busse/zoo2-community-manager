@@ -5,6 +5,12 @@
   "name": "Name",
   "identifier": "Identifier",
   "optainedFrom": "Obtained from",
+  "sources": {
+    "quest": "Quest",
+    "recruitment": "Recruitment",
+    "diamond_purchase": "Diamond purchase",
+    "vip_bonus": "VIP bonus"
+  },
   "popularity": "Popularity",
   "emptyState": {
     "title": "No NPCs found."

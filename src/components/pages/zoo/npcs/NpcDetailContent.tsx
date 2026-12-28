@@ -10,6 +10,7 @@ import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
+import { translateNpcSource } from "@/utils/NpcUtil";
 import { FLAG_MAP, SUPPORTED_LANGUAGES } from "@/constants/languages";
 
 interface NpcText {
@@ -97,7 +98,7 @@ export default function NpcDetailContent({ npc, locale }: Props) {
           <StatRow>
             <StatBox>
               <StatLabel>{t("optainedFrom")}</StatLabel>
-              <StatValue>{npc.optainedFrom}</StatValue>
+              <StatValue>{translateNpcSource(npc.optainedFrom, t)}</StatValue>
             </StatBox>
             <StatBox>
               <StatLabel>{t("popularity")}</StatLabel>

@@ -5,6 +5,12 @@
   "name": "Naam",
   "identifier": "Aanduiding",
   "optainedFrom": "Verkrijgbaar via",
+  "sources": {
+    "quest": "Quest",
+    "recruitment": "Rekrutering",
+    "diamond_purchase": "Diamantaankoop",
+    "vip_bonus": "VIP-bonus"
+  },
   "popularity": "Populariteit",
   "emptyState": {
     "title": "Geen NPC's gevonden."

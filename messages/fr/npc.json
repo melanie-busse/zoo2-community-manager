@@ -5,6 +5,12 @@
   "name": "Nom",
   "identifier": "Identifiant",
   "optainedFrom": "Obtenu via",
+  "sources": {
+    "quest": "Quête",
+    "recruitment": "Recrutement",
+    "diamond_purchase": "Achat de diamants",
+    "vip_bonus": "Bonus VIP"
+  },
   "popularity": "Popularité",
   "emptyState": {
     "title": "Aucun PNJ trouvé."

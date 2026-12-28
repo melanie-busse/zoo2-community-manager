@@ -5,6 +5,12 @@
   "name": "Nombre",
   "identifier": "Identificador",
   "optainedFrom": "Obtenido de",
+  "sources": {
+    "quest": "Misión",
+    "recruitment": "Reclutamiento",
+    "diamond_purchase": "Compra de diamantes",
+    "vip_bonus": "Bono VIP"
+  },
   "popularity": "Popularidad",
   "emptyState": {
     "title": "No se encontraron NPCs."
