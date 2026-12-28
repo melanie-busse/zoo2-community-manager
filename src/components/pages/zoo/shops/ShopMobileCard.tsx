@@ -12,6 +12,7 @@ import CardDivider from "@/components/page-structure/Card/CardDevider";
 import CardStatsRow from "@/components/page-structure/Card/CardStatsRow";
 import { Name } from "@/components/elements/Name/Name";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
+import CoinsPerClientBadge from "@/components/ui/badges/CoinsPerClientBadge";
 import { hasMinimumRole } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteShopOnClient } from "@/service/frontend/Shop";
@@ -73,8 +74,8 @@ export default function ShopMobileCard({ shop }: { shop: ShopItem }) {
         </InfoRow>
         {shop.coinsPerClient != null && (
           <InfoRow>
-            <span>{t("coins_per_client")}</span>
-            <span>{shop.coinsPerClient}</span>
+            <span>{t("earnings")}</span>
+            <CoinsPerClientBadge value={shop.coinsPerClient} />
           </InfoRow>
         )}
         <InfoRow>

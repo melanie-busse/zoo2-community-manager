@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { useTranslations } from "next-intl";
 
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
+import CoinsPerClientBadge from "@/components/ui/badges/CoinsPerClientBadge";
 import CurrencyBadge, { CurrencyType } from "@/components/ui/badges/CurrencyBadge";
 
 interface ShopLevel {
@@ -51,7 +52,7 @@ export default function RegionShopSection({ regionIdentifier, shops }: RegionSho
               <ShopName>{shop.name}</ShopName>
               {shop.coinsPerClient != null && (
                 <CoinsLine>
-                  {shop.coinsPerClient} {tRegion("coins_per_client")}
+                  <CoinsPerClientBadge value={shop.coinsPerClient} />
                 </CoinsLine>
               )}
               <ShopImageWrapper>

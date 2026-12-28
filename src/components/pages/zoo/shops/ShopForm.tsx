@@ -36,7 +36,13 @@ interface ShopFormProps {
     name: string;
     coinsPerClient: number | null;
     regionId: number | null;
-    levels: { level: number; cost: number; currency: string; maxCapacity: number; buildTime: string }[];
+    levels: {
+      level: number;
+      cost: number;
+      currency: string;
+      maxCapacity: number;
+      buildTime: string;
+    }[];
   };
   regions: Region[];
   texts?: { languageCode: string; name: string }[];
@@ -87,9 +93,7 @@ export default function ShopForm({ shop, regions, texts: initialTexts = [] }: Sh
   const onRemoveText = (id: number | string) =>
     setTexts((prev) => prev.filter((t) => t.languageCode !== id));
   const onChangeText = (id: number | string, key: string, value: string) =>
-    setTexts((prev) =>
-      prev.map((t) => (t.languageCode === id ? { ...t, [key]: value } : t)),
-    );
+    setTexts((prev) => prev.map((t) => (t.languageCode === id ? { ...t, [key]: value } : t)));
 
   const currencyOptions = [
     { value: "COINS", label: tCommon("currencies.zoodollar") },
@@ -164,7 +168,9 @@ export default function ShopForm({ shop, regions, texts: initialTexts = [] }: Sh
         <InfoAccordion title={t("form.basic_info")} icon="/images/icons/buildings.png" defaultOpen>
           <Fields>
             <FieldGroup>
-              <Label>{t("coins_per_client")}</Label>
+              <Label>
+                {t("earnings")} / {t("client")}
+              </Label>
               <Input
                 type="number"
                 value={coinsPerClient}
@@ -178,7 +184,9 @@ export default function ShopForm({ shop, regions, texts: initialTexts = [] }: Sh
               <Select value={regionId} onChange={(e) => setRegionId(e.target.value)}>
                 <option value="">{t("unassigned")}</option>
                 {regions.map((r) => (
-                  <option key={r.id} value={r.id}>{r.identifier}</option>
+                  <option key={r.id} value={r.id}>
+                    {r.identifier}
+                  </option>
                 ))}
               </Select>
             </FieldGroup>
@@ -190,7 +198,13 @@ export default function ShopForm({ shop, regions, texts: initialTexts = [] }: Sh
           <DynamicRowInput
             rows={texts.map((tx) => ({ id: tx.languageCode, ...tx }))}
             columns={[
-              { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
+              {
+                key: "languageCode",
+                label: t("form.language"),
+                type: "select",
+                $flex: 0.5,
+                options: languageOptions,
+              },
               { key: "name", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
             ]}
             onAdd={onAddText}
@@ -201,14 +215,43 @@ export default function ShopForm({ shop, regions, texts: initialTexts = [] }: Sh
         </InfoAccordion>
 
         {/* Level-Stufen */}
-        <InfoAccordion title={t("form.levels_section")} icon="/images/icons/buildings.png" defaultOpen>
+        <InfoAccordion
+          title={t("form.levels_section")}
+          icon="/images/icons/buildings.png"
+          defaultOpen
+        >
           <DynamicRowInput
             rows={levels.map((l) => ({ id: l.level, ...l }))}
             columns={[
-              { key: "cost", label: t("build_cost"), type: "number", $flex: 1, placeholder: t("build_cost") },
-              { key: "currency", label: tCommon("currencies.zoodollar") + "/" + tCommon("currencies.diamonds"), type: "select", $flex: 0.8, options: currencyOptions, allowDuplicates: true },
-              { key: "maxCapacity", label: t("max_capacity"), type: "number", $flex: 1, placeholder: t("max_capacity") },
-              { key: "buildTime", label: t("build_time"), type: "text", $flex: 1, placeholder: t("build_time") },
+              {
+                key: "cost",
+                label: t("build_cost"),
+                type: "number",
+                $flex: 1,
+                placeholder: t("build_cost"),
+              },
+              {
+                key: "currency",
+                label: tCommon("currencies.zoodollar") + "/" + tCommon("currencies.diamonds"),
+                type: "select",
+                $flex: 0.8,
+                options: currencyOptions,
+                allowDuplicates: true,
+              },
+              {
+                key: "maxCapacity",
+                label: t("max_capacity"),
+                type: "number",
+                $flex: 1,
+                placeholder: t("max_capacity"),
+              },
+              {
+                key: "buildTime",
+                label: t("build_time"),
+                type: "text",
+                $flex: 1,
+                placeholder: t("build_time"),
+              },
             ]}
             onAdd={onAddLevel}
             onRemove={onRemoveLevel}
@@ -303,4 +346,3 @@ const Select = styled.select`
     border-color: #7aad33;
   }
 `;
-
