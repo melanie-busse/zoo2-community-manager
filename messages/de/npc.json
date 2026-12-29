@@ -5,6 +5,12 @@
   "name": "Name",
   "identifier": "Bezeichnung",
   "optainedFrom": "Erhältlich durch",
+  "sources": {
+    "quest": "Quest",
+    "recruitment": "Rekrutierung",
+    "diamond_purchase": "Diamantkauf",
+    "vip_bonus": "VIP-Bonus"
+  },
   "popularity": "Popularität",
   "emptyState": {
     "title": "Keine NPCs gefunden."
@@ -27,7 +33,8 @@
       "editSuccess": "NPC erfolgreich gespeichert.",
       "deleteSuccess": "NPC erfolgreich gelöscht.",
       "deleteTitle": "NPC löschen?",
-      "confirmDelete": "Dieser NPC wird unwiderruflich gelöscht."
+      "confirmDelete": "Dieser NPC wird unwiderruflich gelöscht.",
+      "textTooLong": "Name und Beschreibung dürfen höchstens {max} Zeichen lang sein. Bitte kürzen: {languages}"
     }
   }
 }

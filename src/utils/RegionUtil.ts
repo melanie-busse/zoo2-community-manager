@@ -6,7 +6,7 @@ export interface RegionFormData {
   unlocklevel: string;
   price: string;
   priceTypeId: string;
-  regionTexts: Array<{ languageCode: string; name: string }>;
+  regionTexts: Array<{ languageCode: string; name: string; description: string }>;
   breedingCenter: { price: string; pricetype: string };
   breedingCenterSlots: Array<{ id: number | string; slot: string; price: string; pricetype: string }>;
   admissionsBooths: Array<{ id: number | string; booth_level: string; max_capacity: string; upgrade: string; pricetype: string }>;
@@ -59,13 +59,13 @@ export function mapRegionToForm(
   }
 
   // Build regionTexts: only languages that already have a text, in language order
-  const textMap = new Map<string, string>();
-  for (const t of region.regionTexts ?? []) {
-    textMap.set(t.languageCode, t.name ?? "");
-  }
-  const regionTexts = languages
-    .filter(l => textMap.has(l.code))
-    .map(l => ({ languageCode: l.code, name: textMap.get(l.code) ?? "" }));
+  // The description is not editable, but has to be kept when saving
+  const regionTexts = languages.flatMap(({ code }) => {
+    const text = (region.regionTexts ?? []).find((t: any) => t.languageCode === code);
+    return text
+      ? [{ languageCode: code, name: text.name ?? "", description: text.description ?? "" }]
+      : [];
+  });
 
   const hasGuestLounge = (region.guestLounges?.length ?? 0) > 0;
 

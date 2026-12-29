@@ -9,7 +9,6 @@ import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiA
 import WikiIntroText from "@/components/pages/wiki/_elements/WikiIntroText";
 import WikiInfoGrid from "@/components/pages/wiki/_elements/WikiInfoGrid";
 import WikiInfoCard from "@/components/pages/wiki/_elements/WikiInfoCard";
-import WikiTitelParagraph from "@/components/pages/wiki/_elements/WikiTitelParagraph";
 
 export default function NoctaviaChest() {
   const t = useTranslations("wiki_chests.noctavia");

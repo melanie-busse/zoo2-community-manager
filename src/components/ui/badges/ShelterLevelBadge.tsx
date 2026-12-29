@@ -19,7 +19,6 @@ interface ShelterLevelBadgeProps {
 export default function ShelterLevelBadge({
   image,
   level,
-  habitat = "grassland",
   showTooltip = true,
   size = 64,
 }: ShelterLevelBadgeProps) {

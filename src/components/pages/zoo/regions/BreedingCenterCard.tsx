@@ -6,7 +6,6 @@ import NextImage from "next/image";
 import { useTranslations } from "next-intl";
 
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
-import StatBox from "@/components/page-structure/Elements/StatBox";
 import CurrencyBadge, { CurrencyType } from "@/components/ui/badges/CurrencyBadge";
 import * as Styles from "@/components/pages/animals/AnimalDetails/AnimalDetails.styles";
 

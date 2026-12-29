@@ -4,6 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import StatBox from "@/components/page-structure/Elements/StatBox";
+import CoinsPerClientBadge from "@/components/ui/badges/CoinsPerClientBadge";
 import CurrencyBadge, { CurrencyType } from "@/components/ui/badges/CurrencyBadge";
 import * as Styles from "@/components/pages/animals/AnimalDetails/AnimalDetails.styles";
 
@@ -69,8 +70,10 @@ export default function ShopHeaderCard({
         <StatsRow>
           {coinsPerClient != null && (
             <StatBox>
-              <label>{t("coins_per_client")}</label>
-              <div className="value">{coinsPerClient}</div>
+              <label>{t("earnings")}</label>
+              <div className="value">
+                <CoinsPerClientBadge value={coinsPerClient} />
+              </div>
             </StatBox>
           )}
           {level0 && (

@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeEach, vi } from "vitest";
+import { describe, test, expect, beforeEach } from "vitest";
 import { useSpecialCoatStore } from "./useSpecialCoatStore";
 import { SpecialCoat } from "@/types/specialCoat";
 

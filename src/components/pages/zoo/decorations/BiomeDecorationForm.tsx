@@ -17,8 +17,7 @@ import Column from "@/components/ui/form/styling/Column";
 import SectionColumn from "@/components/ui/form/styling/SectionColumn";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
 import FormRow from "@/components/ui/form/styling/FormRow";
-import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
-import { FLAG_MAP } from "@/constants/languages";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 
 interface Language {
   code: string;
@@ -69,25 +68,6 @@ export default function BiomeDecorationForm({ decoration, languages, biomes }: B
     { value: "", label: "-" },
     ...biomes.map((b) => ({ value: String(b.id), label: b.biomestext[0]?.biomeName ?? b.identifier })),
   ];
-
-  const languageOptions = languages.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: FLAG_MAP[l.code] || "fi-un",
-  }));
-  const allLanguagesUsed = languageOptions.length > 0 && texts.length >= languageOptions.length;
-
-  const onAddText = () => {
-    const usedCodes = texts.map((tx) => tx.languageCode);
-    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-    if (next) {
-      setTexts((prev) => [...prev, { languageCode: next.value, name: "" }]);
-    }
-  };
-  const onRemoveText = (id: number | string) =>
-    setTexts((prev) => prev.filter((tx) => tx.languageCode !== id));
-  const onChangeText = (id: number | string, field: string, val: string) =>
-    setTexts((prev) => prev.map((tx) => (tx.languageCode === id ? { ...tx, [field]: val } : tx)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,21 +167,15 @@ export default function BiomeDecorationForm({ decoration, languages, biomes }: B
           </InfoAccordion>
         </Column>
         <Column>
-          <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-            <SectionColumn>
-              <DynamicRowInput
-                rows={texts.map((tx) => ({ id: tx.languageCode, languageCode: tx.languageCode, name: tx.name }))}
-                columns={[
-                  { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
-                  { key: "name", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
-                ]}
-                onAdd={onAddText}
-                onRemove={onRemoveText}
-                onChange={onChangeText}
-                disabledAdd={allLanguagesUsed}
-              />
-            </SectionColumn>
-          </InfoAccordion>
+          <TranslationSection
+            title={t("form.translations")}
+            languageLabel={t("form.language")}
+            fields={[{ key: "name", label: t("name") }]}
+            emptyText={{ name: "" }}
+            texts={texts}
+            setTexts={setTexts}
+            dbLanguages={languages}
+          />
         </Column>
       </FormGrid>
       <ButtonRow>

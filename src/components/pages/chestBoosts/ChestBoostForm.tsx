@@ -14,7 +14,6 @@ import type { ChestBoostDetail, ChestType } from "@/types/chestBoost";
 interface ChestBoostFormProps {
   animals: { id: number; name: string; identifier: string | null }[];
   initialData?: ChestBoostDetail;
-  mode: "create" | "edit";
 }
 
 function toDateInput(iso: string | undefined): string {
@@ -22,7 +21,7 @@ function toDateInput(iso: string | undefined): string {
   return iso.slice(0, 10);
 }
 
-export default function ChestBoostForm({ animals, initialData, mode }: ChestBoostFormProps) {
+export default function ChestBoostForm({ animals, initialData }: ChestBoostFormProps) {
   const t = useTranslations("chestBoosts");
   const tCommon = useTranslations("common");
   const router = useRouter();

@@ -21,7 +21,6 @@ vi.mock("@/components/elements/Filter/SearchInputField", () => ({
   ),
 }));
 
-const mockOnSelectAction = vi.fn();
 vi.mock("@/components/ui/form/SelectBoxWithImage", () => ({
   default: ({ items, selectedValue, onSelectAction, allLabelKey, getLabel, getIdentifier }: any) => (
     <div data-testid="biome-select">

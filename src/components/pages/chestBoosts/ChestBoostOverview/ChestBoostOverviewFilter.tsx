@@ -20,7 +20,6 @@ export default function ChestBoostOverviewFilter({ years }: ChestBoostOverviewFi
   const setSelectedChestType = useChestBoostStore((state) => state.setSelectedChestType);
   const selectedYear = useChestBoostStore((state) => state.selectedYear);
   const setSelectedYear = useChestBoostStore((state) => state.setSelectedYear);
-  const resetFilters = useChestBoostStore((state) => state.resetFilters);
 
   return (
     <FilterCard>

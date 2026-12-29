@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import CurrencyBadge, { CurrencyType } from "@/components/ui/badges/CurrencyBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import * as Styles from "@/components/pages/animals/AnimalDetails/AnimalDetails.styles";
 
 function toCurrencyType(pricetype: number): CurrencyType {
@@ -67,7 +68,9 @@ export default function AdmissionsBoothCard({ booths, identifier }: AdmissionsBo
                 >
                   {b.booth_level}
                 </Styles.TableCell>
-                <Styles.TableCell>{b.max_capacity.toLocaleString()}</Styles.TableCell>
+                <Styles.TableCell>
+                  <FormattedNumber value={b.max_capacity} />
+                </Styles.TableCell>
                 <Styles.TableCell>
                   {b.upgrade > 0 ? (
                     <CurrencyBadge value={b.upgrade} type={toCurrencyType(b.pricetype)} />

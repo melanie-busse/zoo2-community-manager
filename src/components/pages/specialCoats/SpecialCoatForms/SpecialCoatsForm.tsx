@@ -42,7 +42,6 @@ export default function SpecialCoatForm({
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const editingSpecialCoat = useSpecialCoatStore((state) => state.editingSpecialCoat);
   const setEditingSpecialCoat = useSpecialCoatStore((state) => state.setEditingSpecialCoat);
   const saveSpecialCoat = useSpecialCoatStore((state) => state.saveSpecialCoat);
   const clearEditingSpecialCoat = useSpecialCoatStore((state) => state.clearEditingSpecialCoat);

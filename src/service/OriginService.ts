@@ -36,6 +36,21 @@ export async function getOriginById(id: number) {
   });
 }
 
+export async function getOriginIdsByIdentifiers(identifiers: string[]): Promise<number[]> {
+  const origins = await prisma.origin.findMany({
+    where: { identifier: { in: identifiers } },
+    select: { id: true },
+  });
+  return origins.map((origin) => origin.id);
+}
+
+export async function getOriginsOfAnimal(animalId: number) {
+  return prisma.origin.findMany({
+    where: { animalorigin: { some: { animalId } } },
+    select: { id: true, identifier: true },
+  });
+}
+
 interface OriginTextInput {
   languageCode: string;
   originName: string;

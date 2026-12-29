@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import { useNpcStore, type NpcItem } from "@/store/useNpcStore";
@@ -10,6 +10,7 @@ import NpcFilter from "./NpcFilter";
 import NpcPagination from "./NpcPagination";
 import ResultsInfo from "@/components/elements/Filter/ResultInfo";
 import EmptyState from "@/components/elements/EmptyState/EmptyState";
+import { translateNpcSource } from "@/utils/NpcUtil";
 
 interface Props {
   npcs: NpcItem[];
@@ -23,9 +24,15 @@ export default function NpcOverviewContent({ npcs }: Props) {
   const currentItems = useNpcStore((state) => state.currentItems);
   const filteredCount = useNpcStore((state) => state.filteredCount);
 
+  // Translate before the store sorts, so the order matches the displayed text
+  const translatedNpcs = useMemo(
+    () => npcs.map((npc) => ({ ...npc, optainedFrom: translateNpcSource(npc.optainedFrom, t) })),
+    [npcs, t],
+  );
+
   useEffect(() => {
-    setInitialNpcs(npcs);
-  }, [npcs, setInitialNpcs]);
+    setInitialNpcs(translatedNpcs);
+  }, [translatedNpcs, setInitialNpcs]);
 
   const hasItems = currentItems.length > 0;
 

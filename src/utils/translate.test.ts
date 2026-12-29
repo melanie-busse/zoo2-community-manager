@@ -1,5 +1,5 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
-import { translateText } from "./translate";
+import { translateText, translateTexts } from "./translate";
 
 const mockFetch = vi.fn();
 vi.stubGlobal("fetch", mockFetch);
@@ -84,5 +84,48 @@ describe("translateText", () => {
 
     const body = JSON.parse(mockFetch.mock.calls[0][1].body);
     expect(body.target_lang).toBe("NL");
+  });
+});
+
+describe("translateTexts", () => {
+  test("übersetzt mehrere Texte in einem Request und behält die Reihenfolge", async () => {
+    mockFetch.mockResolvedValue({
+      ok: true,
+      json: async () => ({ translations: [{ text: "Löwe" }, { text: "Eine große Katze" }] }),
+    });
+
+    await expect(translateTexts(["Lion", "A big cat"], "de")).resolves.toEqual([
+      "Löwe",
+      "Eine große Katze",
+    ]);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body).toEqual({ text: ["Lion", "A big cat"], source_lang: "EN", target_lang: "DE" });
+  });
+
+  test.each([
+    [456, "quota"],
+    [429, "rate_limit"],
+    [403, "not_configured"],
+    [503, "unavailable"],
+  ])("meldet HTTP-Status %i als %s", async (status, code) => {
+    mockFetch.mockResolvedValue({ ok: false, status, text: async () => "error" });
+    await expect(translateTexts(["Lion"], "de")).rejects.toMatchObject({ code });
+  });
+
+  test("meldet einen fehlenden API-Key ohne Request", async () => {
+    vi.stubEnv("DEEPL_API_KEY", "");
+    await expect(translateTexts(["Lion"], "de")).rejects.toMatchObject({ code: "not_configured" });
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  test("meldet Netzwerkfehler und unvollständige Antworten als unavailable", async () => {
+    mockFetch.mockRejectedValueOnce(new Error("Network Error"));
+    await expect(translateTexts(["Lion"], "de")).rejects.toMatchObject({ code: "unavailable" });
+
+    mockFetch.mockResolvedValueOnce(deeplSuccess("Löwe"));
+    await expect(translateTexts(["Lion", "A big cat"], "de")).rejects.toMatchObject({
+      code: "unavailable",
+    });
   });
 });

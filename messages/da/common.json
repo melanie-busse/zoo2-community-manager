@@ -97,5 +97,23 @@
   "currencies": {
     "zoodollar": "Zoodollar",
     "diamonds": "Diamanter"
+  },
+  "deepl": {
+    "button": "Oversæt fra engelsk (DeepL)",
+    "translating": "Oversætter…",
+    "missingEnglish": "Indtast først et engelsk navn for at oversætte de andre sprog.",
+    "success": "Oversættelser indsat. Kontrollér dem, og gem derefter.",
+    "confirmTitle": "Overskriv tekster?",
+    "confirmText": "Disse sprog indeholder allerede tekst, som bliver overskrevet: {languages}",
+    "confirmButton": "Overskriv",
+    "errors": {
+      "invalid_input": "Den engelske tekst er ugyldig eller for lang.",
+      "unauthorized": "Du har ikke tilladelse til at bruge denne funktion.",
+      "quota": "DeepL-tegngrænsen er opbrugt.",
+      "rate_limit": "For mange forespørgsler til DeepL. Prøv igen om et øjeblik.",
+      "not_configured": "DeepL er ikke konfigureret korrekt. Kontrollér API-nøglen.",
+      "unavailable": "DeepL er ikke tilgængelig lige nu. Prøv igen senere.",
+      "network": "Ingen forbindelse til serveren. Kontrollér din internetforbindelse."
+    }
   }
 }

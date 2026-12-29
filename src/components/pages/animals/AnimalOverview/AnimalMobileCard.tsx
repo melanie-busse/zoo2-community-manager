@@ -21,7 +21,6 @@ import CardDivider from "@/components/page-structure/Card/CardDevider";
 import CardStatsRow from "@/components/page-structure/Card/CardStatsRow";
 import CardPriceRow from "@/components/page-structure/Card/CardPriceRow";
 import { CardIconsRow } from "@/components/page-structure/Card/CardIconsRow";
-import { useSpecialCoatStore } from "@/store/useSpecialCoatStore";
 import { useTranslations } from "next-intl";
 import { useAnimalStore } from "@/store/useAnimalStore";
 

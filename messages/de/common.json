@@ -97,5 +97,23 @@
   "currencies": {
     "zoodollar": "Zoodollar",
     "diamonds": "Diamanten"
+  },
+  "deepl": {
+    "button": "Aus Englisch übersetzen (DeepL)",
+    "translating": "Wird übersetzt…",
+    "missingEnglish": "Gib zuerst einen englischen Namen ein, um die anderen Sprachen zu übersetzen.",
+    "success": "Übersetzungen eingefügt. Bitte prüfen und danach speichern.",
+    "confirmTitle": "Texte überschreiben?",
+    "confirmText": "In diesen Sprachen steht bereits Text, der überschrieben wird: {languages}",
+    "confirmButton": "Überschreiben",
+    "errors": {
+      "invalid_input": "Der englische Text ist ungültig oder zu lang.",
+      "unauthorized": "Du darfst diese Funktion nicht nutzen.",
+      "quota": "Das DeepL-Zeichenlimit ist aufgebraucht.",
+      "rate_limit": "Zu viele Anfragen an DeepL. Bitte versuche es gleich noch einmal.",
+      "not_configured": "DeepL ist nicht richtig eingerichtet. Bitte den API-Schlüssel prüfen.",
+      "unavailable": "DeepL ist gerade nicht erreichbar. Bitte versuche es später noch einmal.",
+      "network": "Keine Verbindung zum Server. Bitte prüfe deine Internetverbindung."
+    }
   }
 }

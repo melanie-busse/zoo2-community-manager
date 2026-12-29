@@ -12,7 +12,7 @@ interface ActionGroupIconsProps {
   onDelete: () => void;
 }
 
-export default function ActionGroupBadge({ id, onEdit, onDelete }: ActionGroupIconsProps) {
+export default function ActionGroupBadge({ onEdit, onDelete }: ActionGroupIconsProps) {
   const t = useTranslations("common");
 
   return (

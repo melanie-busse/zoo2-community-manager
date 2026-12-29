@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import type { MayorQuestItem } from "@/service/MayorQuestService";
 import GameBadge from "@/components/ui/badges/GameBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
 interface MayorQuestCardProps {
   quest: MayorQuestItem;
@@ -92,7 +93,9 @@ export default function MayorQuestCard({ quest }: MayorQuestCardProps) {
             <RewardItemImageWrapper>
               <Image src="/images/currency/zoodollar.webp" alt="Coins" width={100} height={100} />
             </RewardItemImageWrapper>
-            <RewardBadgeCount>{quest.coinReward.toLocaleString()}</RewardBadgeCount>
+            <RewardBadgeCount>
+              <FormattedNumber value={quest.coinReward} />
+            </RewardBadgeCount>
           </RewardItemCard>
         )}
 
@@ -101,7 +104,9 @@ export default function MayorQuestCard({ quest }: MayorQuestCardProps) {
             <RewardItemImageWrapper>
               <Image src="/images/currency/diamant.webp" alt="Diamonds" width={100} height={100} />
             </RewardItemImageWrapper>
-            <RewardBadgeCount>{quest.diamondReward.toLocaleString()}</RewardBadgeCount>
+            <RewardBadgeCount>
+              <FormattedNumber value={quest.diamondReward} />
+            </RewardBadgeCount>
           </RewardItemCard>
         )}
 
@@ -115,7 +120,9 @@ export default function MayorQuestCard({ quest }: MayorQuestCardProps) {
                 height={100}
               />
             </RewardItemImageWrapper>
-            <RewardBadgeCount>{quest.ticketReward.toLocaleString()}</RewardBadgeCount>
+            <RewardBadgeCount>
+              <FormattedNumber value={quest.ticketReward} />
+            </RewardBadgeCount>
           </RewardItemCard>
         )}
 
@@ -129,7 +136,9 @@ export default function MayorQuestCard({ quest }: MayorQuestCardProps) {
                 height={100}
               />
             </RewardItemImageWrapper>
-            <RewardBadgeCount>{quest.energyReward.toLocaleString()}</RewardBadgeCount>
+            <RewardBadgeCount>
+              <FormattedNumber value={quest.energyReward} />
+            </RewardBadgeCount>
           </RewardItemCard>
         )}
 
@@ -138,7 +147,9 @@ export default function MayorQuestCard({ quest }: MayorQuestCardProps) {
             <RewardItemImageWrapper>
               <Image src="/images/mayorquests/star.png" alt="XP" width={100} height={100} />
             </RewardItemImageWrapper>
-            <RewardBadgeCount>{quest.xpReward.toLocaleString()}</RewardBadgeCount>
+            <RewardBadgeCount>
+              <FormattedNumber value={quest.xpReward} />
+            </RewardBadgeCount>
           </RewardItemCard>
         )}
       </RewardsContainer>

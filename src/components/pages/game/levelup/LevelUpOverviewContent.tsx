@@ -11,6 +11,7 @@ import * as Styles from "@/components/page-structure/Table/Table.styles";
 import FilterCard, { FilterRow } from "@/components/elements/Filter/FilterCard";
 import { SearchInputField } from "@/components/elements/Filter/SearchInputField";
 import ResultsInfo from "@/components/elements/Filter/ResultInfo";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import LevelUpPagination from "./LevelUpPagination";
 
 interface LevelUpOverviewContentProps {
@@ -93,10 +94,10 @@ export default function LevelUpOverviewContent({
                   )}
                 </td>
                 <Styles.TableCellRight>
-                  {item.xpToNext != null ? item.xpToNext.toLocaleString() : "—"}
+                  {item.xpToNext != null ? <FormattedNumber value={item.xpToNext} /> : "—"}
                 </Styles.TableCellRight>
                 <Styles.TableCellRight>
-                  {item.coins != null ? item.coins.toLocaleString() : "—"}
+                  {item.coins != null ? <FormattedNumber value={item.coins} /> : "—"}
                 </Styles.TableCellRight>
                 <Styles.TableCellRight>
                   {item.diamonds != null ? item.diamonds : "—"}

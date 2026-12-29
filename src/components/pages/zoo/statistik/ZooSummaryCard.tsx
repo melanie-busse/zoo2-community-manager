@@ -80,7 +80,6 @@ export default function ZooSummaryCard({
   const shelterTotals = shelterLevels.map((level) =>
     biomeStatistics.reduce((s, b) => s + (b.shelterLevelCounts[level] ?? 0), 0),
   );
-  const regionCount = new Set(biomeStatistics.map((b) => b.region).filter(Boolean)).size;
 
   return (
     <CardContainer>

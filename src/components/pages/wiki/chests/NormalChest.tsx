@@ -8,23 +8,24 @@ import WikiInfoGrid from "@/components/pages/wiki/_elements/WikiInfoGrid";
 import WikiInfoCard from "@/components/pages/wiki/_elements/WikiInfoCard";
 import WikiTitelParagraph from "@/components/pages/wiki/_elements/WikiTitelParagraph";
 import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
+import CurrencyBadge from "@/components/ui/badges/CurrencyBadge";
 
-const COST_LEVELS: [number, string][] = [
-  [1, "250"],
-  [5, "1.250"],
-  [10, "2.500"],
-  [15, "3.750"],
-  [20, "5.000"],
-  [25, "6.250"],
-  [30, "7.500"],
-  [35, "8.750"],
-  [40, "10.000"],
-  [45, "11.250"],
-  [50, "12.500"],
-  [55, "13.750"],
-  [60, "15.000"],
-  [65, "16.250"],
-  [70, "17.500"],
+const COST_LEVELS: [number, number][] = [
+  [1, 250],
+  [5, 1250],
+  [10, 2500],
+  [15, 3750],
+  [20, 5000],
+  [25, 6250],
+  [30, 7500],
+  [35, 8750],
+  [40, 10000],
+  [45, 11250],
+  [50, 12500],
+  [55, 13750],
+  [60, 15000],
+  [65, 16250],
+  [70, 17500],
 ];
 
 export default function NormalChest() {
@@ -52,7 +53,9 @@ export default function NormalChest() {
               {COST_LEVELS.map(([level, cost]) => (
                 <tr key={level}>
                   <td>{level}</td>
-                  <td>{cost} Coins</td>
+                  <td>
+                    <CurrencyBadge value={cost} type="Zoodollar" />
+                  </td>
                 </tr>
               ))}
             </tbody>

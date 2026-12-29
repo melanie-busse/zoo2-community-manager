@@ -28,7 +28,6 @@ export default function AnimalSelectSection({
         setInputValue(selectedAnimal.animaltext?.[0]?.animalName || selectedAnimal.identifier);
       }
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setInputValue("");
     }
   }, [formData.animalId, animalsData]);

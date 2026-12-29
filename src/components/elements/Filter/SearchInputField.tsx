@@ -2,7 +2,6 @@
 
 import React from "react";
 import styled from "styled-components";
-import { useAnimalStore } from "@/store/useAnimalStore";
 
 interface SearchInputFieldProps {
   value: string;

@@ -3,12 +3,15 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 
-import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
-import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
-import SectionColumn from "@/components/ui/form/styling/SectionColumn";
-import { FLAG_MAP } from "@/constants/languages";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 
-interface TranslationSectionProps {
+interface AnimalText {
+  languageCode: string;
+  animalName: string;
+  animalDescription: string;
+}
+
+interface AnimalTranslationSectionProps {
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
   dbLanguages: Array<{ code: string; name: string }>;
@@ -18,103 +21,28 @@ export default function AnimalTranslationSection({
   formData,
   setFormData,
   dbLanguages,
-}: TranslationSectionProps) {
-  const tAnimals = useTranslations("animal");
-
-  const currentTexts = Array.isArray(formData?.animaltext) ? formData.animaltext : [];
-
-  const languageOptions = Array.isArray(dbLanguages)
-    ? dbLanguages.map((lang) => ({
-        value: lang.code,
-        label: lang.name,
-        // Nutzt die neue, zentralisierte Flag-Map
-        icon: FLAG_MAP[lang.code] || "fi-un",
-      }))
-    : [];
-
-  const rows = currentTexts.map((t: any, index: number) => ({
-    id: t.languageCode || String(index),
-    languageCode: t.languageCode || "",
-    animalName: t.animalName || "",
-    animalDescription: t.animalDescription || "",
-  }));
-
-  const onAdd = () => {
-    const usedCodes = currentTexts.map((t: any) => t.languageCode);
-    const nextAvailable = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-
-    if (nextAvailable) {
-      setFormData((prev: any) => ({
-        ...prev,
-        animaltext: [
-          ...(Array.isArray(prev.animaltext) ? prev.animaltext : []),
-          {
-            languageCode: nextAvailable.value,
-            animalName: "",
-            animalDescription: "",
-          },
-        ],
-      }));
-    }
-  };
-
-  const onRemove = (id: number | string) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      animaltext: prev.animaltext.filter((t: any) => t.languageCode !== id),
-    }));
-  };
-
-  const onChange = (id: number | string, field: string, val: string) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      animaltext: prev.animaltext.map((t: any) =>
-        t.languageCode === id ? { ...t, [field]: val } : t,
-      ),
-    }));
-  };
-
-  const allLanguagesUsed =
-    languageOptions.length > 0 && currentTexts.length >= languageOptions.length;
+}: AnimalTranslationSectionProps) {
+  const t = useTranslations("animal");
 
   return (
-    <InfoAccordion
-      title={tAnimals("translationSection.title")}
-      icon="/images/icons/info.png"
-      defaultOpen={true}
-    >
-      <SectionColumn>
-        <DynamicRowInput
-          rows={rows}
-          columns={[
-            {
-              key: "languageCode",
-              label: tAnimals("translationSection.fields.language"),
-              type: "select",
-              $flex: 0.5,
-              options: languageOptions,
-            },
-            {
-              key: "animalName",
-              label: tAnimals("translationSection.fields.name"),
-              type: "text",
-              $flex: 0.7,
-              placeholder: tAnimals("translationSection.fields.name"),
-            },
-            {
-              key: "animalDescription",
-              label: tAnimals("translationSection.fields.description"),
-              type: "textarea",
-              $flex: 1.2,
-              placeholder: tAnimals("translationSection.fields.descriptionPlaceholder"),
-            },
-          ]}
-          onAdd={onAdd}
-          onRemove={onRemove}
-          onChange={onChange}
-          disabledAdd={allLanguagesUsed}
-        />
-      </SectionColumn>
-    </InfoAccordion>
+    <TranslationSection<AnimalText>
+      title={t("translationSection.title")}
+      languageLabel={t("translationSection.fields.language")}
+      fields={[
+        { key: "animalName", label: t("translationSection.fields.name"), $flex: 0.7 },
+        {
+          key: "animalDescription",
+          label: t("translationSection.fields.description"),
+          type: "textarea",
+          placeholder: t("translationSection.fields.descriptionPlaceholder"),
+        },
+      ]}
+      emptyText={{ animalName: "", animalDescription: "" }}
+      texts={formData?.animaltext ?? []}
+      setTexts={(update) =>
+        setFormData((prev: any) => ({ ...prev, animaltext: update(prev.animaltext ?? []) }))
+      }
+      dbLanguages={dbLanguages}
+    />
   );
 }

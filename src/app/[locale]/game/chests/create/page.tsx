@@ -32,7 +32,7 @@ export default async function CreateChestBoostPage({ params }: CreateChestBoostP
     <PageWrapper>
       <ContentWrapper>
         <PageHeader text={t("create_title")} />
-        <ChestBoostForm animals={animals} mode="create" />
+        <ChestBoostForm animals={animals} />
       </ContentWrapper>
     </PageWrapper>
   );

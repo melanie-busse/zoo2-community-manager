@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import styled from "styled-components";
-import { useTranslations } from "next-intl";
 import { updateNpcInventoryOnClient } from "@/service/frontend/NpcInventory";
 
 interface NpcEntry {
@@ -19,8 +18,6 @@ interface Props {
 }
 
 export default function NpcInventoryContent({ data }: Props) {
-  const t = useTranslations("npc");
-
   const [ownedMap, setOwnedMap] = useState<Map<number, boolean>>(() => {
     const map = new Map<number, boolean>();
     data.forEach(({ npc, inventory }) => {

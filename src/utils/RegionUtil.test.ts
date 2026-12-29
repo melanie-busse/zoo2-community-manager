@@ -19,7 +19,7 @@ describe("mapRegionToForm", () => {
       id: 1, identifier: "MainZoo",
       releasedate: new Date("2018-03-27"),
       unlocklevel: 0, price: 0, priceTypeId: 1,
-      regionTexts: [{ languageCode: "de", name: "Hauptzoo" }],
+      regionTexts: [{ languageCode: "de", name: "Hauptzoo", description: "Der erste Zoo" }],
       breedingCenters: [{ price: 10000, pricetype: 1 }],
       breedingCenterSlots: [{ slot: 1, price: 0, pricetype: 1 }],
       admissionsBooths: [{ booth_level: 0, max_capacity: 2000, upgrade: 0, pricetype: 1 }],
@@ -35,6 +35,7 @@ describe("mapRegionToForm", () => {
     expect(result.regionTexts.find(t => t.languageCode === "de")?.name).toBe("Hauptzoo");
     expect(result.regionTexts.find(t => t.languageCode === "en")).toBeUndefined();
     expect(result.regionTexts).toHaveLength(1);
+    expect(result.regionTexts[0].description).toBe("Der erste Zoo");
     expect(result.breedingCenter.price).toBe("10000");
     expect(result.breedingCenter.pricetype).toBe("1");
     expect(result.breedingCenterSlots).toHaveLength(1);

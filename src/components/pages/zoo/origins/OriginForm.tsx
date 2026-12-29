@@ -12,9 +12,7 @@ import InputField from "@/components/ui/form/InputField";
 import Label from "@/components/ui/form/Label";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
-import SectionColumn from "@/components/ui/form/styling/SectionColumn";
-import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
-import { FLAG_MAP } from "@/constants/languages";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 
 interface Language {
   code: string;
@@ -51,28 +49,6 @@ export default function OriginForm({ origin, languages }: OriginFormProps) {
       })),
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const languageOptions = languages.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: FLAG_MAP[l.code] || "fi-un",
-  }));
-  const allLanguagesUsed = languageOptions.length > 0 && texts.length >= languageOptions.length;
-
-  const onAddText = () => {
-    const usedCodes = texts.map((tx) => tx.languageCode);
-    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-    if (next) {
-      setTexts((prev) => [
-        ...prev,
-        { languageCode: next.value, originName: "", originDescription: "" },
-      ]);
-    }
-  };
-  const onRemoveText = (id: number | string) =>
-    setTexts((prev) => prev.filter((tx) => tx.languageCode !== id));
-  const onChangeText = (id: number | string, field: string, val: string) =>
-    setTexts((prev) => prev.map((tx) => (tx.languageCode === id ? { ...tx, [field]: val } : tx)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,27 +92,18 @@ export default function OriginForm({ origin, languages }: OriginFormProps) {
         </FormGroup>
       </InfoAccordion>
 
-      <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-        <SectionColumn>
-          <DynamicRowInput
-            rows={texts.map((tx) => ({ id: tx.languageCode, ...tx }))}
-            columns={[
-              { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
-              { key: "originName", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
-              {
-                key: "originDescription",
-                label: t("form.description"),
-                type: "textarea",
-                placeholder: t("form.description"),
-              },
-            ]}
-            onAdd={onAddText}
-            onRemove={onRemoveText}
-            onChange={onChangeText}
-            disabledAdd={allLanguagesUsed}
-          />
-        </SectionColumn>
-      </InfoAccordion>
+      <TranslationSection
+        title={t("form.translations")}
+        languageLabel={t("form.language")}
+        fields={[
+          { key: "originName", label: t("name") },
+          { key: "originDescription", label: t("form.description"), type: "textarea" },
+        ]}
+        emptyText={{ originName: "", originDescription: "" }}
+        texts={texts}
+        setTexts={setTexts}
+        dbLanguages={languages}
+      />
 
       <ButtonRow>
         <SubmitButton

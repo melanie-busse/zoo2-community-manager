@@ -11,6 +11,7 @@ import CardHeaderRow from "@/components/page-structure/Card/CardHeaderRow";
 import CardDivider from "@/components/page-structure/Card/CardDevider";
 import { Name } from "@/components/elements/Name/Name";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import { hasMinimumRole } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
@@ -81,7 +82,9 @@ export default function NpcMobileCard({ npc }: { npc: NpcItem }) {
       </InfoRow>
       <InfoRow>
         <InfoLabel>{t("popularity")}:</InfoLabel>
-        <InfoValue>{npc.popularity}</InfoValue>
+        <InfoValue>
+          <FormattedNumber value={npc.popularity} />
+        </InfoValue>
       </InfoRow>
     </CardContainer>
   );

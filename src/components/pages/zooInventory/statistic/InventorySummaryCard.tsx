@@ -81,7 +81,6 @@ export default function InventorySummaryCard({
     (s, b) => s + b.ownedContestSpecialCoats,
     0,
   );
-  const regionCount = new Set(biomeStatistics.map((b) => b.region).filter(Boolean)).size;
 
   return (
     <CardContainer>

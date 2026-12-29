@@ -13,8 +13,7 @@ import Label from "@/components/ui/form/Label";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import SectionColumn from "@/components/ui/form/styling/SectionColumn";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
-import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
-import { FLAG_MAP } from "@/constants/languages";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 
 interface Language {
   code: string;
@@ -40,28 +39,6 @@ export default function TerrainForm({ terrain, languages }: TerrainFormProps) {
     (terrain?.terrainTexts ?? []).map((tt) => ({ languageCode: tt.languageCode, name: tt.name ?? "" })),
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const languageOptions = languages.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: FLAG_MAP[l.code] || "fi-un",
-  }));
-  const allLanguagesUsed =
-    languageOptions.length > 0 && terrainTexts.length >= languageOptions.length;
-
-  const onAddText = () => {
-    const usedCodes = terrainTexts.map((tt) => tt.languageCode);
-    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-    if (next) {
-      setTerrainTexts((prev) => [...prev, { languageCode: next.value, name: "" }]);
-    }
-  };
-  const onRemoveText = (id: number | string) =>
-    setTerrainTexts((prev) => prev.filter((tt) => tt.languageCode !== id));
-  const onChangeText = (id: number | string, field: string, val: string) =>
-    setTerrainTexts((prev) =>
-      prev.map((tt) => (tt.languageCode === id ? { ...tt, [field]: val } : tt)),
-    );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,21 +82,15 @@ export default function TerrainForm({ terrain, languages }: TerrainFormProps) {
         </SectionColumn>
       </InfoAccordion>
 
-      <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-        <SectionColumn>
-          <DynamicRowInput
-            rows={terrainTexts.map((tt) => ({ id: tt.languageCode, languageCode: tt.languageCode, name: tt.name }))}
-            columns={[
-              { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
-              { key: "name", label: t("name"), type: "text", $flex: 1, placeholder: t("name") },
-            ]}
-            onAdd={onAddText}
-            onRemove={onRemoveText}
-            onChange={onChangeText}
-            disabledAdd={allLanguagesUsed}
-          />
-        </SectionColumn>
-      </InfoAccordion>
+      <TranslationSection
+        title={t("form.translations")}
+        languageLabel={t("form.language")}
+        fields={[{ key: "name", label: t("name") }]}
+        emptyText={{ name: "" }}
+        texts={terrainTexts}
+        setTexts={setTerrainTexts}
+        dbLanguages={languages}
+      />
 
       <ButtonRow>
         <SubmitButton

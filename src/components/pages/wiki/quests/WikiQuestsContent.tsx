@@ -5,8 +5,6 @@ import React from "react";
 
 import WikiContainer from "@/components/pages/wiki/_elements/WikiContainer";
 import WikiHeader from "@/components/pages/wiki/_elements/WikiHeader";
-import WikiCard from "@/components/pages/wiki/_elements/WikiCard";
-import WikiSubSectionTitle from "@/components/pages/wiki/_elements/WikiSubSectionTitle";
 import QuestTypes from "@/components/pages/wiki/quests/QuestTypes";
 import QuestTips from "@/components/pages/wiki/quests/QuestTips";
 import QuestHide from "@/components/pages/wiki/quests/QuestHide";

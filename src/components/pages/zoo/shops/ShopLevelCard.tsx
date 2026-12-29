@@ -4,6 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
 import CurrencyBadge, { CurrencyType } from "@/components/ui/badges/CurrencyBadge";
+import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 import * as Styles from "@/components/pages/animals/AnimalDetails/AnimalDetails.styles";
 
 function toCurrencyType(currency: string): CurrencyType {
@@ -47,7 +48,9 @@ export default function ShopLevelCard({ levels }: ShopLevelCardProps) {
               <Styles.TableCell>
                 <CurrencyBadge value={lvl.cost} type={toCurrencyType(lvl.currency)} />
               </Styles.TableCell>
-              <Styles.TableCell>{lvl.maxCapacity.toLocaleString()}</Styles.TableCell>
+              <Styles.TableCell>
+                <FormattedNumber value={lvl.maxCapacity} />
+              </Styles.TableCell>
               <Styles.TableCell>{lvl.buildTime || "—"}</Styles.TableCell>
             </tr>
           ))}

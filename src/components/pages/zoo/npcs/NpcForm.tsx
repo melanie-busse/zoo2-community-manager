@@ -8,10 +8,15 @@ import { toast } from "react-toastify";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import InputField from "@/components/ui/form/InputField";
 import Label from "@/components/ui/form/Label";
+import Selectbox from "@/components/ui/form/Selectbox";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
 import NpcTranslationSection from "@/components/ui/form/sections/NpcTranslationSection";
 import { createNpcOnClient, updateNpcOnClient } from "@/service/frontend/Npc";
+import { getNpcSourceOptions, normalizeNpcSource } from "@/utils/NpcUtil";
+
+/** The database columns for the name and description hold no more than this. */
+const MAX_TEXT_LENGTH = 191;
 
 interface Language {
   code: string;
@@ -37,7 +42,7 @@ export default function NpcForm({ npc, languages }: Props) {
   const router = useRouter();
 
   const [identifier, setIdentifier] = useState(npc?.identifier ?? "");
-  const [optainedFrom, setOptainedFrom] = useState(npc?.optainedFrom ?? "");
+  const [optainedFrom, setOptainedFrom] = useState(normalizeNpcSource(npc?.optainedFrom ?? ""));
   const [popularity, setPopularity] = useState(String(npc?.popularity ?? ""));
   const [texts, setTexts] = useState<{ languageCode: string; name: string; description: string }[]>(
     () =>
@@ -67,6 +72,18 @@ export default function NpcForm({ npc, languages }: Props) {
     const popularityNum = parseInt(popularity, 10);
     if (isNaN(popularityNum)) {
       toast.warn(t("form.messages.requiredPopularity"));
+      return;
+    }
+    const tooLong = texts.filter(
+      (tx) => tx.name.length > MAX_TEXT_LENGTH || tx.description.length > MAX_TEXT_LENGTH,
+    );
+    if (tooLong.length > 0) {
+      toast.warn(
+        t("form.messages.textTooLong", {
+          max: MAX_TEXT_LENGTH,
+          languages: tooLong.map((tx) => tx.languageCode.toUpperCase()).join(", "),
+        }),
+      );
       return;
     }
 
@@ -103,11 +120,12 @@ export default function NpcForm({ npc, languages }: Props) {
         </FormGroup>
         <FormGroup>
           <Label htmlFor="optainedFrom">{t("optainedFrom")}</Label>
-          <InputField
+          <Selectbox
             id="optainedFrom"
-            type="text"
             value={optainedFrom}
             onChange={(e) => setOptainedFrom(e.target.value)}
+            options={getNpcSourceOptions(t, npc?.optainedFrom)}
+            placeholder={tCommon("pleaseSelect")}
           />
         </FormGroup>
         <FormGroup>

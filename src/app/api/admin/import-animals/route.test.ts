@@ -24,6 +24,11 @@ vi.mock("@/service/SpecialCoatsService", () => ({
   createSpecialCoat: vi.fn(),
 }));
 
+vi.mock("@/service/OriginService", () => ({
+  getOriginIdsByIdentifiers: vi.fn().mockResolvedValue([]),
+  getOriginsOfAnimal: vi.fn().mockResolvedValue([]),
+}));
+
 vi.mock("@/service/LanguageService", () => ({
   getAllLanguages: vi.fn().mockResolvedValue([{ code: "en" }, { code: "de" }]),
 }));
@@ -61,6 +66,7 @@ import {
 } from "@/service/FandomService";
 import { createAnimal, updateAnimal } from "@/service/AnimalService";
 import { createSpecialCoat } from "@/service/SpecialCoatsService";
+import { getOriginIdsByIdentifiers, getOriginsOfAnimal } from "@/service/OriginService";
 import { translateText } from "@/utils/translate";
 import { prisma } from "@/lib/prisma";
 
@@ -242,6 +248,34 @@ describe("POST /api/admin/import-animals", () => {
     expect(data.originIds).toEqual([]);
   });
 
+  test("speichert alle Herkünfte aus der Übersicht und meldet unbekannte Icons", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.mocked(fetchAnimalDetails).mockResolvedValue({ title: "Red Fox", wikitext: { "*": "x" } });
+    vi.mocked(extractIconsFromOverview).mockReturnValueOnce([
+      "Shop_Icon.png",
+      "Coin_Chest_Icon.png",
+      "SP.png",
+      "Rainbow_Icon.png",
+    ]);
+    vi.mocked(getOriginIdsByIdentifiers).mockResolvedValueOnce([10, 18]);
+    vi.mocked(parseAnimalData).mockReturnValue({ ...mockParsedAnimal });
+    vi.mocked(prisma.biome.findFirst).mockResolvedValue({ id: 3, identifier: "Meadow" } as any);
+    vi.mocked(createAnimal).mockResolvedValue({ id: 99 } as any);
+
+    const response = await POST(
+      new Request("http://localhost/api/admin/import-animals", {
+        method: "POST",
+        body: JSON.stringify({ pageTitle: "Red Fox" }),
+      }),
+    );
+    const data = await response.json();
+
+    expect(getOriginIdsByIdentifiers).toHaveBeenCalledWith(["shop", "rar-chest"]);
+    expect(parseAnimalData).toHaveBeenCalledWith(expect.anything(), [10, 18]);
+    expect(data.originIds).toEqual([10, 18]);
+    expect(data.unknownIcons).toEqual(["Rainbow_Icon.png"]);
+  });
+
   test("importiert trotzdem erfolgreich, wenn das Laden der Übersichtsseite fehlschlägt", async () => {
     vi.mocked(fetchAnimalDetails)
       .mockResolvedValueOnce({ title: "Red Fox", wikitext: { "*": "" } }) // Tier
@@ -377,7 +411,6 @@ describe("PUT /api/admin/import-animals", () => {
     vi.mocked(parseAnimalData).mockReturnValue(null);
 
     const response = await PUT(makeRequest({ pageTitle: "African Buffalo" }));
-    const data = await response.json();
 
     expect(response.status).toBe(500);
   });
@@ -411,6 +444,30 @@ describe("PUT /api/admin/import-animals", () => {
     expect(data.success).toBe(true);
     expect(data.message).toContain("African Buffalo");
     expect(updateAnimal).toHaveBeenCalledWith(42, expect.objectContaining({ biomeId: 3 }));
+  });
+
+  test.each([
+    ["ersetzt Wiki-Herkünfte und behält manuelle", ["Premium_Grayed_out_Icon.jpg"], [22], [22, 5]],
+    ["behält alle Herkünfte, wenn das Wiki keine liefert", [], [], [9, 5]],
+  ])("%s", async (_name, icons, wikiIds, expected) => {
+    vi.mocked(prisma.animalText.findFirst).mockResolvedValue({ id: 1, animalId: 42 } as any);
+    vi.mocked(prisma.animal.findUnique).mockResolvedValue({ id: 42, biomeId: 3 } as any);
+    vi.mocked(prisma.animalText.findMany).mockResolvedValue([]);
+    vi.mocked(fetchAnimalDetails).mockResolvedValue({ title: "Bear", wikitext: { "*": "x" } });
+    vi.mocked(extractIconsFromOverview).mockReturnValueOnce(icons);
+    if (wikiIds.length > 0) vi.mocked(getOriginIdsByIdentifiers).mockResolvedValueOnce(wikiIds);
+    vi.mocked(getOriginsOfAnimal).mockResolvedValueOnce([
+      { id: 9, identifier: "premium" },
+      { id: 5, identifier: "contest" },
+    ]);
+    vi.mocked(parseAnimalData).mockReturnValue({ ...mockParsedAnimal });
+    vi.mocked(updateAnimal).mockResolvedValue({ id: 42 } as any);
+
+    const response = await PUT(makeRequest({ pageTitle: "Bear" }));
+
+    expect(getOriginsOfAnimal).toHaveBeenCalledWith(42);
+    expect(parseAnimalData).toHaveBeenCalledWith(expect.anything(), expected);
+    expect((await response.json()).originIds).toEqual(expected);
   });
 
   test("behält das vorhandene Biome aus der DB bei (biomeId !== 1)", async () => {

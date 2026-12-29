@@ -4,13 +4,7 @@ import FilterCard, { FilterRow } from "@/components/elements/Filter/FilterCard";
 import { SearchInputField } from "@/components/elements/Filter/SearchInputField";
 import { ShelterLevelSelect } from "@/components/elements/Filter/ShelterLevelSelect";
 import { StatueCheckbox } from "@/components/elements/Filter/StatueCheckbox";
-import PageHeader from "@/components/page-structure/page/PageHeader";
-import React, { Suspense } from "react";
-import ResultsInfo from "@/components/elements/Filter/ResultInfo";
-import AnimalDesktopTable from "@/components/pages/animals/AnimalOverview/AnimalDesktopTable";
-import MobileView from "@/components/page-structure/MobileView";
-import AnimalMobileCard from "@/components/pages/animals/AnimalOverview/AnimalMobileCard";
-import EmptyState from "@/components/elements/EmptyState/EmptyState";
+import React from "react";
 import { useAnimalStore } from "@/store/useAnimalStore";
 import { useTranslations } from "next-intl";
 
