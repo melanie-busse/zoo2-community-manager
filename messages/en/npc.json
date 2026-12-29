@@ -33,7 +33,8 @@
       "editSuccess": "NPC saved successfully.",
       "deleteSuccess": "NPC deleted successfully.",
       "deleteTitle": "Delete NPC?",
-      "confirmDelete": "This NPC will be permanently deleted."
+      "confirmDelete": "This NPC will be permanently deleted.",
+      "textTooLong": "Name and description may be at most {max} characters long. Please shorten: {languages}"
     }
   }
 }

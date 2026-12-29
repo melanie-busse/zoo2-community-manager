@@ -1,7 +1,7 @@
 import { vi, describe, test, expect, beforeEach } from "vitest";
 import { prisma } from "@/lib/prisma";
 
-import { getAllRegions, getRegionById, getRegionByIdForEdit, deleteRegion } from "./RegionService";
+import { getAllRegions, getRegionById, getRegionByIdForEdit, createRegion, updateRegion, deleteRegion } from "./RegionService";
 
 vi.mock("server-only", () => ({}));
 
@@ -175,5 +175,47 @@ describe("deleteRegion", () => {
     vi.mocked(prisma.$transaction).mockRejectedValue(new Error("FK constraint"));
 
     await expect(deleteRegion(5)).rejects.toThrow("FK constraint");
+  });
+});
+
+describe("createRegion / updateRegion", () => {
+  const model = () => ({ create: vi.fn(), createMany: vi.fn(), deleteMany: vi.fn() });
+  const createTx = () => ({
+    region: { create: vi.fn().mockResolvedValue({ id: 5 }), update: vi.fn() },
+    regionShop: { updateMany: vi.fn() },
+    regionText: model(),
+    breedingCenter: model(),
+    breedingCenterSlot: model(),
+    admissionsBooth: model(),
+    adminBuilding: model(),
+    visitorCenter: model(),
+    transportStation: model(),
+    guestLounge: model(),
+  });
+  const data = {
+    identifier: "main-zoo",
+    releasedate: "2018-03-27",
+    regionTexts: [
+      { languageCode: "de", name: "Hauptzoo", description: "Der erste Zoo" },
+      { languageCode: "en", name: "Main Zoo" },
+      { languageCode: "fr", name: "" },
+    ],
+  };
+
+  test.each([
+    ["createRegion", () => createRegion(data)],
+    ["updateRegion", () => updateRegion(5, data)],
+  ])("%s speichert Namen samt der Pflichtspalte description", async (_name, save) => {
+    const tx = createTx();
+    vi.mocked(prisma.$transaction).mockImplementation(((run: any) => run(tx)) as any);
+
+    await save();
+
+    expect(tx.regionText.createMany).toHaveBeenCalledWith({
+      data: [
+        { regionid: 5, languageCode: "de", name: "Hauptzoo", description: "Der erste Zoo" },
+        { regionid: 5, languageCode: "en", name: "Main Zoo", description: "" },
+      ],
+    });
   });
 });

@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { translateAnimalText } from "@/service/TranslationService";
+import { translateFromEnglish } from "@/service/TranslationService";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { DeepLError, type DeepLErrorCode } from "@/utils/translate";
 
-const MAX_NAME_LENGTH = 255;
-const MAX_DESCRIPTION_LENGTH = 10_000;
+const MAX_TEXTS = 5;
+const MAX_TEXT_LENGTH = 10_000;
 
 const ERROR_STATUS: Record<DeepLErrorCode, number> = {
   not_configured: 500,
@@ -16,18 +16,16 @@ const ERROR_STATUS: Record<DeepLErrorCode, number> = {
   unavailable: 502,
 };
 
-function parseBody(body: unknown): { name: string; description: string } | null {
-  if (typeof body !== "object" || body === null) return null;
-  const { name, description = "" } = body as Record<string, unknown>;
-  if (typeof name !== "string" || typeof description !== "string") return null;
+function parseTexts(body: unknown): string[] | null {
+  const texts = (body as { texts?: unknown } | null)?.texts;
+  if (!Array.isArray(texts) || texts.length === 0 || texts.length > MAX_TEXTS) return null;
+  if (!texts.every((text) => typeof text === "string")) return null;
 
-  const input = { name: name.trim(), description: description.trim() };
-  if (!input.name || input.name.length > MAX_NAME_LENGTH) return null;
-  if (input.description.length > MAX_DESCRIPTION_LENGTH) return null;
-  return input;
+  const trimmed = texts.map((text) => text.trim());
+  return trimmed.every((text) => text && text.length <= MAX_TEXT_LENGTH) ? trimmed : null;
 }
 
-/** Translates an English animal text into the other languages without saving it. */
+/** Translates English texts into the other languages without saving them. */
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (isMayor(session)) {
@@ -37,13 +35,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 403 });
   }
 
-  const input = parseBody(await request.json().catch(() => null));
-  if (!input) {
+  const texts = parseTexts(await request.json().catch(() => null));
+  if (!texts) {
     return NextResponse.json({ error: "invalid_input" }, { status: 400 });
   }
 
   try {
-    const translations = await translateAnimalText(input.name, input.description);
+    const translations = await translateFromEnglish(texts);
     return NextResponse.json({ translations });
   } catch (error) {
     console.error("[API] Error during DeepL translation:", error);

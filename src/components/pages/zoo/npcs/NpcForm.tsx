@@ -15,6 +15,9 @@ import NpcTranslationSection from "@/components/ui/form/sections/NpcTranslationS
 import { createNpcOnClient, updateNpcOnClient } from "@/service/frontend/Npc";
 import { getNpcSourceOptions, normalizeNpcSource } from "@/utils/NpcUtil";
 
+/** The database columns for the name and description hold no more than this. */
+const MAX_TEXT_LENGTH = 191;
+
 interface Language {
   code: string;
   name: string;
@@ -69,6 +72,18 @@ export default function NpcForm({ npc, languages }: Props) {
     const popularityNum = parseInt(popularity, 10);
     if (isNaN(popularityNum)) {
       toast.warn(t("form.messages.requiredPopularity"));
+      return;
+    }
+    const tooLong = texts.filter(
+      (tx) => tx.name.length > MAX_TEXT_LENGTH || tx.description.length > MAX_TEXT_LENGTH,
+    );
+    if (tooLong.length > 0) {
+      toast.warn(
+        t("form.messages.textTooLong", {
+          max: MAX_TEXT_LENGTH,
+          languages: tooLong.map((tx) => tx.languageCode.toUpperCase()).join(", "),
+        }),
+      );
       return;
     }
 

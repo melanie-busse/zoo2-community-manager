@@ -33,7 +33,8 @@
       "editSuccess": "NPC erfolgreich gespeichert.",
       "deleteSuccess": "NPC erfolgreich gelöscht.",
       "deleteTitle": "NPC löschen?",
-      "confirmDelete": "Dieser NPC wird unwiderruflich gelöscht."
+      "confirmDelete": "Dieser NPC wird unwiderruflich gelöscht.",
+      "textTooLong": "Name und Beschreibung dürfen höchstens {max} Zeichen lang sein. Bitte kürzen: {languages}"
     }
   }
 }

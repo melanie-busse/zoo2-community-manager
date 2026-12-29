@@ -33,7 +33,8 @@
       "editSuccess": "NPC guardado correctamente.",
       "deleteSuccess": "NPC eliminado correctamente.",
       "deleteTitle": "¿Eliminar NPC?",
-      "confirmDelete": "Este NPC se eliminará permanentemente."
+      "confirmDelete": "Este NPC se eliminará permanentemente.",
+      "textTooLong": "El nombre y la descripción pueden tener como máximo {max} caracteres. Acorta el texto: {languages}"
     }
   }
 }

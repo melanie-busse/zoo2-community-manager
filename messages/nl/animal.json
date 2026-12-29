@@ -38,24 +38,6 @@
       "language": "Taal",
       "description": "Beschrijving",
       "descriptionPlaceholder": "Beschrijf het dier..."
-    },
-    "deepl": {
-      "button": "Vertalen uit het Engels (DeepL)",
-      "translating": "Bezig met vertalen…",
-      "missingEnglish": "Voer eerst een Engelse naam in om de andere talen te vertalen.",
-      "success": "Vertalingen ingevoegd. Controleer ze en sla daarna op.",
-      "confirmTitle": "Teksten overschrijven?",
-      "confirmText": "Deze talen bevatten al tekst die wordt overschreven: {languages}",
-      "confirmButton": "Overschrijven",
-      "errors": {
-        "invalid_input": "De Engelse tekst is ongeldig of te lang.",
-        "unauthorized": "Je mag deze functie niet gebruiken.",
-        "quota": "De DeepL-tekenlimiet is opgebruikt.",
-        "rate_limit": "Te veel verzoeken aan DeepL. Probeer het zo meteen opnieuw.",
-        "not_configured": "DeepL is niet goed ingesteld. Controleer de API-sleutel.",
-        "unavailable": "DeepL is momenteel niet bereikbaar. Probeer het later opnieuw.",
-        "network": "Geen verbinding met de server. Controleer je internetverbinding."
-      }
     }
   },
   "priceSection": {

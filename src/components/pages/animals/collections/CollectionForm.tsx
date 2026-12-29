@@ -9,9 +9,10 @@ import { toast } from "react-toastify";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 import SearchableSelect from "@/components/ui/form/SearchableSelect";
 import { createCollectionOnClient, updateCollectionOnClient } from "@/service/frontend/Collection";
-import { SUPPORTED_LANGUAGES, FLAG_MAP } from "@/constants/languages";
+import { SUPPORTED_LANGUAGES } from "@/constants/languages";
 import type { CollectionRequirementInput, RawCollection } from "@/types/collection";
 
 interface CollectionFormProps {
@@ -125,24 +126,6 @@ export default function CollectionForm({
   );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // --- Translations DynamicRowInput ---
-  const languageOptions = SUPPORTED_LANGUAGES.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: FLAG_MAP[l.code] || "fi-un",
-  }));
-  const usedCodes = texts.map((t) => t.languageCode);
-  const allLanguagesUsed = texts.length >= SUPPORTED_LANGUAGES.length;
-
-  const onAddText = () => {
-    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-    if (next) setTexts((prev) => [...prev, { languageCode: next.value, name: "" }]);
-  };
-  const onRemoveText = (id: number | string) =>
-    setTexts((prev) => prev.filter((t) => t.languageCode !== id));
-  const onChangeText = (id: number | string, key: string, value: string) =>
-    setTexts((prev) => prev.map((t) => (t.languageCode === id ? { ...t, [key]: value } : t)));
 
   // --- Requirements ---
   const animalOptions = allAnimals.map((a) => ({
@@ -275,31 +258,15 @@ export default function CollectionForm({
         </InfoAccordion>
 
         {/* Übersetzungen */}
-        <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-          <DynamicRowInput
-            rows={texts.map((tx) => ({ id: tx.languageCode, ...tx }))}
-            columns={[
-              {
-                key: "languageCode",
-                label: t("form.type"),
-                type: "select",
-                $flex: 0.5,
-                options: languageOptions,
-              },
-              {
-                key: "name",
-                label: t("form.create_title"),
-                type: "text",
-                $flex: 1,
-                placeholder: "Name",
-              },
-            ]}
-            onAdd={onAddText}
-            onRemove={onRemoveText}
-            onChange={onChangeText}
-            disabledAdd={allLanguagesUsed}
-          />
-        </InfoAccordion>
+        <TranslationSection
+          title={t("form.translations")}
+          languageLabel={t("form.type")}
+          fields={[{ key: "name", label: t("form.create_title"), placeholder: "Name" }]}
+          emptyText={{ name: "" }}
+          texts={texts}
+          setTexts={setTexts}
+          dbLanguages={SUPPORTED_LANGUAGES}
+        />
 
         {/* Anforderungen */}
         <InfoAccordion

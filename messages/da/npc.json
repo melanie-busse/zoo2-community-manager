@@ -33,7 +33,8 @@
       "editSuccess": "NPC gemt.",
       "deleteSuccess": "NPC slettet.",
       "deleteTitle": "Slet NPC?",
-      "confirmDelete": "Denne NPC slettes permanent."
+      "confirmDelete": "Denne NPC slettes permanent.",
+      "textTooLong": "Navn og beskrivelse må højst være på {max} tegn. Forkort venligst: {languages}"
     }
   }
 }

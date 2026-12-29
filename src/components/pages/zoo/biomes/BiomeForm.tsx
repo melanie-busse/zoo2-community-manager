@@ -7,7 +7,6 @@ import { toast } from "react-toastify";
 
 import styled from "styled-components";
 import { createBiomeOnClient, updateBiomeOnClient } from "@/service/frontend/Biome";
-import { FLAG_MAP } from "@/constants/languages";
 import InfoAccordion from "@/components/page-structure/Elements/InfoAccordion";
 import InputField from "@/components/ui/form/InputField";
 import Selectbox from "@/components/ui/form/Selectbox";
@@ -18,7 +17,7 @@ import Column from "@/components/ui/form/styling/Column";
 import SectionColumn from "@/components/ui/form/styling/SectionColumn";
 import FormGroup from "@/components/ui/form/styling/FormGroup";
 import FormRow from "@/components/ui/form/styling/FormRow";
-import DynamicRowInput from "@/components/ui/form/DynamicRowInput";
+import TranslationSection from "@/components/ui/form/sections/TranslationSection";
 import OriginTransfer from "@/components/ui/OriginTransfer/OriginTransfer";
 
 interface Language {
@@ -137,25 +136,6 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
     ...regions.map((r) => ({ value: String(r.id), label: r.regionTexts[0]?.name ?? r.identifier })),
   ];
 
-  const languageOptions = languages.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: FLAG_MAP[l.code] || "fi-un",
-  }));
-  const allLanguagesUsed = languageOptions.length > 0 && biomestext.length >= languageOptions.length;
-
-  const onAddText = () => {
-    const usedCodes = biomestext.map((bt) => bt.languageCode);
-    const next = languageOptions.find((opt) => !usedCodes.includes(opt.value));
-    if (next) {
-      setBiomestext((prev) => [...prev, { languageCode: next.value, biomeName: "", biomeDescription: "" }]);
-    }
-  };
-  const onRemoveText = (id: number | string) =>
-    setBiomestext((prev) => prev.filter((bt) => bt.languageCode !== id));
-  const onChangeText = (id: number | string, field: string, val: string) =>
-    setBiomestext((prev) => prev.map((bt) => (bt.languageCode === id ? { ...bt, [field]: val } : bt)));
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -266,21 +246,15 @@ export default function BiomeForm({ biome, languages, regions, allGames, allDeco
         </Column>
 
         <Column>
-          <InfoAccordion title={t("form.translations")} icon="/images/icons/info.png" defaultOpen>
-            <SectionColumn>
-              <DynamicRowInput
-                rows={biomestext.map((bt) => ({ id: bt.languageCode, languageCode: bt.languageCode, biomeName: bt.biomeName }))}
-                columns={[
-                  { key: "languageCode", label: t("form.language"), type: "select", $flex: 0.5, options: languageOptions },
-                  { key: "biomeName",    label: t("form.biome_name"), type: "text", $flex: 1, placeholder: t("form.biome_name") },
-                ]}
-                onAdd={onAddText}
-                onRemove={onRemoveText}
-                onChange={onChangeText}
-                disabledAdd={allLanguagesUsed}
-              />
-            </SectionColumn>
-          </InfoAccordion>
+          <TranslationSection
+            title={t("form.translations")}
+            languageLabel={t("form.language")}
+            fields={[{ key: "biomeName", label: t("form.biome_name") }]}
+            emptyText={{ biomeName: "", biomeDescription: "" }}
+            texts={biomestext}
+            setTexts={setBiomestext}
+            dbLanguages={languages}
+          />
         </Column>
 
         <Column>

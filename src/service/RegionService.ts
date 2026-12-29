@@ -104,6 +104,7 @@ export async function createRegion(data: any): Promise<{ id: number }> {
           regionid: region.id,
           languageCode: t.languageCode,
           name: t.name,
+          description: t.description ?? "",
         })),
       });
     }
@@ -207,6 +208,7 @@ export async function updateRegion(id: number, data: any): Promise<{ id: number 
           regionid: id,
           languageCode: t.languageCode,
           name: t.name,
+          description: t.description ?? "",
         })),
       });
     }

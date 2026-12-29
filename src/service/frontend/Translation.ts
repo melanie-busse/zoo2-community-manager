@@ -1,4 +1,4 @@
-import type { AnimalTextTranslation } from "@/service/TranslationService";
+import type { LanguageTranslation } from "@/service/TranslationService";
 
 const failWith = (code: string) => Object.assign(new Error(code), { code });
 
@@ -12,17 +12,16 @@ const KNOWN_CODES = [
   "not_configured",
 ];
 
-/** Translates the English animal text via DeepL. Errors carry a `code` for the message to show. */
-export async function translateAnimalTextOnClient(
-  name: string,
-  description: string,
-): Promise<AnimalTextTranslation[]> {
+/** Translates English texts via DeepL. Errors carry a `code` for the message to show. */
+export async function translateFromEnglishOnClient(
+  texts: string[],
+): Promise<LanguageTranslation[]> {
   let response: Response;
   try {
     response = await fetch("/api/translations/deepl", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, description }),
+      body: JSON.stringify({ texts }),
     });
   } catch {
     throw failWith("network");

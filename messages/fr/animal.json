@@ -38,24 +38,6 @@
       "language": "Langue",
       "description": "Description",
       "descriptionPlaceholder": "Décrivez l'animal..."
-    },
-    "deepl": {
-      "button": "Traduire depuis l’anglais (DeepL)",
-      "translating": "Traduction en cours…",
-      "missingEnglish": "Saisissez d’abord un nom anglais pour traduire les autres langues.",
-      "success": "Traductions ajoutées. Veuillez les vérifier, puis enregistrer.",
-      "confirmTitle": "Écraser les textes ?",
-      "confirmText": "Ces langues contiennent déjà du texte qui sera écrasé : {languages}",
-      "confirmButton": "Écraser",
-      "errors": {
-        "invalid_input": "Le texte anglais est invalide ou trop long.",
-        "unauthorized": "Vous n’êtes pas autorisé à utiliser cette fonction.",
-        "quota": "La limite de caractères DeepL est épuisée.",
-        "rate_limit": "Trop de requêtes envoyées à DeepL. Veuillez réessayer dans un instant.",
-        "not_configured": "DeepL n’est pas configuré correctement. Veuillez vérifier la clé API.",
-        "unavailable": "DeepL est actuellement indisponible. Veuillez réessayer plus tard.",
-        "network": "Aucune connexion au serveur. Veuillez vérifier votre connexion Internet."
-      }
     }
   },
   "priceSection": {

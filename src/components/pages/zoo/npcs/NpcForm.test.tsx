@@ -150,6 +150,21 @@ describe("NpcForm", () => {
     expect(mockPush).toHaveBeenCalledWith("/zoo/npcs");
   });
 
+  test("warnt bei zu langen Texten und speichert nicht", async () => {
+    mockUpdate.mockResolvedValue({ id: 9 });
+    renderForm(<NpcForm npc={mockNpc} languages={mockLanguages} />);
+    const description = screen.getByLabelText("desc-en");
+
+    fireEvent.change(description, { target: { value: "x".repeat(192) } });
+    fireEvent.submit(getSubmitButton().closest("form")!);
+    expect(toast.warn).toHaveBeenCalledWith("npc.form.messages.textTooLong");
+    expect(mockUpdate).not.toHaveBeenCalled();
+
+    fireEvent.change(description, { target: { value: "x".repeat(191) } });
+    fireEvent.submit(getSubmitButton().closest("form")!);
+    await waitFor(() => expect(mockUpdate).toHaveBeenCalled());
+  });
+
   test("bietet die Bezugsquellen übersetzt in einer Auswahlliste an", () => {
     renderForm(<NpcForm languages={mockLanguages} />);
     const select = screen.getByLabelText("npc.optainedFrom") as HTMLSelectElement;

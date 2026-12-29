@@ -33,7 +33,8 @@
       "editSuccess": "PNJ enregistré avec succès.",
       "deleteSuccess": "PNJ supprimé avec succès.",
       "deleteTitle": "Supprimer le PNJ ?",
-      "confirmDelete": "Ce PNJ sera définitivement supprimé."
+      "confirmDelete": "Ce PNJ sera définitivement supprimé.",
+      "textTooLong": "Le nom et la description ne doivent pas dépasser {max} caractères. Veuillez raccourcir : {languages}"
     }
   }
 }

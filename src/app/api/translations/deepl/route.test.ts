@@ -38,32 +38,27 @@ describe("POST /api/translations/deepl", () => {
     });
   });
 
-  test("translates name and description into the five other languages", async () => {
-    const response = await post({ name: " Lion ", description: "A big cat" });
+  test("translates all texts into the five other languages", async () => {
+    const response = await post({ texts: [" Lion ", "A big cat"] });
 
     expect(response.status).toBe(200);
     expect((await response.json()).translations).toEqual(
       ["de", "da", "fr", "nl", "es"].map((code) => ({
         languageCode: code,
-        name: `${code.toUpperCase()}:Lion`,
-        description: `${code.toUpperCase()}:A big cat`,
+        texts: [`${code.toUpperCase()}:Lion`, `${code.toUpperCase()}:A big cat`],
       })),
     );
     expect(JSON.parse(mockFetch.mock.calls[0][1].body).source_lang).toBe("EN");
   });
 
-  test("translates only the name if there is no description", async () => {
-    const { translations } = await (await post({ name: "Lion" })).json();
-    expect(translations[0]).toEqual({ languageCode: "de", name: "DE:Lion", description: "" });
-  });
-
   test.each([
-    ["missing name", { description: "A big cat" }],
-    ["blank name", { name: "   " }],
-    ["wrong type", { name: 5 }],
-    ["wrong description type", { name: "Lion", description: 5 }],
-    ["too long name", { name: "x".repeat(256) }],
-    ["too long description", { name: "Lion", description: "x".repeat(10_001) }],
+    ["missing texts", {}],
+    ["no list", { texts: "Lion" }],
+    ["empty list", { texts: [] }],
+    ["blank text", { texts: ["Lion", "   "] }],
+    ["wrong type", { texts: ["Lion", 5] }],
+    ["too long text", { texts: ["x".repeat(10_001)] }],
+    ["too many texts", { texts: Array(6).fill("Lion") }],
     ["invalid JSON", "{"],
     ["null", null],
   ])("rejects invalid input: %s", async (_label, body) => {
@@ -78,7 +73,7 @@ describe("POST /api/translations/deepl", () => {
     ["Mayor", 0, "MayorReadonly"],
   ])("does not call DeepL for the role %s", async (role, roleId, error) => {
     loginAs(role, roleId);
-    const response = await post({ name: "Lion" });
+    const response = await post({ texts: ["Lion"] });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error });
     expect(mockFetch).not.toHaveBeenCalled();
@@ -86,7 +81,7 @@ describe("POST /api/translations/deepl", () => {
 
   test("rejects requests without a session", async () => {
     vi.mocked(getServerSession).mockResolvedValue(null);
-    expect((await post({ name: "Lion" })).status).toBe(403);
+    expect((await post({ texts: ["Lion"] })).status).toBe(403);
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
@@ -97,14 +92,14 @@ describe("POST /api/translations/deepl", () => {
     [500, 502, "unavailable"],
   ])("maps DeepL status %i to %i (%s)", async (deeplStatus, status, error) => {
     mockFetch.mockResolvedValue({ ok: false, status: deeplStatus, text: async () => "error" });
-    const response = await post({ name: "Lion" });
+    const response = await post({ texts: ["Lion"] });
     expect(response.status).toBe(status);
     expect(await response.json()).toEqual({ error });
   });
 
   test("reports a network error to DeepL", async () => {
     mockFetch.mockRejectedValue(new Error("offline"));
-    const response = await post({ name: "Lion" });
+    const response = await post({ texts: ["Lion"] });
     expect(response.status).toBe(502);
     expect(await response.json()).toEqual({ error: "unavailable" });
   });
