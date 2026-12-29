@@ -3,7 +3,6 @@
 import React from "react";
 import styled from "styled-components";
 import NextImage from "next/image";
-import { Animal } from "@/types/animal";
 import { useAnimalStore } from "@/store/useAnimalStore";
 
 export default function ImageBadge() {

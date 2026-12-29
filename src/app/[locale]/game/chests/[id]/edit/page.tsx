@@ -38,7 +38,7 @@ export default async function EditChestBoostPage({ params }: EditChestBoostPageP
     <PageWrapper>
       <ContentWrapper>
         <PageHeader text={t("edit_title")} />
-        <ChestBoostForm animals={animals} initialData={boost} mode="edit" />
+        <ChestBoostForm animals={animals} initialData={boost} />
       </ContentWrapper>
     </PageWrapper>
   );

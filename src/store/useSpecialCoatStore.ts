@@ -67,7 +67,7 @@ interface SpecialCoatState {
   deleteSpecialCoat: (id: number, t: any, tCommon: any) => Promise<boolean>;
 }
 
-export const useSpecialCoatStore = create<SpecialCoatState>((set, get) => {
+export const useSpecialCoatStore = create<SpecialCoatState>((set) => {
   const runPipeline = (all: SpecialCoat[], state: any) => {
     const filtered = filterSpecialCoats(all, {
       searchTerm: state.searchTerm,

@@ -64,7 +64,7 @@ const runPipeline = (
   };
 };
 
-export const useChestBoostStore = create<ChestBoostState>((set, get) => ({
+export const useChestBoostStore = create<ChestBoostState>((set) => ({
   allBoosts: [],
   currentItems: [],
   filteredCount: 0,

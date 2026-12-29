@@ -7,7 +7,6 @@ import styled from "styled-components";
 import { Collection } from "@/types/collection";
 import CardContainer from "@/components/page-structure/Card/CardContainer";
 import CardHeaderRow from "@/components/page-structure/Card/CardHeaderRow";
-import CardDivider from "@/components/page-structure/Card/CardDevider";
 import PolaroidBadge from "@/components/ui/badges/PolaroidBadge";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import {

@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import React from "react";
 
-import { WikiBulletList } from "@/components/pages/wiki/_elements/WikiBulletList";
 import WikiContainer from "@/components/pages/wiki/_elements/WikiContainer";
 import WikiHeader from "@/components/pages/wiki/_elements/WikiHeader";
 import WikiCard from "@/components/pages/wiki/_elements/WikiCard";

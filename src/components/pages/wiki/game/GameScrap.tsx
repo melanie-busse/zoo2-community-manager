@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import WikiAccordeon from "@/components/pages/wiki/_elements/WikiAccordeon";
-import WikiIntroText from "@/components/pages/wiki/_elements/WikiIntroText";
 import React from "react";
 import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiAccordionContentWrapper";
 import WikiTitelParagraph from "@/components/pages/wiki/_elements/WikiTitelParagraph";

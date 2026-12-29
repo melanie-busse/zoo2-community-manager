@@ -7,11 +7,6 @@ import WikiAccordeon from "@/components/pages/wiki/_elements/WikiAccordeon";
 import { WikiTable } from "@/components/pages/wiki/_elements/WikiTable";
 import WikiTableWrapper from "@/components/pages/wiki/_elements/WikiTableWrapper";
 import WikiSubSectionTitle from "@/components/pages/wiki/_elements/WikiSubSectionTitle";
-import WikiContainer from "@/components/pages/wiki/_elements/WikiContainer";
-import WikiHeader from "@/components/pages/wiki/_elements/WikiHeader";
-import WikiCard from "@/components/pages/wiki/_elements/WikiCard";
-import ContestFundraiser from "@/components/pages/wiki/contest/ContestFundraisers";
-import ContestBonus from "@/components/pages/wiki/contest/ContestBonus";
 import FormattedNumber from "@/components/ui/Formatted/FormattedNumber";
 
 const STATUE_REWARDS: [string, number, number][] = [

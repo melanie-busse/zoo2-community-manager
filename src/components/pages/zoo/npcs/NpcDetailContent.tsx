@@ -12,7 +12,6 @@ import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 import { confirmDeleteDialog } from "@/utils/alerts";
 import { deleteNpcOnClient } from "@/service/frontend/Npc";
 import { translateNpcSource } from "@/utils/NpcUtil";
-import { FLAG_MAP, SUPPORTED_LANGUAGES } from "@/constants/languages";
 
 interface NpcText {
   id: number;
@@ -176,12 +175,6 @@ const NpcName = styled.h1`
   color: ${({ theme }) => theme.colors.grey[600]};
 `;
 
-const IdentifierLabel = styled.span`
-  font-size: 0.82rem;
-  color: ${({ theme }) => theme.colors.grey[100]};
-  font-family: monospace;
-`;
-
 const StatRow = styled.div`
   display: flex;
   gap: 16px;
@@ -211,59 +204,3 @@ const StatValue = styled.span`
   font-weight: 600;
 `;
 
-const TranslationsCard = styled.div`
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  box-sizing: border-box;
-`;
-
-const SectionTitle = styled.h2`
-  margin: 0 0 16px 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-`;
-
-const TranslationList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`;
-
-const TranslationItem = styled.div`
-  border: 1px solid #ebebeb;
-  border-radius: 8px;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-`;
-
-const LangHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-`;
-
-const LangCode = styled.span`
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.grey[100]};
-  min-width: 28px;
-`;
-
-const LangName = styled.span`
-  font-size: 0.95rem;
-  font-weight: 600;
-`;
-
-const DescriptionText = styled.p`
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: #444;
-  white-space: pre-line;
-  padding-left: 36px;
-`;

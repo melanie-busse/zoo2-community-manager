@@ -69,7 +69,6 @@ export async function upsertRegionInventory(
   field: RegionInventoryField,
   value: boolean | number | null,
 ): Promise<void> {
-  const boolFields = ["owned", "adminBuilding", "visitorCenter", "transportStation", "guestLounge", "desingBoutique", "clubHouse"];
   const intFields = ["breedingCenterSlots", "admissionsBoothLevel"];
 
   const parsedValue = intFields.includes(field)

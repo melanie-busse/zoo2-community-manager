@@ -1,11 +1,9 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 
-import WikiIntroText from "@/components/pages/wiki/_elements/WikiIntroText";
 import WikiAccordionContentWrapper from "@/components/pages/wiki/_elements/WikiAccordionContentWrapper";
 import WikiAccordeon from "@/components/pages/wiki/_elements/WikiAccordeon";
 import WikiSubSectionTitleParagraph from "@/components/pages/wiki/_elements/WikiSubSectionTitleParagraph";
-import WikiSubSectionTitle from "@/components/pages/wiki/_elements/WikiSubSectionTitle";
 
 export default function QuestTips() {
   const t = useTranslations("wiki_quests");

@@ -74,20 +74,6 @@ const CustomCheckbox = styled.input.attrs({ type: "checkbox" })`
 `;
 
 /* Alternativer visueller Badge-Indikator */
-const StatusBadge = styled.span<{ $active?: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  font-size: 0.8rem;
-  font-weight: bold;
-  background-color: ${(props) => (props.$active ? "#e8f5e9" : "#ffebee")};
-  color: ${(props) => (props.$active ? "#2e7d32" : "#c62828")};
-  border: 1px solid ${(props) => (props.$active ? "#a5d6a7" : "#ef9a9a")};
-`;
-
 const SectionGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;

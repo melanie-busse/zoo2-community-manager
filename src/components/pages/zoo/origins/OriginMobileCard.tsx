@@ -7,7 +7,6 @@ import { toast } from "react-toastify";
 import { useRouter } from "@/i18n/routing";
 import CardContainer from "@/components/page-structure/Card/CardContainer";
 import CardHeaderRow from "@/components/page-structure/Card/CardHeaderRow";
-import CardDivider from "@/components/page-structure/Card/CardDevider";
 import { Name } from "@/components/elements/Name/Name";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { hasMinimumRole } from "@/utils/roleUtils";

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import styled from "styled-components";
 import CurrencyBadge from "@/components/ui/badges/CurrencyBadge";
 import ItemWrapper from "@/components/page-structure/page/ItemWrapper";
 

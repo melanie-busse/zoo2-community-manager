@@ -411,7 +411,6 @@ describe("PUT /api/admin/import-animals", () => {
     vi.mocked(parseAnimalData).mockReturnValue(null);
 
     const response = await PUT(makeRequest({ pageTitle: "African Buffalo" }));
-    const data = await response.json();
 
     expect(response.status).toBe(500);
   });

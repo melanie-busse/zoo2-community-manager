@@ -53,7 +53,6 @@ export default function AnimalForm({ animal, languages, biomes, biomeGames, orig
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const editingAnimal = useAnimalStore((state) => state.editingAnimal);
   const setEditingAnimal = useAnimalStore((state) => state.setEditingAnimal);
   const saveAnimal = useAnimalStore((state) => state.saveAnimal);
   const clearEditingAnimal = useAnimalStore((state) => state.clearEditingAnimal);

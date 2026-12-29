@@ -128,7 +128,7 @@ describe("POST /api/chest-boosts", () => {
   });
 
   test("gibt 400 zurück wenn animalId fehlt", async () => {
-    const { animalId: _, ...bodyWithoutAnimal } = validBody;
+    const bodyWithoutAnimal = { ...validBody, animalId: undefined };
 
     const request = new Request("http://localhost:3000/api/chest-boosts", {
       method: "POST",
