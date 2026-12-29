@@ -9,30 +9,33 @@ import { createAnimal, updateAnimal } from "@/service/AnimalService";
 import { createSpecialCoat } from "@/service/SpecialCoatsService";
 import { translateText } from "@/utils/translate";
 import { getAllLanguages } from "@/service/LanguageService";
+import { getOriginIdsByIdentifiers, getOriginsOfAnimal } from "@/service/OriginService";
 import { parseBackendDate } from "@/utils/DateUtil";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
+import { mapIconsToOrigins, mergeOriginIds } from "@/utils/WikiOriginUtil";
 
 const delay = () => new Promise((r) => setTimeout(r, 400));
 
-async function resolveOriginIds(pageTitle: string): Promise<number[]> {
+/** Reads the origins of an animal from the icons on the wiki overview page. */
+async function resolveWikiOrigins(
+  pageTitle: string,
+): Promise<{ originIds: number[]; unknownIcons: string[] }> {
   try {
     const overviewPage = await fetchAnimalDetails("Animals");
-    const overviewWikitext = overviewPage?.wikitext?.["*"] || "";
-    if (!overviewWikitext) return [];
+    const icons = extractIconsFromOverview(overviewPage?.wikitext?.["*"] || "", pageTitle);
+    const { identifiers, unknownIcons } = mapIconsToOrigins(icons);
 
-    const wikiIcons = extractIconsFromOverview(overviewWikitext, pageTitle);
-    if (wikiIcons.length === 0) return [];
+    if (unknownIcons.length > 0) {
+      console.warn(`[Import] Unknown origin icons for '${pageTitle}': ${unknownIcons.join(", ")}`);
+    }
 
-    const dbOrigins = await prisma.origin.findMany({
-      where: { identifier: { in: wikiIcons } },
-      select: { id: true },
-    });
-    return dbOrigins.map((o) => o.id);
-  } catch {
-    console.error("Failed to load overview page. Continuing without origins.");
-    return [];
+    const originIds = identifiers.length > 0 ? await getOriginIdsByIdentifiers(identifiers) : [];
+    return { originIds, unknownIcons };
+  } catch (error) {
+    console.error("Failed to load origins from the overview page. Continuing without:", error);
+    return { originIds: [], unknownIcons: [] };
   }
 }
 
@@ -225,7 +228,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const originIds = await resolveOriginIds(pageTitle);
+    const { originIds, unknownIcons } = await resolveWikiOrigins(pageTitle);
     const parsedAnimal = parseAnimalData(wikiJson, originIds);
 
     if (!parsedAnimal) {
@@ -251,6 +254,7 @@ export async function POST(request: Request) {
       animal: newAnimal,
       coats: createdCoats,
       originIds,
+      unknownIcons,
     });
   } catch (error: any) {
     console.error("Import error:", error);
@@ -295,7 +299,12 @@ export async function PUT(request: Request) {
       );
     }
 
-    const originIds = await resolveOriginIds(pageTitle);
+    const { originIds: wikiOriginIds, unknownIcons } = await resolveWikiOrigins(pageTitle);
+    // updateAnimal replaces all origins, so the ones to keep have to be passed again
+    const originIds = mergeOriginIds(
+      wikiOriginIds,
+      await getOriginsOfAnimal(existingText.animalId),
+    );
     const parsedAnimal = parseAnimalData(wikiJson, originIds);
 
     if (!parsedAnimal) {
@@ -349,6 +358,7 @@ export async function PUT(request: Request) {
       animal: updatedAnimal,
       newCoats,
       originIds,
+      unknownIcons,
     });
   } catch (error: any) {
     console.error("Update error:", error);

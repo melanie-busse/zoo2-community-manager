@@ -166,35 +166,37 @@ function extractBaseTableValues(wikitext: string) {
     : { basePopularity: 0, baseSellingPrice: 0, baseReleaseXp: 0 };
 }
 
+/** Makes animal names comparable: ignores markup, case, hyphens, underscores and extra spaces. */
+function normalizeAnimalName(name: string): string {
+  return name
+    .replace(/<[^>]*>/g, "")
+    .replace(/[\s_-]+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
 /**
- * Finds the line for the given animal on the overview page and extracts all icons immediately following it.
+ * Finds the list entry for the given animal on the overview page and extracts all its icons.
+ * Handles alias links like [[Komodo dragon|Komodo Dragon]].
  * Returns e.g. ["Shop_Icon.png", "Epic_Icon_E.png"]
  */
 export function extractIconsFromOverview(overviewWikitext: string, animalName: string): string[] {
-  // Matches the full line containing [[AnimalName]] or [[DisplayName|AnimalName]].
-  // Also handles alias links like [[Komodo dragon|Komodo Dragon]] or [[Bat-eared Fox|Bat-Eared Fox]].
-  const escapedName = animalName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(
-    `^[^\\n]*\\[\\[(?:[^|\\]]+\\|)?${escapedName}(?:\\|[^\\]]+)?\\][^\\n]*$`,
-    "im",
+  const wantedName = normalizeAnimalName(animalName);
+
+  const line = overviewWikitext
+    .split("\n")
+    .filter((entry) => entry.trimStart().startsWith("*"))
+    .find((entry) =>
+      [...entry.matchAll(/\[\[(?!File:)([^\]]+)\]\]/gi)].some((link) =>
+        link[1].split("|").some((name) => normalizeAnimalName(name) === wantedName),
+      ),
+    );
+  if (!line) return [];
+
+  // Extracts all [[File:filename.png|...]] occurrences
+  return [...line.matchAll(/\[\[File:\s*([^|\]]+)/gi)].map((file) =>
+    file[1].trim().replace(/ /g, "_"),
   );
-  const lineMatch = overviewWikitext.match(regex);
-
-  const foundIcons: string[] = [];
-
-  if (lineMatch && lineMatch[0]) {
-    // Extracts all [[File:filename.png|...]] occurrences from the matched line
-    const fileRegex = /\[\[File:\s*([^|\]\n]+)/gi;
-    let fileMatch;
-
-    while ((fileMatch = fileRegex.exec(lineMatch[0])) !== null) {
-      // Replace spaces with underscores to match the DB entries exactly
-      const fileName = fileMatch[1].trim().replace(/ /g, "_");
-      foundIcons.push(fileName);
-    }
-  }
-
-  return foundIcons;
 }
 
 /**
