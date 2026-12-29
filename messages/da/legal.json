@@ -1,0 +1,182 @@
+{
+  "binding_note": "Dette er en oversættelse. I tvivlstilfælde gælder den tyske version.",
+  "more_information": "Yderligere oplysninger",
+  "updated": "Senest opdateret: december 2026",
+  "contact": {
+    "email": "E-mail",
+    "street_missing": "[Vej og husnummer er endnu ikke angivet]",
+    "city_missing": "[Postnummer og by er endnu ikke angivet]",
+    "email_missing": "[E-mailadresse er endnu ikke angivet]"
+  },
+  "imprint": {
+    "title": "Impressum",
+    "sections": [
+      {
+        "id": "provider",
+        "title": "Oplysninger i henhold til § 5 DDG (den tyske lov om digitale tjenester)"
+      },
+      {
+        "id": "project",
+        "title": "Ikke-kommercielt fanprojekt",
+        "paragraphs": [
+          "Zoo 2 Community Manager er et privat, ikke-kommercielt fanprojekt for fællesskabet omkring spillet „Zoo 2: Animal Park“. Det er gratis at bruge. Der sælges ingen varer eller tjenester, og der vises ingen reklamer."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Ophavsret og varemærker",
+        "paragraphs": [
+          "Alle billeder, ikoner, navne og grafikker fra „Zoo 2: Animal Park“ tilhører upjers GmbH.",
+          "Denne side har ingen officiel forbindelse til upjers GmbH. Den bliver hverken drevet, støttet eller kontrolleret af upjers.",
+          "Hvis du mener, at noget indhold krænker dine rettigheder, så send mig en e-mail. Jeg undersøger berettigede henvendelser omgående og fjerner det pågældende indhold."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Indhold og eksterne links",
+        "paragraphs": [
+          "Spildataene vedligeholdes omhyggeligt af fællesskabet. Jeg kan ikke garantere, at de er korrekte, fuldstændige eller aktuelle.",
+          "Udbyderne af eksterne sider, der linkes til, er ansvarlige for deres indhold. Hvis jeg bliver opmærksom på krænkelser, fjerner jeg omgående de pågældende links."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privatlivspolitik",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Dataansvarlig",
+        "paragraphs": [
+          "Den ovennævnte person er ansvarlig for behandlingen af personoplysninger på dette websted i henhold til databeskyttelsesforordningen (GDPR)."
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "2. Det vigtigste kort fortalt",
+        "items": [
+          "Du kan bruge de offentlige sider uden at logge ind og uden at oplyse dit navn.",
+          "Der oprettes kun en konto, hvis du frivilligt logger ind med Discord.",
+          "Der er ingen reklamer, ingen analysetjenester og ingen sporing.",
+          "Skrifttyperne ligger på webstedets egen server. Der oprettes ingen forbindelse til Google for at hente dem, når du åbner siden.",
+          "Der sker ingen automatiserede afgørelser og ingen profilering."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "3. Hosting og serverlogfiler",
+        "paragraphs": [
+          "Dette websted kører på en virtuel server (vServer) hos STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Tyskland. STRATO behandler data på mine vegne (art. 28 GDPR).",
+          "Når du åbner webstedet, behandles teknisk nødvendige forbindelsesdata. De kan blive gemt i serverlogfiler:"
+        ],
+        "items": [
+          "IP-adresse",
+          "dato og klokkeslæt for adgangen",
+          "den åbnede adresse, statuskode og overført datamængde",
+          "tidligere besøgt side (referrer), browser og styresystem",
+          "Formål: levering af webstedet, fejlfinding og beskyttelse mod angreb",
+          "Retsgrundlag: art. 6, stk. 1, litra f, GDPR (legitim interesse i sikker og stabil drift)",
+          "Opbevaringsperiode: kun så længe det er nødvendigt til disse formål"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies og lokal lagring",
+        "paragraphs": [
+          "Der bruges kun cookies og lagrede oplysninger, som er nødvendige for webstedets funktioner. Det kræver ikke samtykke (§ 25, stk. 2, nr. 2, i den tyske lov TDDDG). Ved krypteret forbindelse har login-cookies desuden præfikset „__Secure-“ eller „__Host-“."
+        ],
+        "items": [
+          "next-auth.csrf-token og next-auth.callback-url: beskytter login mod misbrug og husker målsiden. De sættes allerede, når du åbner webstedet, og slettes, når du lukker browseren.",
+          "next-auth.session-token: holder dig logget ind og indeholder i krypteret form dit bruger-id, dit navn, din e-mailadresse og adressen på dit profilbillede. Den sættes først, når du logger ind, gælder i 30 dage fra seneste brug og slettes, når du logger ud.",
+          "next-auth.state: sikrer viderestillingen til Discord og gælder højst 15 minutter.",
+          "NEXT_LOCALE: husker dit sprogvalg, hvis det afviger fra browserens sprog. Den slettes, når du lukker browseren.",
+          "Lokal lagring (localStorage): „nextauth.message“ synkroniserer loginstatus mellem åbne faner. I administrationsområdet gemmes desuden status for wiki-importen. Disse oplysninger bliver liggende, indtil du sletter dem i browseren."
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "5. Login med Discord",
+        "paragraphs": [
+          "Når du logger ind, viderestilles du til Discord. Udbyderen i Det Europæiske Økonomiske Samarbejdsområde er Discord Netherlands B.V., Schiphol Boulevard 195, 1118 BG Schiphol, Nederlandene. Jeg modtager ikke din Discord-adgangskode. Når du har givet tilladelse, sender Discord dit Discord-id, dit viste navn, din e-mailadresse og dit profilbillede.",
+          "Når du er logget ind, henter din browser dit profilbillede direkte fra en Discord-server (cdn.discordapp.com). Discord modtager i den forbindelse blandt andet din IP-adresse.",
+          "Discord kan også behandle data i USA. Discords privatlivspolitik gælder for Discords behandling.",
+          "Retsgrundlaget er art. 6, stk. 1, litra b, GDPR (levering af din konto). Det er frivilligt at logge ind. Uden login har du ikke adgang til funktionerne for medlemmer."
+        ]
+      },
+      {
+        "id": "database",
+        "title": "6. Gemte brugerdata",
+        "paragraphs": [
+          "Når du logger ind, gemmes følgende data i en MariaDB-database på den ovennævnte server:"
+        ],
+        "items": [
+          "Kontodata: Discord-id, vist navn, e-mailadresse, adressen på profilbilledet, tidspunktet for første login og din rolle",
+          "dit spillernavn hos upjers, hvis det er angivet",
+          "beholdningsdata, som du selv indtaster, for eksempel dyr, farvevarianter, statuer, anlæg, regioner og samlealbum",
+          "bidrag til klubkonkurrencer: dyr, niveau, antal og tidspunkt",
+          "Formål: administration af din konto, din beholdning og klubkonkurrencerne",
+          "Retsgrundlag: art. 6, stk. 1, litra b, GDPR og art. 6, stk. 1, litra f, GDPR (legitim interesse i at planlægge konkurrencerne sammen i klubben)"
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "7. Hvem kan se dine data",
+        "paragraphs": [
+          "Dit viste navn, dit spillernavn og dine konkurrencebidrag er synlige for andre klubmedlemmer. Via demoadgangen „Borgmester“ er kun konkurrencebidragene synlige. Navnene erstattes der med neutrale betegnelser som „Medlem 1“. Din e-mailadresse vises ikke til andre brugere.",
+          "Jeg sælger ingen data og videregiver dem kun til de tjenester, der er nævnt i denne erklæring, eller hvis jeg er forpligtet til det ved lov."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "8. Opbevaring og sletning",
+        "paragraphs": [
+          "Dine kontodata, beholdningsdata og konkurrencebidrag gemmes, så længe din konto findes. Du kan til enhver tid bede om sletning via e-mail. Dataene slettes derefter, medmindre loven kræver, at de opbevares."
+        ]
+      },
+      {
+        "id": "deepl",
+        "title": "9. Oversættelser med DeepL",
+        "paragraphs": [
+          "Til oversættelse af spiltekster, for eksempel dyrenavne og beskrivelser, bruges grænsefladen fra DeepL SE, Maarweg 165, 50825 Köln, Tyskland. Kun autoriserede personer i klubledelsen kan starte en oversættelse.",
+          "Serveren sender udelukkende den indtastede spiltekst til DeepL. Din IP-adresse, dine kontodata og dine beholdningsdata overføres ikke."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "10. Kontakt via e-mail",
+        "paragraphs": [
+          "Hvis du sender mig en e-mail, behandler jeg dine oplysninger for at besvare din henvendelse. Retsgrundlaget er art. 6, stk. 1, litra f, GDPR, og ved henvendelser om din konto art. 6, stk. 1, litra b, GDPR. Beskederne slettes, så snart de ikke længere er nødvendige."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "11. Dine rettigheder",
+        "paragraphs": [
+          "Du har følgende rettigheder i henhold til GDPR. En e-mail til ovenstående adresse er nok til at gøre brug af dem."
+        ],
+        "items": [
+          "indsigt i dine gemte data (art. 15)",
+          "berigtigelse af forkerte data (art. 16)",
+          "sletning af dine data (art. 17)",
+          "begrænsning af behandlingen (art. 18)",
+          "dataportabilitet (art. 20)",
+          "klage til en databeskyttelsesmyndighed, for eksempel der, hvor du bor (art. 77)"
+        ]
+      },
+      {
+        "id": "objection",
+        "title": "12. Ret til indsigelse (art. 21 GDPR)",
+        "paragraphs": [
+          "Når data behandles på grundlag af legitime interesser (art. 6, stk. 1, litra f, GDPR), kan du til enhver tid gøre indsigelse af grunde, der vedrører din særlige situation."
+        ]
+      },
+      {
+        "id": "images",
+        "title": "13. Spilbilleder og rettigheder",
+        "paragraphs": [
+          "Alle billeder, ikoner, navne og grafikker fra „Zoo 2: Animal Park“ tilhører upjers GmbH. Denne side har ingen officiel forbindelse til upjers. Spilbillederne hentes fra webstedets egen server. Der overføres ingen data til upjers i den forbindelse."
+        ]
+      }
+    ]
+  }
+}

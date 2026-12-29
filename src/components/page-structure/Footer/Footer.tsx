@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 
+import { Link } from "@/i18n/routing";
 import * as Styles from "./Footer.styles";
 
 export default function Footer() {
@@ -12,7 +12,8 @@ export default function Footer() {
     <Styles.StyledFooter>
       <Styles.FooterContent>
         <p>
-          © 2026 - Melanie Busse | <Link href="/imprint">{t("footer.imprint")}</Link>
+          © 2026 - Melanie Busse | <Link href="/impressum">{t("footer.imprint")}</Link> |{" "}
+          <Link href="/datenschutz">{t("footer.privacy")}</Link>
         </p>
       </Styles.FooterContent>
     </Styles.StyledFooter>

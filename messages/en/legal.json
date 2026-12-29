@@ -1,0 +1,182 @@
+{
+  "binding_note": "This is a translation. In case of doubt, the German version prevails.",
+  "more_information": "Further information",
+  "updated": "Last updated: December 2026",
+  "contact": {
+    "email": "Email",
+    "street_missing": "[Street and house number not provided yet]",
+    "city_missing": "[Postcode and city not provided yet]",
+    "email_missing": "[Email address not provided yet]"
+  },
+  "imprint": {
+    "title": "Imprint",
+    "sections": [
+      {
+        "id": "provider",
+        "title": "Information according to § 5 DDG (German Digital Services Act)"
+      },
+      {
+        "id": "project",
+        "title": "Non-commercial fan project",
+        "paragraphs": [
+          "The Zoo 2 Community Manager is a private, non-commercial fan project for the community of the game “Zoo 2: Animal Park”. It is free to use. No goods or services are sold and no advertising is shown."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Copyright and trademarks",
+        "paragraphs": [
+          "All images, icons, names and graphics from “Zoo 2: Animal Park” are the property of upjers GmbH.",
+          "This site is not officially affiliated with upjers GmbH. It is neither operated nor endorsed or reviewed by upjers.",
+          "If you believe that any content infringes your rights, please send me an email. I will review justified notices promptly and remove the content concerned."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Content and external links",
+        "paragraphs": [
+          "The game data is maintained with care by the community. I cannot guarantee that it is correct, complete or up to date.",
+          "The operators of linked external sites are responsible for their content. If I become aware of any infringements, I will remove the links concerned promptly."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Controller",
+        "paragraphs": [
+          "The person named above is responsible for the processing of personal data on this website within the meaning of the General Data Protection Regulation (GDPR)."
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "2. The key points",
+        "items": [
+          "You can use the public pages without logging in and without giving your name.",
+          "An account is only created if you choose to log in with Discord.",
+          "There is no advertising, no analytics service and no tracking.",
+          "The fonts are stored on this site's own server. No connection to Google is made for them when you open the site.",
+          "There is no automated decision-making and no profiling."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "3. Hosting and server logs",
+        "paragraphs": [
+          "This website runs on a virtual server (vServer) of STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany. STRATO processes data on my behalf (Art. 28 GDPR).",
+          "When you open the website, technically necessary connection data is processed. It may be stored in server logs:"
+        ],
+        "items": [
+          "IP address",
+          "date and time of access",
+          "requested address, status code and amount of data transferred",
+          "previously visited page (referrer), browser and operating system",
+          "Purpose: delivering the website, troubleshooting and defending against attacks",
+          "Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation)",
+          "Storage period: only as long as necessary for these purposes"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies and local storage",
+        "paragraphs": [
+          "Only cookies and storage entries that are required for the functions of the website are used. No consent is needed for these (§ 25(2) no. 2 TDDDG, the German law on privacy in digital services). On encrypted connections, the login cookies also carry the prefix “__Secure-” or “__Host-”."
+        ],
+        "items": [
+          "next-auth.csrf-token and next-auth.callback-url: protect the login against misuse and remember the target page. They are set as soon as you open the website and deleted when you close the browser.",
+          "next-auth.session-token: keeps you logged in and contains your user ID, name, email address and the address of your profile picture in encrypted form. It is only set when you log in, is valid for 30 days from your last use and is deleted when you log out.",
+          "next-auth.state: secures the redirect to Discord and is valid for no more than 15 minutes.",
+          "NEXT_LOCALE: remembers your language if it differs from the language of your browser. It is deleted when you close the browser.",
+          "Local storage (localStorage): “nextauth.message” synchronises the login status between open tabs. In the admin area, the progress of the wiki import is also stored. These entries remain until you delete them in your browser."
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "5. Logging in with Discord",
+        "paragraphs": [
+          "To log in, you are redirected to Discord. The provider in the European Economic Area is Discord Netherlands B.V., Schiphol Boulevard 195, 1118 BG Schiphol, Netherlands. I do not receive your Discord password. After you agree, Discord transmits your Discord ID, display name, email address and profile picture.",
+          "When you are logged in, your browser loads your profile picture directly from a Discord server (cdn.discordapp.com). Discord then receives your IP address, among other data.",
+          "Discord may also process data in the USA. Discord's privacy policy applies to the processing by Discord.",
+          "The legal basis is Art. 6(1)(b) GDPR (providing your account). Logging in is voluntary. Without it, the features for members are not available to you."
+        ]
+      },
+      {
+        "id": "database",
+        "title": "6. Stored user data",
+        "paragraphs": [
+          "When you log in, the following data is stored in a MariaDB database on the server named above:"
+        ],
+        "items": [
+          "Account data: Discord ID, display name, email address, address of the profile picture, time of the first login and your role",
+          "your upjers player name, if it has been entered",
+          "inventory data that you enter yourself, for example animals, special coats, statues, enclosures, regions and collections",
+          "contributions to club contests: animal, level, number and time",
+          "Purpose: managing your account, your inventory and the club contests",
+          "Legal basis: Art. 6(1)(b) GDPR and Art. 6(1)(f) GDPR (legitimate interest in planning the contests together as a club)"
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "7. Who can see your data",
+        "paragraphs": [
+          "Your display name, player name and contest contributions are visible to other club members. The “Mayor” demo access only shows the contest contributions. Names are replaced there with neutral labels such as “Member 1”. Your email address is not shown to other users.",
+          "I do not sell any data and only pass it on to the services named in this policy or if I am legally obliged to do so."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "8. Storage period and deletion",
+        "paragraphs": [
+          "Your account data, inventory data and contest contributions remain stored as long as your account exists. You can request deletion by email at any time. The data will then be deleted unless there is a legal obligation to keep it."
+        ]
+      },
+      {
+        "id": "deepl",
+        "title": "9. Translations with DeepL",
+        "paragraphs": [
+          "The interface of DeepL SE, Maarweg 165, 50825 Cologne, Germany, is used to translate game texts such as animal names and descriptions. Only authorised members of the club management can start a translation.",
+          "The server sends only the entered game text to DeepL. Your IP address, account data and inventory data are not transmitted."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "10. Contact by email",
+        "paragraphs": [
+          "If you send me an email, I process your details in order to answer your request. The legal basis is Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR for requests about your account. The messages are deleted as soon as they are no longer needed."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "11. Your rights",
+        "paragraphs": [
+          "You have the following rights under the GDPR. An email to the address above is enough to exercise them."
+        ],
+        "items": [
+          "access to your stored data (Art. 15)",
+          "rectification of incorrect data (Art. 16)",
+          "erasure of your data (Art. 17)",
+          "restriction of processing (Art. 18)",
+          "data portability (Art. 20)",
+          "complaint to a data protection supervisory authority, for example where you live (Art. 77)"
+        ]
+      },
+      {
+        "id": "objection",
+        "title": "12. Right to object (Art. 21 GDPR)",
+        "paragraphs": [
+          "Where data is processed on the basis of legitimate interests (Art. 6(1)(f) GDPR), you can object at any time on grounds relating to your particular situation."
+        ]
+      },
+      {
+        "id": "images",
+        "title": "13. Game images and rights",
+        "paragraphs": [
+          "All images, icons, names and graphics from “Zoo 2: Animal Park” are the property of upjers GmbH. This site is not officially affiliated with upjers. The game images are loaded from this site's own server. No data is transmitted to upjers in the process."
+        ]
+      }
+    ]
+  }
+}

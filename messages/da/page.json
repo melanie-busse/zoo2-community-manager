@@ -22,6 +22,7 @@
     }
   },
   "footer": {
-    "imprint": "Impressum"
+    "imprint": "Impressum",
+    "privacy": "Privatlivspolitik"
   }
 }

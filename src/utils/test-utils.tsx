@@ -157,7 +157,7 @@ const messages = {
   },
   page: {
     home: { stats: { animals: "Tiere", specialCoat: "Farbvarianten", biomes: "Gehege", regions: "Zooregionen" }, cards: { lexicon: { title: "Tier-Lexikon", text: "..." }, specialCoat: { title: "Farbvarianten", text: "..." }, club: { title: "Klub", text: "..." } } },
-    footer: { imprint: "Impressum" },
+    footer: { imprint: "Impressum", privacy: "Datenschutz" },
   },
 };
 
