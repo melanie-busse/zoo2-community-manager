@@ -1,0 +1,183 @@
+{
+  "binding_note": "Dit is een vertaling. Bij twijfel is de Duitse versie doorslaggevend.",
+  "more_information": "Meer informatie",
+  "updated": "Laatst bijgewerkt: december 2026",
+  "contact": {
+    "country": "Duitsland",
+    "email": "E-mail",
+    "street_missing": "[Straat en huisnummer nog niet ingevuld]",
+    "city_missing": "[Postcode en plaats nog niet ingevuld]",
+    "email_missing": "[E-mailadres nog niet ingevuld]"
+  },
+  "imprint": {
+    "title": "Impressum",
+    "sections": [
+      {
+        "id": "provider",
+        "title": "Gegevens volgens § 5 DDG (Duitse wet inzake digitale diensten)"
+      },
+      {
+        "id": "project",
+        "title": "Niet-commercieel fanproject",
+        "paragraphs": [
+          "De Zoo 2 Community Manager is een particulier, niet-commercieel fanproject voor de community van het spel “Zoo 2: Animal Park”. Het gebruik is gratis. Er worden geen goederen of diensten verkocht en er wordt geen reclame getoond."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Auteursrecht en merken",
+        "paragraphs": [
+          "Alle afbeeldingen, iconen, namen en graphics uit “Zoo 2: Animal Park” zijn eigendom van upjers GmbH.",
+          "Deze site heeft geen officiële band met upjers GmbH. De site wordt door upjers niet beheerd, ondersteund of gecontroleerd.",
+          "Ben je van mening dat bepaalde inhoud je rechten schendt, stuur me dan een e-mail. Ik onderzoek terechte meldingen direct en verwijder de betreffende inhoud."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Inhoud en externe links",
+        "paragraphs": [
+          "De spelgegevens worden zorgvuldig bijgehouden door de community. Ik kan niet garanderen dat ze juist, volledig en actueel zijn.",
+          "De beheerders van gelinkte externe sites zijn verantwoordelijk voor de inhoud daarvan. Als ik op de hoogte raak van inbreuken, verwijder ik de betreffende links direct."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacyverklaring",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Verwerkingsverantwoordelijke",
+        "paragraphs": [
+          "De hierboven genoemde persoon is verantwoordelijk voor de verwerking van persoonsgegevens op deze website in de zin van de Algemene verordening gegevensbescherming (AVG)."
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "2. Het belangrijkste in het kort",
+        "items": [
+          "Je kunt de openbare pagina's gebruiken zonder in te loggen en zonder je naam op te geven.",
+          "Er wordt alleen een account aangemaakt als je vrijwillig inlogt met Discord.",
+          "Er is geen reclame, geen analysedienst en geen tracking.",
+          "De lettertypen staan op de eigen server. Bij het openen van de site wordt daarvoor geen verbinding met Google gemaakt.",
+          "Er vindt geen geautomatiseerde besluitvorming en geen profilering plaats."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "3. Hosting en serverlogs",
+        "paragraphs": [
+          "Deze website draait op een virtuele server (vServer) van STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlijn, Duitsland. STRATO verwerkt daarbij gegevens in mijn opdracht (art. 28 AVG).",
+          "Bij het openen van de website worden technisch noodzakelijke verbindingsgegevens verwerkt. Ze kunnen in serverlogs worden opgeslagen:"
+        ],
+        "items": [
+          "IP-adres",
+          "datum en tijd van het bezoek",
+          "opgevraagd adres, statuscode en hoeveelheid verzonden gegevens",
+          "eerder bezochte pagina (referrer), browser en besturingssysteem",
+          "Doel: levering van de website, opsporen van fouten en afweren van aanvallen",
+          "Rechtsgrond: art. 6 lid 1 onder f AVG (gerechtvaardigd belang bij een veilige en stabiele werking)",
+          "Bewaartermijn: alleen zolang dit voor deze doelen nodig is"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies en lokale opslag",
+        "paragraphs": [
+          "Er worden alleen cookies en opgeslagen gegevens gebruikt die nodig zijn voor de functies van de website. Daarvoor is geen toestemming nodig (§ 25 lid 2 nr. 2 van de Duitse wet TDDDG). Bij een versleutelde verbinding hebben de inlogcookies ook het voorvoegsel “__Secure-” of “__Host-”."
+        ],
+        "items": [
+          "next-auth.csrf-token en next-auth.callback-url: beschermen het inloggen tegen misbruik en onthouden de doelpagina. Ze worden al bij het openen van de website geplaatst en verwijderd wanneer je de browser sluit.",
+          "next-auth.session-token: houdt je ingelogd en bevat in versleutelde vorm je gebruikers-ID, je naam, je e-mailadres en het adres van je profielfoto. Deze cookie wordt pas bij het inloggen geplaatst, is 30 dagen geldig vanaf het laatste gebruik en wordt bij het uitloggen verwijderd.",
+          "next-auth.state: beveiligt de doorverwijzing naar Discord en is hoogstens 15 minuten geldig.",
+          "NEXT_LOCALE: onthoudt je taalkeuze als die afwijkt van de taal van je browser. Deze cookie wordt verwijderd wanneer je de browser sluit.",
+          "Lokale opslag (localStorage): “nextauth.message” stemt de inlogstatus af tussen geopende tabbladen. In het beheergedeelte wordt ook de voortgang van de wiki-import opgeslagen. Deze gegevens blijven staan totdat je ze in je browser verwijdert."
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "5. Inloggen met Discord",
+        "paragraphs": [
+          "Om in te loggen word je doorgestuurd naar Discord. De aanbieder in de Europese Economische Ruimte is Discord Netherlands B.V., Schiphol Boulevard 195, 1118 BG Schiphol, Nederland. Ik ontvang je Discord-wachtwoord niet. Na je toestemming stuurt Discord je Discord-ID, je weergavenaam, je e-mailadres en je profielfoto door.",
+          "Als je ingelogd bent, laadt je browser je profielfoto rechtstreeks van een server van Discord (cdn.discordapp.com). Discord ontvangt daarbij onder andere je IP-adres.",
+          "Discord kan gegevens ook in de VS verwerken. Op de verwerking door Discord is het privacybeleid van Discord van toepassing.",
+          "De rechtsgrond is art. 6 lid 1 onder b AVG (beschikbaar stellen van je account). Inloggen is vrijwillig. Zonder in te loggen kun je de functies voor leden niet gebruiken."
+        ]
+      },
+      {
+        "id": "database",
+        "title": "6. Opgeslagen gebruikersgegevens",
+        "paragraphs": [
+          "Als je inlogt, worden de volgende gegevens opgeslagen in een MariaDB-database op de hierboven genoemde server:"
+        ],
+        "items": [
+          "Accountgegevens: Discord-ID, weergavenaam, e-mailadres, adres van de profielfoto, tijdstip van de eerste keer inloggen en je rol",
+          "je spelersnaam bij upjers, als die is ingevuld",
+          "inventarisgegevens die je zelf invoert, bijvoorbeeld dieren, kleurvarianten, standbeelden, verblijven, regio's en verzamelalbums",
+          "bijdragen aan clubwedstrijden: dier, level, aantal en tijdstip",
+          "Doel: beheer van je account, je inventaris en de clubwedstrijden",
+          "Rechtsgrond: art. 6 lid 1 onder b AVG en art. 6 lid 1 onder f AVG (gerechtvaardigd belang bij het gezamenlijk plannen van de wedstrijden in de club)"
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "7. Wie je gegevens kan zien",
+        "paragraphs": [
+          "Je weergavenaam, je spelersnaam en je wedstrijdbijdragen zijn zichtbaar voor andere clubleden. Via de demotoegang “Burgemeester” zijn alleen de wedstrijdbijdragen zichtbaar. De namen worden daar vervangen door neutrale aanduidingen zoals “Lid 1”. Je e-mailadres wordt niet aan andere gebruikers getoond.",
+          "Ik verkoop geen gegevens en geef ze alleen door aan de diensten die in deze verklaring worden genoemd, of als ik daartoe wettelijk verplicht ben."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "8. Bewaartermijn en verwijdering",
+        "paragraphs": [
+          "Je accountgegevens, inventarisgegevens en wedstrijdbijdragen blijven opgeslagen zolang je account bestaat. Je kunt op elk moment per e-mail om verwijdering vragen. De gegevens worden dan verwijderd, tenzij er een wettelijke bewaarplicht geldt."
+        ]
+      },
+      {
+        "id": "deepl",
+        "title": "9. Vertalingen met DeepL",
+        "paragraphs": [
+          "Voor het vertalen van spelteksten, bijvoorbeeld dierennamen en beschrijvingen, wordt de interface van DeepL SE, Maarweg 165, 50825 Keulen, Duitsland, gebruikt. Alleen bevoegde personen van de clubleiding kunnen een vertaling starten.",
+          "De server stuurt daarbij uitsluitend de ingevoerde speltekst naar DeepL. Je IP-adres, je accountgegevens en je inventarisgegevens worden niet doorgestuurd."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "10. Contact per e-mail",
+        "paragraphs": [
+          "Als je me een e-mail stuurt, verwerk ik je gegevens om je vraag te beantwoorden. De rechtsgrond is art. 6 lid 1 onder f AVG, en bij vragen over je account art. 6 lid 1 onder b AVG. De berichten worden verwijderd zodra ze niet meer nodig zijn."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "11. Je rechten",
+        "paragraphs": [
+          "Je hebt volgens de AVG de volgende rechten. Een e-mail naar het bovenstaande adres is voldoende om ze uit te oefenen."
+        ],
+        "items": [
+          "inzage in je opgeslagen gegevens (art. 15)",
+          "rectificatie van onjuiste gegevens (art. 16)",
+          "wissing van je gegevens (art. 17)",
+          "beperking van de verwerking (art. 18)",
+          "overdraagbaarheid van gegevens (art. 20)",
+          "een klacht indienen bij een toezichthouder voor gegevensbescherming, bijvoorbeeld in je woonplaats (art. 77)"
+        ]
+      },
+      {
+        "id": "objection",
+        "title": "12. Recht van bezwaar (art. 21 AVG)",
+        "paragraphs": [
+          "Voor zover gegevens worden verwerkt op basis van gerechtvaardigde belangen (art. 6 lid 1 onder f AVG), kun je op elk moment bezwaar maken om redenen die verband houden met je specifieke situatie."
+        ]
+      },
+      {
+        "id": "images",
+        "title": "13. Spelafbeeldingen en rechten",
+        "paragraphs": [
+          "Alle afbeeldingen, iconen, namen en graphics uit “Zoo 2: Animal Park” zijn eigendom van upjers GmbH. Deze site heeft geen officiële band met upjers. De spelafbeeldingen worden van de eigen server geladen. Daarbij worden geen gegevens naar upjers gestuurd."
+        ]
+      }
+    ]
+  }
+}

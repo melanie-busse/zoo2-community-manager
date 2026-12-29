@@ -37,6 +37,7 @@ const namespaces = [
   "chestBoosts",
   "animals_bonus",
   "npc",
+  "legal",
 ] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {

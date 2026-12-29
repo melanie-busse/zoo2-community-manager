@@ -1,0 +1,183 @@
+{
+  "binding_note": "Ceci est une traduction. En cas de doute, la version allemande fait foi.",
+  "more_information": "Plus d'informations",
+  "updated": "Dernière mise à jour : décembre 2026",
+  "contact": {
+    "country": "Allemagne",
+    "email": "E-mail",
+    "street_missing": "[Rue et numéro pas encore renseignés]",
+    "city_missing": "[Code postal et ville pas encore renseignés]",
+    "email_missing": "[Adresse e-mail pas encore renseignée]"
+  },
+  "imprint": {
+    "title": "Mentions légales",
+    "sections": [
+      {
+        "id": "provider",
+        "title": "Informations selon le § 5 DDG (loi allemande sur les services numériques)"
+      },
+      {
+        "id": "project",
+        "title": "Projet de fans non commercial",
+        "paragraphs": [
+          "Zoo 2 Community Manager est un projet de fans privé et non commercial destiné à la communauté du jeu « Zoo 2: Animal Park ». Son utilisation est gratuite. Aucun produit ni service n'est vendu et aucune publicité n'est affichée."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Droits d'auteur et marques",
+        "paragraphs": [
+          "Toutes les images, les icônes, les noms et les graphismes de « Zoo 2: Animal Park » sont la propriété d'upjers GmbH.",
+          "Ce site n'a aucun lien officiel avec upjers GmbH. Il n'est ni exploité, ni soutenu, ni vérifié par upjers.",
+          "Si vous pensez qu'un contenu porte atteinte à vos droits, envoyez-moi un e-mail. J'examinerai rapidement les signalements justifiés et retirerai les contenus concernés."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Contenus et liens externes",
+        "paragraphs": [
+          "Les données du jeu sont tenues à jour avec soin par la communauté. Je ne peux pas garantir qu'elles soient exactes, complètes ou actuelles.",
+          "Les exploitants des sites externes liés sont responsables de leurs contenus. Si j'ai connaissance d'une infraction, je retirerai rapidement les liens concernés."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Responsable du traitement",
+        "paragraphs": [
+          "La personne indiquée ci-dessus est responsable du traitement des données personnelles sur ce site au sens du Règlement général sur la protection des données (RGPD)."
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "2. L'essentiel en bref",
+        "items": [
+          "Vous pouvez utiliser les pages publiques sans vous connecter et sans indiquer votre nom.",
+          "Un compte n'est créé que si vous choisissez de vous connecter avec Discord.",
+          "Il n'y a ni publicité, ni service d'analyse, ni suivi.",
+          "Les polices de caractères se trouvent sur le serveur du site. Aucune connexion à Google n'est établie pour les charger lorsque vous ouvrez le site.",
+          "Il n'y a ni prise de décision automatisée ni profilage."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "3. Hébergement et journaux du serveur",
+        "paragraphs": [
+          "Ce site fonctionne sur un serveur virtuel (vServer) de STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Allemagne. STRATO traite les données pour mon compte (art. 28 RGPD).",
+          "Lorsque vous ouvrez le site, les données de connexion techniquement nécessaires sont traitées. Elles peuvent être enregistrées dans les journaux du serveur :"
+        ],
+        "items": [
+          "adresse IP",
+          "date et heure de l'accès",
+          "adresse demandée, code d'état et volume de données transférées",
+          "page visitée précédemment (referrer), navigateur et système d'exploitation",
+          "Finalité : affichage du site, recherche d'erreurs et défense contre les attaques",
+          "Base juridique : art. 6, par. 1, point f) RGPD (intérêt légitime à un fonctionnement sûr et stable)",
+          "Durée de conservation : uniquement le temps nécessaire à ces finalités"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies et stockage local",
+        "paragraphs": [
+          "Seuls les cookies et les données stockées nécessaires aux fonctions du site sont utilisés. Ils ne nécessitent pas de consentement (§ 25, al. 2, n° 2 de la loi allemande TDDDG). Avec une connexion chiffrée, les cookies de connexion portent en plus le préfixe « __Secure- » ou « __Host- »."
+        ],
+        "items": [
+          "next-auth.csrf-token et next-auth.callback-url : protègent la connexion contre les abus et mémorisent la page de destination. Ils sont déposés dès l'ouverture du site et supprimés à la fermeture du navigateur.",
+          "next-auth.session-token : vous garde connecté et contient, sous forme chiffrée, votre identifiant d'utilisateur, votre nom, votre adresse e-mail et l'adresse de votre photo de profil. Il n'est déposé qu'à la connexion, est valable 30 jours à compter de la dernière utilisation et est supprimé à la déconnexion.",
+          "next-auth.state : sécurise la redirection vers Discord et est valable 15 minutes au maximum.",
+          "NEXT_LOCALE : mémorise la langue choisie si elle diffère de celle de votre navigateur. Il est supprimé à la fermeture du navigateur.",
+          "Stockage local (localStorage) : « nextauth.message » synchronise l'état de connexion entre les onglets ouverts. Dans l'espace d'administration, l'avancement de l'import du wiki est également enregistré. Ces données restent jusqu'à ce que vous les supprimiez dans votre navigateur."
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "5. Connexion avec Discord",
+        "paragraphs": [
+          "Pour vous connecter, vous êtes redirigé vers Discord. Le fournisseur dans l'Espace économique européen est Discord Netherlands B.V., Schiphol Boulevard 195, 1118 BG Schiphol, Pays-Bas. Je ne reçois pas votre mot de passe Discord. Après votre accord, Discord transmet votre identifiant Discord, votre nom d'affichage, votre adresse e-mail et votre photo de profil.",
+          "Lorsque vous êtes connecté, votre navigateur charge votre photo de profil directement depuis un serveur de Discord (cdn.discordapp.com). Discord reçoit alors notamment votre adresse IP.",
+          "Discord peut également traiter des données aux États-Unis. La politique de confidentialité de Discord s'applique au traitement effectué par Discord.",
+          "La base juridique est l'art. 6, par. 1, point b) RGPD (mise à disposition de votre compte). La connexion est facultative. Sans elle, vous n'avez pas accès aux fonctions réservées aux membres."
+        ]
+      },
+      {
+        "id": "database",
+        "title": "6. Données utilisateur enregistrées",
+        "paragraphs": [
+          "Lorsque vous vous connectez, les données suivantes sont enregistrées dans une base de données MariaDB sur le serveur mentionné ci-dessus :"
+        ],
+        "items": [
+          "Données du compte : identifiant Discord, nom d'affichage, adresse e-mail, adresse de la photo de profil, moment de la première connexion et votre rôle",
+          "votre nom de joueur chez upjers, s'il a été renseigné",
+          "données d'inventaire que vous saisissez vous-même, par exemple animaux, variantes de couleur, statues, enclos, régions et albums de collection",
+          "contributions aux concours du club : animal, niveau, nombre et moment",
+          "Finalité : gestion de votre compte, de votre inventaire et des concours du club",
+          "Base juridique : art. 6, par. 1, point b) RGPD et art. 6, par. 1, point f) RGPD (intérêt légitime à planifier ensemble les concours du club)"
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "7. Qui peut voir vos données",
+        "paragraphs": [
+          "Votre nom d'affichage, votre nom de joueur et vos contributions aux concours sont visibles par les autres membres du club. L'accès de démonstration « Maire » n'affiche que les contributions aux concours. Les noms y sont remplacés par des désignations neutres comme « Membre 1 ». Votre adresse e-mail n'est pas montrée aux autres utilisateurs.",
+          "Je ne vends aucune donnée et ne les transmets qu'aux services mentionnés dans cette politique ou lorsque la loi m'y oblige."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "8. Conservation et suppression",
+        "paragraphs": [
+          "Les données de votre compte, de votre inventaire et vos contributions aux concours sont conservées tant que votre compte existe. Vous pouvez demander leur suppression par e-mail à tout moment. Les données sont alors supprimées, sauf obligation légale de conservation."
+        ]
+      },
+      {
+        "id": "deepl",
+        "title": "9. Traductions avec DeepL",
+        "paragraphs": [
+          "Pour traduire les textes du jeu, par exemple les noms d'animaux et les descriptions, l'interface de DeepL SE, Maarweg 165, 50825 Cologne, Allemagne, est utilisée. Seules les personnes autorisées de la direction du club peuvent lancer une traduction.",
+          "Le serveur envoie uniquement à DeepL le texte de jeu saisi. Votre adresse IP, les données de votre compte et celles de votre inventaire ne sont pas transmises."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "10. Contact par e-mail",
+        "paragraphs": [
+          "Si vous m'envoyez un e-mail, je traite vos données pour répondre à votre demande. La base juridique est l'art. 6, par. 1, point f) RGPD et, pour les demandes concernant votre compte, l'art. 6, par. 1, point b) RGPD. Les messages sont supprimés dès qu'ils ne sont plus nécessaires."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "11. Vos droits",
+        "paragraphs": [
+          "Selon le RGPD, vous disposez des droits suivants. Un e-mail à l'adresse ci-dessus suffit pour les exercer."
+        ],
+        "items": [
+          "accès à vos données enregistrées (art. 15)",
+          "rectification des données inexactes (art. 16)",
+          "effacement de vos données (art. 17)",
+          "limitation du traitement (art. 18)",
+          "portabilité des données (art. 20)",
+          "réclamation auprès d'une autorité de protection des données, par exemple dans votre lieu de résidence (art. 77)"
+        ]
+      },
+      {
+        "id": "objection",
+        "title": "12. Droit d'opposition (art. 21 RGPD)",
+        "paragraphs": [
+          "Lorsque des données sont traitées sur la base d'intérêts légitimes (art. 6, par. 1, point f) RGPD), vous pouvez vous y opposer à tout moment pour des raisons tenant à votre situation particulière."
+        ]
+      },
+      {
+        "id": "images",
+        "title": "13. Images du jeu et droits",
+        "paragraphs": [
+          "Toutes les images, les icônes, les noms et les graphismes de « Zoo 2: Animal Park » sont la propriété d'upjers GmbH. Ce site n'a aucun lien officiel avec upjers. Les images du jeu sont chargées depuis le serveur du site. Aucune donnée n'est transmise à upjers."
+        ]
+      }
+    ]
+  }
+}

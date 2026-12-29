@@ -1,0 +1,183 @@
+{
+  "binding_note": "Im Zweifel ist die deutsche Fassung maßgeblich.",
+  "more_information": "Weitere Informationen",
+  "updated": "Stand: Dezember 2026",
+  "contact": {
+    "country": "Deutschland",
+    "email": "E-Mail",
+    "street_missing": "[Straße und Hausnummer noch nicht hinterlegt]",
+    "city_missing": "[Postleitzahl und Ort noch nicht hinterlegt]",
+    "email_missing": "[E-Mail-Adresse noch nicht hinterlegt]"
+  },
+  "imprint": {
+    "title": "Impressum",
+    "sections": [
+      {
+        "id": "provider",
+        "title": "Angaben gemäß § 5 DDG"
+      },
+      {
+        "id": "project",
+        "title": "Nicht-kommerzielles Fan-Projekt",
+        "paragraphs": [
+          "Der Zoo 2 Community Manager ist ein privates, nicht-kommerzielles Fan-Projekt für die Community des Spiels „Zoo 2: Animal Park“. Die Nutzung ist kostenlos. Es werden keine Waren oder Dienstleistungen verkauft und es wird keine Werbung angezeigt."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Urheberrecht und Markenrechte",
+        "paragraphs": [
+          "Alle Bilder, Icons, Namen und Grafiken aus „Zoo 2: Animal Park“ sind Eigentum der upjers GmbH.",
+          "Diese Seite steht in keiner offiziellen Verbindung zur upjers GmbH. Sie wird von upjers weder betrieben noch unterstützt oder geprüft.",
+          "Solltest du der Meinung sein, dass ein Inhalt deine Rechte verletzt, schreibe mir bitte eine E-Mail. Berechtigte Hinweise prüfe ich umgehend und entferne betroffene Inhalte."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Inhalte und externe Links",
+        "paragraphs": [
+          "Die Spieldaten werden mit Sorgfalt von der Community gepflegt. Für ihre Richtigkeit, Vollständigkeit und Aktualität kann ich keine Gewähr übernehmen.",
+          "Für die Inhalte verlinkter externer Seiten sind deren Betreiber verantwortlich. Wenn mir Rechtsverletzungen bekannt werden, entferne ich die betreffenden Links umgehend."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Verantwortliche",
+        "paragraphs": [
+          "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die oben genannte Person."
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "2. Das Wichtigste in Kürze",
+        "items": [
+          "Du kannst die öffentlichen Seiten ohne Anmeldung und ohne Angabe deines Namens nutzen.",
+          "Ein Konto entsteht nur, wenn du dich freiwillig mit Discord anmeldest.",
+          "Es gibt keine Werbung, keine Analyse-Dienste und kein Tracking.",
+          "Die verwendeten Schriftarten liegen auf dem eigenen Server. Beim Aufruf der Seite wird dafür keine Verbindung zu Google aufgebaut.",
+          "Es findet keine automatisierte Entscheidungsfindung und kein Profiling statt."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "3. Hosting und Server-Logs",
+        "paragraphs": [
+          "Diese Website läuft auf einem virtuellen Server (vServer) der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin. STRATO verarbeitet dabei Daten in meinem Auftrag (Art. 28 DSGVO).",
+          "Beim Aufruf der Website werden technisch notwendige Verbindungsdaten verarbeitet. Sie können in Server-Logs gespeichert werden:"
+        ],
+        "items": [
+          "IP-Adresse",
+          "Datum und Uhrzeit des Zugriffs",
+          "aufgerufene Adresse, Statuscode und übertragene Datenmenge",
+          "zuvor besuchte Seite (Referrer), Browser und Betriebssystem",
+          "Zweck: Auslieferung der Website, Fehlersuche und Abwehr von Angriffen",
+          "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb)",
+          "Speicherdauer: nur so lange, wie es für diese Zwecke erforderlich ist"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies und lokaler Speicher",
+        "paragraphs": [
+          "Es werden nur Cookies und Speichereinträge verwendet, die für die Funktionen der Website erforderlich sind. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Bei verschlüsselter Verbindung tragen die Cookies der Anmeldung zusätzlich das Präfix „__Secure-“ oder „__Host-“."
+        ],
+        "items": [
+          "next-auth.csrf-token und next-auth.callback-url: schützen die Anmeldung vor Missbrauch und merken sich die Zielseite. Sie werden schon beim Aufruf der Website gesetzt und beim Schließen des Browsers gelöscht.",
+          "next-auth.session-token: hält dich angemeldet und enthält verschlüsselt deine Nutzer-ID, deinen Namen, deine E-Mail-Adresse und die Adresse deines Profilbilds. Es wird erst bei der Anmeldung gesetzt, gilt 30 Tage ab der letzten Nutzung und wird beim Abmelden gelöscht.",
+          "next-auth.state: sichert die Weiterleitung zu Discord ab und gilt höchstens 15 Minuten.",
+          "NEXT_LOCALE: merkt sich deine Sprachauswahl, wenn sie von der Sprache deines Browsers abweicht. Es wird beim Schließen des Browsers gelöscht.",
+          "Lokaler Speicher (localStorage): „nextauth.message“ gleicht den Anmeldestatus zwischen geöffneten Tabs ab. Im Admin-Bereich wird außerdem der Bearbeitungsstand des Wiki-Imports gespeichert. Diese Einträge bleiben, bis du sie im Browser löschst."
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "5. Anmeldung mit Discord",
+        "paragraphs": [
+          "Für die Anmeldung wirst du zu Discord weitergeleitet. Anbieter im Europäischen Wirtschaftsraum ist die Discord Netherlands B.V., Schiphol Boulevard 195, 1118 BG Schiphol, Niederlande. Dein Discord-Passwort erhalte ich nicht. Nach deiner Zustimmung übermittelt Discord deine Discord-ID, deinen Anzeigenamen, deine E-Mail-Adresse und dein Profilbild.",
+          "Wenn du angemeldet bist, lädt dein Browser dein Profilbild direkt von einem Server von Discord (cdn.discordapp.com). Discord erhält dabei unter anderem deine IP-Adresse.",
+          "Discord kann Daten auch in den USA verarbeiten. Für die Verarbeitung durch Discord gilt die Datenschutzerklärung von Discord.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung deines Kontos). Die Anmeldung ist freiwillig. Ohne sie stehen dir die Funktionen für Mitglieder nicht zur Verfügung."
+        ]
+      },
+      {
+        "id": "database",
+        "title": "6. Gespeicherte Nutzerdaten",
+        "paragraphs": [
+          "Wenn du dich anmeldest, werden folgende Daten in einer MariaDB-Datenbank auf dem oben genannten Server gespeichert:"
+        ],
+        "items": [
+          "Kontodaten: Discord-ID, Anzeigename, E-Mail-Adresse, Adresse des Profilbilds, Zeitpunkt der ersten Anmeldung und deine Rolle",
+          "dein Spielname bei upjers, falls er hinterlegt ist",
+          "Inventardaten, die du selbst einträgst, zum Beispiel Tiere, Farbvarianten, Statuen, Gehege, Regionen und Sammelalben",
+          "Beiträge zu Klub-Wettbewerben: Tier, Level, Anzahl und Zeitpunkt",
+          "Zweck: Verwaltung deines Kontos, deines Inventars und der Klub-Wettbewerbe",
+          "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der gemeinsamen Planung der Wettbewerbe im Klub)"
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "7. Wer deine Daten sehen kann",
+        "paragraphs": [
+          "Dein Anzeigename, dein Spielname und deine Wettbewerbsbeiträge sind für andere Klubmitglieder sichtbar. Über den Demo-Zugang „Bürgermeister“ sind nur die Wettbewerbsbeiträge sichtbar. Die Namen werden dort durch neutrale Bezeichnungen wie „Mitglied 1“ ersetzt. Deine E-Mail-Adresse wird anderen Nutzern nicht angezeigt.",
+          "Ich verkaufe keine Daten und gebe sie nur an die in dieser Erklärung genannten Dienste weiter oder wenn ich gesetzlich dazu verpflichtet bin."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "8. Speicherdauer und Löschung",
+        "paragraphs": [
+          "Deine Kontodaten, Inventardaten und Wettbewerbsbeiträge bleiben gespeichert, solange dein Konto besteht. Du kannst die Löschung jederzeit per E-Mail verlangen. Die Daten werden dann gelöscht, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht."
+        ]
+      },
+      {
+        "id": "deepl",
+        "title": "9. Übersetzungen mit DeepL",
+        "paragraphs": [
+          "Für die Übersetzung von Spieltexten, zum Beispiel Tiernamen und Beschreibungen, wird die Schnittstelle der DeepL SE, Maarweg 165, 50825 Köln, verwendet. Nur berechtigte Personen der Klubleitung können eine Übersetzung auslösen.",
+          "Der Server sendet dabei ausschließlich den eingegebenen Spieltext an DeepL. Deine IP-Adresse, deine Kontodaten und deine Inventardaten werden nicht übermittelt."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "10. Kontakt per E-Mail",
+        "paragraphs": [
+          "Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu deinem Konto Art. 6 Abs. 1 lit. b DSGVO. Die Nachrichten werden gelöscht, sobald sie nicht mehr benötigt werden."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "11. Deine Rechte",
+        "paragraphs": [
+          "Du hast nach der DSGVO folgende Rechte. Eine E-Mail an die oben genannte Adresse genügt, um sie auszuüben."
+        ],
+        "items": [
+          "Auskunft über deine gespeicherten Daten (Art. 15)",
+          "Berichtigung unrichtiger Daten (Art. 16)",
+          "Löschung deiner Daten (Art. 17)",
+          "Einschränkung der Verarbeitung (Art. 18)",
+          "Datenübertragbarkeit (Art. 20)",
+          "Beschwerde bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel an deinem Wohnort (Art. 77)"
+        ]
+      },
+      {
+        "id": "objection",
+        "title": "12. Widerspruchsrecht (Art. 21 DSGVO)",
+        "paragraphs": [
+          "Soweit Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeitet werden, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit Widerspruch einlegen."
+        ]
+      },
+      {
+        "id": "images",
+        "title": "13. Spielbilder und Rechte",
+        "paragraphs": [
+          "Alle Bilder, Icons, Namen und Grafiken aus „Zoo 2: Animal Park“ sind Eigentum der upjers GmbH. Diese Seite steht in keiner offiziellen Verbindung zu upjers. Die Spielbilder werden vom eigenen Server geladen. Dabei werden keine Daten an upjers übermittelt."
+        ]
+      }
+    ]
+  }
+}

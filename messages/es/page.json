@@ -22,6 +22,7 @@
     }
   },
   "footer": {
-    "imprint": "Aviso legal"
+    "imprint": "Aviso legal",
+    "privacy": "Política de privacidad"
   }
 }

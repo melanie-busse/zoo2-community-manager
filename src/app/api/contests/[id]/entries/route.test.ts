@@ -51,6 +51,31 @@ describe("Contest Entries API Route Handler", () => {
       expect(data).toEqual(mockEntries);
     });
 
+    test.each([
+      ["ohne Session", null],
+      ["für Besucher", { user: { role: "Visitor", roleId: 5 } }],
+    ])("gibt %s Status 403 zurück und lädt keine Einträge", async (_name, session) => {
+      const { getServerSession } = await import("next-auth/next");
+      vi.mocked(getServerSession).mockResolvedValueOnce(session);
+
+      const request = new Request("http://localhost:3000/api/contests/42/entries?userId=7");
+      const response = await GET(request, makeParams("42"));
+
+      expect(response.status).toBe(403);
+      expect(getEntriesByContestAndUser).not.toHaveBeenCalled();
+    });
+
+    test("erlaubt dem Bürgermeister den Lesezugriff", async () => {
+      const { getServerSession } = await import("next-auth/next");
+      vi.mocked(getServerSession).mockResolvedValueOnce({ user: { role: "Mayor", roleId: 0 } });
+      vi.mocked(getEntriesByContestAndUser).mockResolvedValue(mockEntries as any);
+
+      const request = new Request("http://localhost:3000/api/contests/42/entries?userId=7");
+      const response = await GET(request, makeParams("42"));
+
+      expect(response.status).toBe(200);
+    });
+
     test("gibt Status 400 zurück wenn userId fehlt", async () => {
       const request = new Request(
         "http://localhost:3000/api/contests/42/entries",

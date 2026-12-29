@@ -9,8 +9,15 @@ import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get("userId");
+  const locale = searchParams.get("locale") || "de";
 
   try {
+    const session = await getServerSession(authOptions);
+    if (!hasMinimumRole(session, "Member") && !isMayor(session)) {
+      const t = await getTranslations({ locale, namespace: "api" });
+      return NextResponse.json({ message: t("errors.unauthorized") }, { status: 403 });
+    }
+
     const { id } = await params;
     const contestId = parseInt(id);
 
