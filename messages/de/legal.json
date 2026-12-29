@@ -3,6 +3,7 @@
   "more_information": "Weitere Informationen",
   "updated": "Stand: Dezember 2026",
   "contact": {
+    "country": "Deutschland",
     "email": "E-Mail",
     "street_missing": "[Straße und Hausnummer noch nicht hinterlegt]",
     "city_missing": "[Postleitzahl und Ort noch nicht hinterlegt]",

@@ -3,6 +3,7 @@
   "more_information": "Yderligere oplysninger",
   "updated": "Senest opdateret: december 2026",
   "contact": {
+    "country": "Tyskland",
     "email": "E-mail",
     "street_missing": "[Vej og husnummer er endnu ikke angivet]",
     "city_missing": "[Postnummer og by er endnu ikke angivet]",

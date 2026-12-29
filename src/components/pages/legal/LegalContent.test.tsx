@@ -50,6 +50,19 @@ describe("LegalContent", () => {
     );
   });
 
+  test.each([
+    ["de", de, "Deutschland"],
+    ["en", en, "Germany"],
+    ["da", da, "Tyskland"],
+    ["nl", nl, "Duitsland"],
+    ["es", es, "Alemania"],
+    ["fr", fr, "Allemagne"],
+  ])("shows the country in the language %s", (locale, legal, country) => {
+    renderIn(locale, { legal }, <LegalContent page="imprint" contact={contact} />);
+
+    expect(screen.getByText(/Teststraße 1/)).toHaveTextContent(`12345 Teststadt${country}`);
+  });
+
   test("shows placeholders when the contact details are not configured", () => {
     renderIn("de", { legal: de }, <LegalContent page="imprint" contact={noContact} />);
 

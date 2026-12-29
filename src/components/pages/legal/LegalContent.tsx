@@ -50,6 +50,8 @@ export default function LegalContent({ page, contact }: LegalContentProps) {
               <br />
               {contact.city ?? t("contact.city_missing")}
               <br />
+              {t("contact.country")}
+              <br />
               {t("contact.email")}:{" "}
               {contact.email ? (
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>

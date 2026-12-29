@@ -3,6 +3,7 @@
   "more_information": "Further information",
   "updated": "Last updated: December 2026",
   "contact": {
+    "country": "Germany",
     "email": "Email",
     "street_missing": "[Street and house number not provided yet]",
     "city_missing": "[Postcode and city not provided yet]",
