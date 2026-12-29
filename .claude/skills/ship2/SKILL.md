@@ -1,9 +1,9 @@
 ---
-name: ship
+name: ship2
 description: Stop dev server, run tests, linter, production build, create a local git commit, and restart dev server
 ---
 
-# Skill: /ship
+# Skill: /ship2
 
 When this skill is invoked, execute the following steps in order. Abort immediately if any step fails.
 
