@@ -10,7 +10,11 @@ When this skill is invoked, execute the following steps in order. Abort immediat
 ## Steps
 
 0. **Stop Development Server**
-   Execute `pkill -f "next-dev" || true` to ensure the dev server is not blocking any files or ports during build.
+   Execute this with the PowerShell tool to ensure the dev server is not blocking any files or ports during build. It only stops a Node process listening on port 3000 and does nothing if there is none:
+
+   ```powershell
+   Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Get-Process -Id $_ } | Where-Object ProcessName -eq "node" | Stop-Process -Force; exit 0
+   ```
 
 1. **Run tests**
    Execute `npx vitest run` immediately without asking for confirmation.
