@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import React from "react";
 import SubmitButton from "@/components/ui/form/SubmitButton";
 import OriginTransfer from "@/components/ui/OriginTransfer/OriginTransfer";
+import { MAX_CONTEST_STATUES } from "@/constants/contest";
 import Label from "@/components/ui/form/Label";
 
 interface ContestCreateFormContentProps {
@@ -84,14 +85,14 @@ export function ContestCreateFormContent({
       </Styles.Row>
 
       <Styles.SectionHeadline>
-        {t("contestForm.statuesChoise")} ({selectedStatues.length} / 3)
+        {t("contestForm.statuesChoise")} ({selectedStatues.length} / {MAX_CONTEST_STATUES})
       </Styles.SectionHeadline>
 
       <OriginTransfer
         allOrigins={[...availableStatues, ...selectedStatues]}
         selectedIds={selectedStatues.map((s) => s.id)}
         onChange={onStatueIdsChange}
-        maxSelected={3}
+        maxSelected={MAX_CONTEST_STATUES}
       />
 
       <Styles.SectionHeadline>

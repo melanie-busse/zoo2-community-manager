@@ -9,6 +9,7 @@ import { Contest } from "@/types/contest";
 import { ContestCreateFormContent } from "@/components/pages/contests/ContestCreateForm/ContestCreateFormContent";
 import { Animal } from "@/types/animal";
 import { SpecialCoat } from "@/types/specialCoat";
+import { MAX_CONTEST_STATUES, MIN_CONTEST_STATUES } from "@/constants/contest";
 import { getStatueImagePath, getStatueName } from "@/utils/ContestUtil";
 import { getSpecialCoatImage } from "@/utils/SpecialCoatUtil";
 import { toISODate } from "@/utils/DateUtil";
@@ -126,9 +127,17 @@ export default function ContestForm({
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validierung: Zoo 2 Contests benötigen immer genau 3 Statuen
-    if (selectedStatues.length < 2 || selectedStatues.length > 3) {
-      toast.error(tContest("contestForm.chooseStatues"));
+    // Validierung: Anzahl der Statuen
+    if (
+      selectedStatues.length < MIN_CONTEST_STATUES ||
+      selectedStatues.length > MAX_CONTEST_STATUES
+    ) {
+      toast.error(
+        tContest("contestForm.chooseStatues", {
+          min: MIN_CONTEST_STATUES,
+          max: MAX_CONTEST_STATUES,
+        }),
+      );
       return;
     }
 

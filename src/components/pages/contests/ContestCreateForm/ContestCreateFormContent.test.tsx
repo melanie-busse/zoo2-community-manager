@@ -101,7 +101,7 @@ describe("ContestCreateFormContent", () => {
       selectedStatues: [{ id: 1, name: "Löwe" }],
     };
     render(<ContestCreateFormContent {...props} />);
-    expect(screen.getAllByText(/1 \/ 3/)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(/1 \/ 5/)[0]).toBeInTheDocument();
   });
 
   test("zeigt SpecialCoat-Zähler korrekt", () => {
