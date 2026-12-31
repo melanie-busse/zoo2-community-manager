@@ -14,7 +14,10 @@
       "rank": "Rank",
       "member": "Member",
       "points": "Points",
-      "noPosts": "No entries yet"
+      "noPosts": "No entries yet",
+      "missingPieces": "Missing pieces",
+      "missing": "Missing",
+      "allComplete": "Everyone is complete"
     },
     "entry": {
       "title": "Submit Animals",

@@ -6,12 +6,16 @@ import {
   updateZooInventory,
   getZooInventoryAnimalsForUser,
   updateZooInventoryAnimal,
+  getClubPuzzlePieces,
 } from "./ZooInventoryService";
 
 vi.mock("server-only", () => ({}));
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    user: { findMany: vi.fn() },
+    zooInventoryStatue: { findMany: vi.fn() },
+    zooInventoryContestSpecialCoat: { findMany: vi.fn() },
     zooInventorySpecialCoat: {
       findMany: vi.fn(),
       upsert: vi.fn(),
@@ -26,6 +30,21 @@ vi.mock("@/lib/prisma", () => ({
 describe("ZooInventoryService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  test("getClubPuzzlePieces lädt nur Klubmitglieder und die angefragten Statuen und Farbvarianten", async () => {
+    await getClubPuzzlePieces([1, 2], [7]);
+
+    expect(prisma.user.findMany).toHaveBeenCalledWith({
+      where: { roleId: { gte: 1, lte: 4 } },
+      select: { id: true, name: true, upjersname: true },
+    });
+    expect(prisma.zooInventoryStatue.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { animalId: { in: [1, 2] } } }),
+    );
+    expect(prisma.zooInventoryContestSpecialCoat.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { specialCoatId: { in: [7] } } }),
+    );
   });
 
   describe("getZooInventoryForUser", () => {

@@ -1,5 +1,6 @@
 import { Animal } from "@/types/animal";
-import { ContestDonation } from "@/types/contest";
+import { PUZZLE_PIECES_TO_COMPLETE } from "@/constants/contest";
+import { ContestDonation, MissingPiecesEntry } from "@/types/contest";
 import { RankedUser } from "@/types/user";
 
 export function getStatueName(animal: Animal, fallback: string) {
@@ -59,4 +60,37 @@ export function calculateAnimalStats(
   });
 
   return { rankedUser: rankedUsers, totalWeighted };
+}
+
+interface PuzzleMember {
+  id: number;
+  name: string | null;
+  upjersname: string | null;
+}
+
+/**
+ * Lists the members who still need puzzle pieces, fewest missing pieces first.
+ * Members without an inventory entry have no pieces yet; entries without a member are ignored.
+ */
+export function calculateMissingPieces(
+  members: PuzzleMember[],
+  inventory: { userid: number; puzzlePieces: number | null }[],
+  locale: string = "de",
+): MissingPiecesEntry[] {
+  const piecesByUser = new Map(inventory.map((item) => [item.userid, item.puzzlePieces]));
+
+  return members
+    .map((member) => {
+      const missing = PUZZLE_PIECES_TO_COMPLETE - (piecesByUser.get(member.id) ?? 0);
+      return {
+        userId: member.id,
+        name: member.upjersname || member.name || `User #${member.id}`,
+        missing: Math.min(PUZZLE_PIECES_TO_COMPLETE, Math.max(0, missing)),
+      };
+    })
+    .filter(({ missing }) => missing > 0)
+    .sort(
+      (a, b) =>
+        a.missing - b.missing || a.name.localeCompare(b.name, locale, { numeric: true }),
+    );
 }

@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { calculateAnimalStats, getStatueImagePath } from "./ContestUtil";
+import { calculateAnimalStats, calculateMissingPieces, getStatueImagePath } from "./ContestUtil";
 
 const makeDonation = (
   animalId: number,
@@ -106,5 +106,59 @@ describe("getStatueImagePath", () => {
   test("liefert undefined ohne Biom oder Identifier", () => {
     expect(getStatueImagePath({ id: 1, identifier: "lion", biome: null } as any)).toBeUndefined();
     expect(getStatueImagePath(null)).toBeUndefined();
+  });
+});
+
+describe("calculateMissingPieces", () => {
+  const member = (id: number, name: string | null, upjersname: string | null = null) => ({
+    id,
+    name,
+    upjersname,
+  });
+
+  test("zeigt nur Mitglieder mit fehlenden Teilen, die wenigsten zuerst", () => {
+    const members = [member(1, "Zoe"), member(2, "Anna"), member(3, "Bea"), member(4, "Carl")];
+    const inventory = [
+      { userid: 1, puzzlePieces: 75 },
+      { userid: 2, puzzlePieces: 40 },
+      { userid: 3, puzzlePieces: 75 },
+      { userid: 4, puzzlePieces: 100 },
+    ];
+
+    expect(calculateMissingPieces(members, inventory)).toEqual([
+      { userId: 3, name: "Bea", missing: 25 },
+      { userId: 1, name: "Zoe", missing: 25 },
+      { userId: 2, name: "Anna", missing: 60 },
+    ]);
+  });
+
+  test("wertet null und fehlende Einträge als 0 Teile", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna"), member(2, "Bea")],
+      [{ userid: 1, puzzlePieces: null }],
+    );
+    expect(result.map((entry) => entry.missing)).toEqual([100, 100]);
+  });
+
+  test("begrenzt Werte unter 0 und über 100", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna"), member(2, "Bea")],
+      [
+        { userid: 1, puzzlePieces: -20 },
+        { userid: 2, puzzlePieces: 130 },
+      ],
+    );
+    expect(result).toEqual([{ userId: 1, name: "Anna", missing: 100 }]);
+  });
+
+  test("ignoriert Einträge ohne Mitglied und nutzt einen Ersatznamen", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna", "Anna99"), member(2, null)],
+      [
+        { userid: 1, puzzlePieces: 90 },
+        { userid: 99, puzzlePieces: 5 },
+      ],
+    );
+    expect(result.map((entry) => entry.name)).toEqual(["Anna99", "User #2"]);
   });
 });

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
-import { ContestDonation } from "@/types/contest";
+import { ContestDonation, ContestMissingPieces } from "@/types/contest";
 import { useContestStore } from "@/store/useContestStore";
 
 import type { getContestById } from "@/service/ContestService";
@@ -17,9 +17,14 @@ type ContestDetail = NonNullable<Awaited<ReturnType<typeof getContestById>>>;
 interface ContestDetailClientProps {
   contest: ContestDetail;
   results: ContestDonation[];
+  missingPieces: ContestMissingPieces;
 }
 
-export default function ContestDetailClient({ contest, results }: ContestDetailClientProps) {
+export default function ContestDetailClient({
+  contest,
+  results,
+  missingPieces,
+}: ContestDetailClientProps) {
   const router = useRouter();
   const t = useTranslations("contest");
   const tCommon = useTranslations("common");
@@ -41,11 +46,13 @@ export default function ContestDetailClient({ contest, results }: ContestDetailC
   const animals = contest.conteststatue?.map((link) => ({
     animal: link.animal,
     stats: calculateAnimalStats(link.animal.id, results),
+    missingPieces: missingPieces.statues[link.animalId] ?? [],
   }));
 
   const specialCoats = contest.contestspecialcoat?.map((link) => ({
     animal: link.specialcoat.animal,
     stats: calculateAnimalStats(link.specialcoat.animal.id, results),
+    missingPieces: missingPieces.specialCoats[link.specialCoatId] ?? [],
   }));
 
   return (

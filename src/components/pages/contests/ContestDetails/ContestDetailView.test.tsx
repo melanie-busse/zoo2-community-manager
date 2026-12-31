@@ -21,6 +21,8 @@ vi.mock("./ContestDetailView.styles", () => ({
   MetaInfo: ({ children }: { children: React.ReactNode }) => <div data-testid="meta-info">{children}</div>,
   ActionRow: ({ children }: { children: React.ReactNode }) => <div data-testid="action-row">{children}</div>,
   AnimalGrid: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-grid">{children}</div>,
+  AnimalRow: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-row">{children}</div>,
+  Subtitle: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   AnimalCard: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-card">{children}</div>,
   AnimalHeader: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   TitleGroup: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -30,6 +32,7 @@ vi.mock("./ContestDetailView.styles", () => ({
   Row: ({ children }: { children: React.ReactNode }) => <li>{children}</li>,
   Name: ({ children }: { children: React.ReactNode }) => <span data-testid="member-name">{children}</span>,
   Points: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
+  MissingHeader: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   Empty: ({ children }: { children: React.ReactNode }) => <p data-testid="no-posts">{children}</p>,
 }));
 
@@ -95,6 +98,7 @@ const mockAnalysis = [
       ],
       totalWeighted: 5500,
     },
+    missingPieces: [{ userId: 3, name: "Carla", missing: 25 }],
   },
 ];
 
@@ -188,6 +192,7 @@ describe("ContestDetailView", () => {
       {
         animal: mockAnimal,
         stats: { rankedUser: [], totalWeighted: 0 },
+        missingPieces: [{ userId: 3, name: "Carla", missing: 25 }],
       },
     ];
     render(
@@ -200,6 +205,42 @@ describe("ContestDetailView", () => {
       />,
     );
     expect(screen.getByTestId("no-posts")).toBeInTheDocument();
+  });
+
+  test("zeigt Mitglieder mit fehlenden Teilen", () => {
+    render(
+      <ContestDetailView
+        contest={mockContest as any}
+        animals={mockAnalysis as any}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        canEdit={true}
+      />,
+    );
+    // Points on the left, missing pieces on the right, in one row per animal
+    expect(screen.getAllByTestId("animal-row")).toHaveLength(1);
+    const [pointsCard, section] = screen.getAllByTestId("animal-card");
+    expect(pointsCard).not.toHaveTextContent("Carla");
+    expect(section).toHaveTextContent("Löwe");
+    expect(section).toHaveTextContent("contest.contestOverview.details.missingPieces");
+    expect(section).toHaveTextContent("Carla");
+    expect(section).toHaveTextContent("25");
+    expect(section).not.toHaveTextContent("allComplete");
+  });
+
+  test("zeigt einen Hinweis wenn niemandem Teile fehlen", () => {
+    render(
+      <ContestDetailView
+        contest={mockContest as any}
+        animals={[{ ...mockAnalysis[0], missingPieces: [] }] as any}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        canEdit={true}
+      />,
+    );
+    expect(screen.getAllByTestId("animal-card")[1]).toHaveTextContent(
+      "contest.contestOverview.details.allComplete",
+    );
   });
 
   test("rendert Gesamtpunktzahl", () => {
@@ -227,6 +268,7 @@ describe("ContestDetailView", () => {
                 rankedUser: [{ name: "Alice", rawSum: 1250, multiplier: 40, weighted: 50000 }],
                 totalWeighted: 50000,
               },
+              missingPieces: [],
             },
           ] as any
         }

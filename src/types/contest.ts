@@ -35,3 +35,15 @@ export interface ContestSpecialCoat {
   specialCoatId: number;
   specialcoat?: SpecialCoat;
 }
+
+export interface MissingPiecesEntry {
+  userId: number;
+  name: string;
+  missing: number;
+}
+
+/** Members who still need puzzle pieces, per statue animal and per special coat */
+export interface ContestMissingPieces {
+  statues: Record<number, MissingPiecesEntry[]>;
+  specialCoats: Record<number, MissingPiecesEntry[]>;
+}

@@ -23,7 +23,10 @@
       "rank": "Placering",
       "member": "Medlem",
       "points": "Point",
-      "noPosts": "Ingen indlæg endnu"
+      "noPosts": "Ingen indlæg endnu",
+      "missingPieces": "Manglende brikker",
+      "missing": "Mangler",
+      "allComplete": "Alle er komplette"
     },
     "table": {
       "period": "Periode",

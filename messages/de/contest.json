@@ -14,7 +14,10 @@
       "rank": "Rang",
       "member": "Mitglied",
       "points": "Punkte",
-      "noPosts": "Noch keine Einträge"
+      "noPosts": "Noch keine Einträge",
+      "missingPieces": "Fehlende Teile",
+      "missing": "Fehlend",
+      "allComplete": "Alle vollständig"
     },
     "entry": {
       "title": "Tiere eintragen",

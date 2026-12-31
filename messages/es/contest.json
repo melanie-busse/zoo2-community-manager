@@ -23,7 +23,10 @@
       "rank": "Rango",
       "member": "Miembro",
       "points": "Puntos",
-      "noPosts": "Aún no hay entradas"
+      "noPosts": "Aún no hay entradas",
+      "missingPieces": "Piezas que faltan",
+      "missing": "Faltan",
+      "allComplete": "Todos completos"
     },
     "table": {
       "period": "Período",

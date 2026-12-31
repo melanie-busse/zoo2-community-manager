@@ -23,7 +23,10 @@
       "rank": "Rang",
       "member": "Lid",
       "points": "Punten",
-      "noPosts": "Nog geen inzendingen"
+      "noPosts": "Nog geen inzendingen",
+      "missingPieces": "Ontbrekende stukjes",
+      "missing": "Ontbreekt",
+      "allComplete": "Iedereen is compleet"
     },
     "table": {
       "period": "Periode",

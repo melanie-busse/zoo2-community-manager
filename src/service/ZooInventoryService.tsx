@@ -198,3 +198,23 @@ export async function updateZooInventoryStatue(
     },
   });
 }
+
+/** Puzzle pieces of all club members (Admin to Member) for the given statues and special coats. */
+export async function getClubPuzzlePieces(animalIds: number[], specialCoatIds: number[]) {
+  const [members, statues, specialCoats] = await Promise.all([
+    prisma.user.findMany({
+      where: { roleId: { gte: 1, lte: 4 } },
+      select: { id: true, name: true, upjersname: true },
+    }),
+    prisma.zooInventoryStatue.findMany({
+      where: { animalId: { in: animalIds } },
+      select: { animalId: true, userid: true, puzzlePieces: true },
+    }),
+    prisma.zooInventoryContestSpecialCoat.findMany({
+      where: { specialCoatId: { in: specialCoatIds } },
+      select: { specialCoatId: true, userid: true, puzzlePieces: true },
+    }),
+  ]);
+
+  return { members, statues, specialCoats };
+}

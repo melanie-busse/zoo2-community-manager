@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { getServerSession } from "next-auth";
 
 import { getContestById, getMembers, getResultsByContestId } from "@/service/ContestService";
+import { getClubPuzzlePieces } from "@/service/ZooInventoryService";
 import ContestDetailPage from "./page";
 import ContestEntriesPage from "./entries/page";
 
@@ -12,6 +13,7 @@ vi.mock("@/service/ContestService", () => ({
   getMembers: vi.fn(),
   getResultsByContestId: vi.fn(),
 }));
+vi.mock("@/service/ZooInventoryService", () => ({ getClubPuzzlePieces: vi.fn() }));
 vi.mock("./ContestDetailClient", () => ({ default: () => null }));
 vi.mock("./entries/ContestEntriesClient", () => ({ default: () => null }));
 vi.mock("next-intl/server", () => ({
@@ -47,7 +49,16 @@ const loginAs = (role: string | null, roleId?: number) =>
 describe("member names on the contest pages", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(getContestById).mockResolvedValue({ id: 42 } as any);
+    vi.mocked(getContestById).mockResolvedValue({
+      id: 42,
+      conteststatue: [{ animalId: 5 }],
+      contestspecialcoat: [{ specialCoatId: 5 }],
+    } as any);
+    vi.mocked(getClubPuzzlePieces).mockResolvedValue({
+      members,
+      statues: [{ animalId: 5, userid: 9, puzzlePieces: 75 }],
+      specialCoats: [{ specialCoatId: 5, userid: 2, puzzlePieces: 100 }],
+    });
     vi.mocked(getMembers).mockResolvedValue(members);
     vi.mocked(getResultsByContestId).mockResolvedValue(results as any);
   });
@@ -77,6 +88,22 @@ describe("member names on the contest pages", () => {
     ]);
   });
 
+  test("missing pieces are assigned per statue and special coat, anonymized for the mayor", async () => {
+    loginAs("Mayor", 0);
+
+    const { missingPieces } = (await ContestDetailPage(props)).props;
+
+    expect(missingPieces).toEqual({
+      statues: {
+        5: [
+          { userId: 9, name: "Mitglied 2", missing: 25 },
+          { userId: 2, name: "Mitglied 1", missing: 100 },
+        ],
+      },
+      specialCoats: { 5: [{ userId: 9, name: "Mitglied 2", missing: 100 }] },
+    });
+  });
+
   test.each(pages)("%s: club members see the real names", async (_name, Page) => {
     loginAs("Member", 4);
 
@@ -93,5 +120,6 @@ describe("member names on the contest pages", () => {
     }
     expect(getMembers).not.toHaveBeenCalled();
     expect(getResultsByContestId).not.toHaveBeenCalled();
+    expect(getClubPuzzlePieces).not.toHaveBeenCalled();
   });
 });
