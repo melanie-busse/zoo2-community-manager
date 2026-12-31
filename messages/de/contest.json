@@ -26,7 +26,8 @@
       "level": "Level",
       "count": "Anzahl",
       "successSaved": "Einträge erfolgreich gespeichert",
-      "errorSaving": "Fehler beim Speichern der Einträge"
+      "errorSaving": "Fehler beim Speichern der Einträge",
+      "errorLoading": "Die vorhandenen Einträge konnten nicht geladen werden. Bitte lade die Seite neu."
     },
     "table": {
       "period": "Zeitraum",

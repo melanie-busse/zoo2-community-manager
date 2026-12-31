@@ -26,7 +26,8 @@
       "level": "Level",
       "count": "Count",
       "successSaved": "Entries saved successfully",
-      "errorSaving": "Error saving entries"
+      "errorSaving": "Error saving entries",
+      "errorLoading": "The existing entries could not be loaded. Please reload the page."
     },
     "table": {
       "period": "Period",

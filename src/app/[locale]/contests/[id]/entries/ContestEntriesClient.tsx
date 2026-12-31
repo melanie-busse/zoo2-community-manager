@@ -32,34 +32,39 @@ export default function ContestEntriesClient({ contest, members, session }: Cont
   const sessionUserId = session?.user?.id ? String(session.user.id) : "";
   const [selectedMemberId, setSelectedMemberId] = useState("");
   const [entries, setEntries] = useState<Record<number, EntryRow[]>>({});
+  // Saving replaces all entries of the member, so it has to wait until they are loaded
+  const [loadedMemberId, setLoadedMemberId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const effectiveMemberId = selectedMemberId || sessionUserId;
+  const isLoaded = effectiveMemberId !== "" && loadedMemberId === effectiveMemberId;
 
   useEffect(() => {
+    if (!effectiveMemberId) return;
+    let isOutdated = false;
+
     async function loadEntries() {
-      if (!effectiveMemberId) {
-        setEntries({});
-        return;
-      }
+      try {
+        const existing = await getContestEntriesForUser(contest.id, parseInt(effectiveMemberId));
+        if (isOutdated) return;
 
-      const existing = await getContestEntriesForUser(contest.id, parseInt(effectiveMemberId));
-
-      if (existing.length === 0) {
-        setEntries({});
-        return;
+        const grouped: Record<number, EntryRow[]> = {};
+        for (const e of existing) {
+          if (!grouped[e.animalId]) grouped[e.animalId] = [];
+          grouped[e.animalId].push({ id: e.id, level: e.level, count: e.count });
+        }
+        setEntries(grouped);
+        setLoadedMemberId(effectiveMemberId);
+      } catch {
+        if (!isOutdated) toast.error(t("contestOverview.entry.errorLoading"));
       }
-
-      const grouped: Record<number, EntryRow[]> = {};
-      for (const e of existing) {
-        if (!grouped[e.animalId]) grouped[e.animalId] = [];
-        grouped[e.animalId].push({ id: e.id, level: e.level, count: e.count });
-      }
-      setEntries(grouped);
     }
 
     loadEntries();
-  }, [effectiveMemberId, contest.id]);
+    return () => {
+      isOutdated = true;
+    };
+  }, [effectiveMemberId, contest.id, t]);
 
   const columns: ColumnDefinition[] = [
     { key: "level", label: t("contestOverview.entry.level"), type: "number", placeholder: "1" },
@@ -101,7 +106,7 @@ export default function ContestEntriesClient({ contest, members, session }: Cont
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!effectiveMemberId) return;
+    if (!isLoaded) return;
 
     const flatEntries = Object.entries(entries).flatMap(([animalId, rows]) =>
       rows
@@ -112,8 +117,6 @@ export default function ContestEntriesClient({ contest, members, session }: Cont
           count: parseInt(String(r.count)),
         })),
     );
-
-    if (flatEntries.length === 0) return;
 
     setIsSubmitting(true);
     try {
@@ -137,7 +140,8 @@ export default function ContestEntriesClient({ contest, members, session }: Cont
         members={mappedMembers}
         selectedMemberId={effectiveMemberId}
         onMemberChange={setSelectedMemberId}
-        entries={entries}
+        entries={isLoaded ? entries : {}}
+        isLoaded={isLoaded}
         columns={columns}
         handlers={handlers}
         onSubmit={handleSubmit}

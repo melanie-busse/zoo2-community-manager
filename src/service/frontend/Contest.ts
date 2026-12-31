@@ -41,7 +41,8 @@ export async function getContestEntriesForUser(
   userId: number,
 ): Promise<Array<{ id: number; animalId: number; level: number; count: number }>> {
   const response = await fetch(`/api/contests/${contestId}/entries?userId=${userId}`);
-  if (!response.ok) return [];
+  // An empty list would look like "no entries yet" and saving it would remove the existing ones
+  if (!response.ok) throw new Error("Could not load contest entries");
   return response.json();
 }
 

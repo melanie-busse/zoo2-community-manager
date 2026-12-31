@@ -274,18 +274,22 @@ export async function getEntriesByContestAndUser(contestId: number, userId: numb
   });
 }
 
-export async function createContestEntries(
+/** Replaces all entries of a member, because the form always sends the complete list. */
+export async function replaceContestEntries(
   contestId: number,
   userId: number,
   entries: Array<{ animalId: number; level: number; count: number }>,
 ) {
-  return prisma.contestDonation.createMany({
-    data: entries.map((e) => ({
-      contestId,
-      userId,
-      animalId: e.animalId,
-      level: e.level,
-      count: e.count,
-    })),
+  return prisma.$transaction(async (tx) => {
+    await tx.contestDonation.deleteMany({ where: { contestId, userId } });
+    return tx.contestDonation.createMany({
+      data: entries.map((e) => ({
+        contestId,
+        userId,
+        animalId: e.animalId,
+        level: e.level,
+        count: e.count,
+      })),
+    });
   });
 }

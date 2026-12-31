@@ -15,7 +15,8 @@
       "level": "Niveau",
       "count": "Antal",
       "successSaved": "Indlæg gemt",
-      "errorSaving": "Fejl ved gemning af indlæg"
+      "errorSaving": "Fejl ved gemning af indlæg",
+      "errorLoading": "De eksisterende indlæg kunne ikke indlæses. Genindlæs siden."
     },
     "details": {
       "headline": "Konkurrence-planlægning",

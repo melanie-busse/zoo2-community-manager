@@ -15,7 +15,8 @@
       "level": "Niveau",
       "count": "Aantal",
       "successSaved": "Inzendingen opgeslagen",
-      "errorSaving": "Fout bij opslaan van inzendingen"
+      "errorSaving": "Fout bij opslaan van inzendingen",
+      "errorLoading": "De bestaande inzendingen konden niet worden geladen. Laad de pagina opnieuw."
     },
     "details": {
       "headline": "Wedstrijd-planning",

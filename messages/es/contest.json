@@ -15,7 +15,8 @@
       "level": "Nivel",
       "count": "Cantidad",
       "successSaved": "Entradas guardadas correctamente",
-      "errorSaving": "Error al guardar las entradas"
+      "errorSaving": "Error al guardar las entradas",
+      "errorLoading": "No se han podido cargar las entradas existentes. Vuelve a cargar la página."
     },
     "details": {
       "headline": "Planificación del concurso",

@@ -12,7 +12,7 @@ import {
   getResultsByContestId,
   getMembers,
   getEntriesByContestAndUser,
-  createContestEntries,
+  replaceContestEntries,
 } from "@/service/ContestService";
 
 vi.mock("@/lib/prisma", () => ({
@@ -26,8 +26,9 @@ vi.mock("@/lib/prisma", () => ({
       delete: vi.fn(),
     },
     animal: { findMany: vi.fn() },
-    contestDonation: { findMany: vi.fn(), createMany: vi.fn() },
+    contestDonation: { findMany: vi.fn(), createMany: vi.fn(), deleteMany: vi.fn() },
     user: { findMany: vi.fn() },
+    $transaction: vi.fn(),
   },
 }));
 
@@ -36,6 +37,7 @@ const prismaMock = prisma as any;
 describe("ContestService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.$transaction.mockImplementation((callback: any) => callback(prismaMock));
   });
 
   // ==========================================
@@ -338,8 +340,8 @@ describe("ContestService", () => {
   // createContestEntries
   // ==========================================
 
-  describe("createContestEntries", () => {
-    test("erstellt mehrere Einträge mit korrektem Mapping", async () => {
+  describe("replaceContestEntries", () => {
+    test("ersetzt die bisherigen Einträge des Mitglieds", async () => {
       prismaMock.contestDonation.createMany.mockResolvedValue({ count: 2 });
 
       const entries = [
@@ -347,8 +349,14 @@ describe("ContestService", () => {
         { animalId: 20, level: 8, count: 1 },
       ];
 
-      const result = await createContestEntries(42, 7, entries);
+      const result = await replaceContestEntries(42, 7, entries);
 
+      expect(prismaMock.contestDonation.deleteMany).toHaveBeenCalledWith({
+        where: { contestId: 42, userId: 7 },
+      });
+      expect(prismaMock.contestDonation.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+        prismaMock.contestDonation.createMany.mock.invocationCallOrder[0],
+      );
       expect(prismaMock.contestDonation.createMany).toHaveBeenCalledWith({
         data: [
           { contestId: 42, userId: 7, animalId: 10, level: 5, count: 3 },

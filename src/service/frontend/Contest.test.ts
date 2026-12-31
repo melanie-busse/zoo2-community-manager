@@ -48,12 +48,10 @@ describe("Contest Frontend Service", () => {
       expect(result).toEqual(mockEntries);
     });
 
-    test("gibt leeres Array zurück wenn Response nicht ok ist", async () => {
+    test("wirft einen Fehler, wenn die Einträge nicht geladen werden konnten", async () => {
       mockFetch(false, { message: "Fehler" });
 
-      const result = await getContestEntriesForUser(42, 7);
-
-      expect(result).toEqual([]);
+      await expect(getContestEntriesForUser(42, 7)).rejects.toThrow();
     });
   });
 

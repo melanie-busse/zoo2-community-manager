@@ -15,7 +15,8 @@
       "level": "Niveau",
       "count": "Quantité",
       "successSaved": "Entrées enregistrées avec succès",
-      "errorSaving": "Erreur lors de l'enregistrement des entrées"
+      "errorSaving": "Erreur lors de l'enregistrement des entrées",
+      "errorLoading": "Les entrées existantes n’ont pas pu être chargées. Veuillez recharger la page."
     },
     "details": {
       "headline": "Planification du concours",
