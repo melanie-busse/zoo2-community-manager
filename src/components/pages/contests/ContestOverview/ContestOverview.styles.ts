@@ -50,6 +50,7 @@ export const AnimalCard = styled.div`
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   width: 100%;
   height: 100%;
+  min-width: 0;
 
   span {
     font-size: 0.85rem;
@@ -62,8 +63,7 @@ export const AnimalCard = styled.div`
     -webkit-box-orient: vertical;
     overflow: hidden;
 
-    overflow-wrap: anywhere;
-
+    overflow-wrap: break-word;
     hyphens: auto;
     -webkit-hyphens: auto;
     -moz-hyphens: auto;
@@ -83,17 +83,22 @@ export const SubText = styled.span`
   letter-spacing: 0.5px;
 `;
 
-export const Card = styled.div`
+export const ContestList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const Card = styled.div<{ $disabled?: boolean }>`
   background: ${({ theme }) => theme.colors.ui.white};
   border-radius: 12px;
   padding: 12px;
-  margin-bottom: 12px;
   border: 1px solid ${({ theme }) => theme.colors.ui.border};
   box-shadow: ${({ theme }) => theme.shadows.soft};
   display: flex;
   flex-direction: column;
   gap: 10px;
-  cursor: pointer;
+  cursor: ${({ $disabled }) => ($disabled ? "default" : "pointer")};
 `;
 
 export const CardHeader = styled.div`
@@ -102,6 +107,13 @@ export const CardHeader = styled.div`
   align-items: center;
   border-bottom: 1px solid ${({ theme }) => theme.colors.white[200]};
   padding-bottom: 8px;
+  gap: 12px;
+`;
+
+export const CardActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
 `;
 
 export const DateInfo = styled.div`
@@ -116,32 +128,62 @@ export const DateInfo = styled.div`
   }
 `;
 
-export const AnimalGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 5px 0;
+export const ResultInfo = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 0.9rem;
+  color: ${({ theme }) => theme.colors.grey[600]};
+
+  strong {
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
 `;
 
-export const AnimalItem = styled.div`
+export const AnimalGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px 0;
+
+  @media (min-width: 960px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+`;
+
+export const AnimalItem = styled.div<{ $isSpecialCoat?: boolean; $isChosen?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  background: ${({ theme }) => theme.colors.white[300]};
+  background: ${({ theme, $isSpecialCoat }) =>
+    $isSpecialCoat ? theme.colors.white[200] : theme.colors.white[300]};
   padding: 6px;
   border-radius: 8px;
-  border: 1px solid ${({ theme }) => theme.colors.white[400]};
+  border: 1px solid
+    ${({ theme, $isSpecialCoat }) =>
+      $isSpecialCoat ? theme.colors.primary[600] : theme.colors.white[400]};
+  ${({ theme, $isChosen }) =>
+    $isChosen &&
+    `
+      border-color: ${theme.colors.accent.main};
+      box-shadow: 0 0 0 1px ${theme.colors.accent.main};
+    `}
+  min-width: 0;
 `;
 
 export const TinyName = styled(Name)`
   font-size: 0.7rem;
   margin-top: 4px;
   color: ${({ theme }) => theme.colors.grey[700]};
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
   max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 `;
 
 export const DesktopOnly = styled.div`

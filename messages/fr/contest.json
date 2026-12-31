@@ -15,7 +15,8 @@
       "level": "Niveau",
       "count": "Quantité",
       "successSaved": "Entrées enregistrées avec succès",
-      "errorSaving": "Erreur lors de l'enregistrement des entrées"
+      "errorSaving": "Erreur lors de l'enregistrement des entrées",
+      "errorLoading": "Les entrées existantes n’ont pas pu être chargées. Veuillez recharger la page."
     },
     "details": {
       "headline": "Planification du concours",
@@ -23,7 +24,18 @@
       "rank": "Rang",
       "member": "Membre",
       "points": "Points",
-      "noPosts": "Aucune entrée pour l'instant"
+      "noPosts": "Aucune entrée pour l'instant",
+      "missingPieces": "Pièces manquantes",
+      "missing": "Manquantes",
+      "allComplete": "Tout le monde a terminé",
+      "result": "Résultat :",
+      "pieces": "pièces",
+      "place": "Place :",
+      "selectAnimal": "Sélectionner {name}",
+      "resultSaved": "Résultat enregistré. {count, plural, =0 {Il n’y a pas encore de membres du club.} one {Pièces créditées à # membre.} other {Pièces créditées à # membres.}}",
+      "resultError": "Erreur lors de l'enregistrement du résultat",
+      "selectionError": "Erreur lors de l’enregistrement de la sélection",
+      "selectionLocked": "Le résultat est enregistré, l’animal ne peut donc plus être modifié."
     },
     "table": {
       "period": "Période",
@@ -45,8 +57,8 @@
     "endDate": "Date de fin",
     "activeContest": "Actif",
     "statuesChoise": "Choisir des statues :",
-    "maxStatues": "Maximum 3 statues autorisées",
-    "chooseStatues": "Veuillez sélectionner 3 statues",
+    "maxStatues": "Maximum 5 statues autorisées",
+    "chooseStatues": "Veuillez sélectionner de {min} à {max} statues",
     "specialCoatsChoice": "Choisir la variante de couleur:",
     "endDateBeforeStart": "La date de fin doit être après la date de début",
     "successCreated": "Concours créé avec succès",

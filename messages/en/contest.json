@@ -14,7 +14,18 @@
       "rank": "Rank",
       "member": "Member",
       "points": "Points",
-      "noPosts": "No entries yet"
+      "noPosts": "No entries yet",
+      "missingPieces": "Missing pieces",
+      "missing": "Missing",
+      "allComplete": "Everyone is complete",
+      "result": "Result:",
+      "pieces": "pieces",
+      "place": "Place:",
+      "selectAnimal": "Select {name}",
+      "resultSaved": "Result saved. {count, plural, =0 {There are no club members yet.} one {Pieces credited to # member.} other {Pieces credited to # members.}}",
+      "resultError": "Error saving the result",
+      "selectionError": "Error saving the selection",
+      "selectionLocked": "The result has been saved, so the animal can no longer be changed."
     },
     "entry": {
       "title": "Submit Animals",
@@ -23,7 +34,8 @@
       "level": "Level",
       "count": "Count",
       "successSaved": "Entries saved successfully",
-      "errorSaving": "Error saving entries"
+      "errorSaving": "Error saving entries",
+      "errorLoading": "The existing entries could not be loaded. Please reload the page."
     },
     "table": {
       "period": "Period",
@@ -45,8 +57,8 @@
     "endDate": "End date",
     "activeContest": "Active",
     "statuesChoise": "Choose statues:",
-    "maxStatues": "Maximum 3 statues allowed",
-    "chooseStatues": "Please select 3 statues",
+    "maxStatues": "Maximum 5 statues allowed",
+    "chooseStatues": "Please select {min} to {max} statues",
     "specialCoatsChoice": "Choose color variant:",
     "endDateBeforeStart": "End date must be after start date",
     "successCreated": "Contest created successfully",

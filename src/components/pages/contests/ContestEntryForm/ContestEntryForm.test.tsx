@@ -124,6 +124,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );
@@ -142,6 +143,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );
@@ -161,6 +163,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );
@@ -179,6 +182,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );
@@ -198,6 +202,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );
@@ -216,6 +221,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={true}
       />,
     );
@@ -234,6 +240,7 @@ describe("ContestEntryForm", () => {
         handlers={mockHandlers}
         onSubmit={onSubmit}
         onCancel={onCancel}
+        isLoaded={true}
         isSubmitting={false}
       />,
     );

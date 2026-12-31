@@ -14,7 +14,18 @@
       "rank": "Rang",
       "member": "Mitglied",
       "points": "Punkte",
-      "noPosts": "Noch keine Einträge"
+      "noPosts": "Noch keine Einträge",
+      "missingPieces": "Fehlende Teile",
+      "missing": "Fehlend",
+      "allComplete": "Alle vollständig",
+      "result": "Ergebnis:",
+      "pieces": "Teile",
+      "place": "Platz:",
+      "selectAnimal": "{name} auswählen",
+      "resultSaved": "Ergebnis gespeichert. {count, plural, =0 {Es gibt noch keine Klubmitglieder.} one {Teile für # Mitglied gutgeschrieben.} other {Teile für # Mitglieder gutgeschrieben.}}",
+      "resultError": "Fehler beim Speichern des Ergebnisses",
+      "selectionError": "Fehler beim Speichern der Auswahl",
+      "selectionLocked": "Das Ergebnis ist gespeichert, deshalb kann das Tier nicht mehr geändert werden."
     },
     "entry": {
       "title": "Tiere eintragen",
@@ -23,7 +34,8 @@
       "level": "Level",
       "count": "Anzahl",
       "successSaved": "Einträge erfolgreich gespeichert",
-      "errorSaving": "Fehler beim Speichern der Einträge"
+      "errorSaving": "Fehler beim Speichern der Einträge",
+      "errorLoading": "Die vorhandenen Einträge konnten nicht geladen werden. Bitte lade die Seite neu."
     },
     "table": {
       "period": "Zeitraum",
@@ -45,8 +57,8 @@
     "endDate": "Enddatum",
     "activeContest": "Aktiv",
     "statuesChoise": "Wähle Statuen aus:",
-    "maxStatues": "Maximal 3 Statuen erlaubt",
-    "chooseStatues": "Bitte 3 Statuen auswählen",
+    "maxStatues": "Maximal 5 Statuen erlaubt",
+    "chooseStatues": "Bitte {min} bis {max} Statuen auswählen",
     "specialCoatsChoice": "Farbvariante auswählen:",
     "endDateBeforeStart": "Enddatum muss nach Startdatum liegen",
     "successCreated": "Wettbewerb erfolgreich erstellt",

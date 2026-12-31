@@ -1,10 +1,15 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { GET, POST } from "./route";
-import { getEntriesByContestAndUser, createContestEntries } from "@/service/ContestService";
+import {
+  areContestEntriesClosed,
+  getEntriesByContestAndUser,
+  replaceContestEntries,
+} from "@/service/ContestService";
 
 vi.mock("@/service/ContestService", () => ({
   getEntriesByContestAndUser: vi.fn(),
-  createContestEntries: vi.fn(),
+  replaceContestEntries: vi.fn(),
+  areContestEntriesClosed: vi.fn().mockResolvedValue(false),
 }));
 
 vi.mock("next-intl/server", () => ({
@@ -120,7 +125,7 @@ describe("Contest Entries API Route Handler", () => {
     };
 
     test("speichert Einträge und gibt Status 201 zurück", async () => {
-      vi.mocked(createContestEntries).mockResolvedValue({ count: 2 } as any);
+      vi.mocked(replaceContestEntries).mockResolvedValue({ count: 2 } as any);
 
       const request = new Request("http://localhost:3000/api/contests/42/entries", {
         method: "POST",
@@ -129,9 +134,22 @@ describe("Contest Entries API Route Handler", () => {
       const response = await POST(request, makeParams("42"));
       const data = await response.json();
 
-      expect(createContestEntries).toHaveBeenCalledWith(42, 7, validBody.entries);
+      expect(replaceContestEntries).toHaveBeenCalledWith(42, 7, validBody.entries);
       expect(response.status).toBe(201);
       expect(data.success).toBe(true);
+    });
+
+    test("gibt Status 409 zurück und speichert nichts, sobald ein Tier ausgewählt ist", async () => {
+      vi.mocked(areContestEntriesClosed).mockResolvedValueOnce(true);
+
+      const request = new Request("http://localhost:3000/api/contests/42/entries", {
+        method: "POST",
+        body: JSON.stringify(validBody),
+      });
+      const response = await POST(request, makeParams("42"));
+
+      expect(response.status).toBe(409);
+      expect(replaceContestEntries).not.toHaveBeenCalled();
     });
 
     test("gibt Status 403 zurück wenn keine Session vorhanden", async () => {
@@ -157,14 +175,15 @@ describe("Contest Entries API Route Handler", () => {
       expect(response.status).toBe(400);
     });
 
-    test("gibt Status 400 zurück wenn entries leer ist", async () => {
+    test("erlaubt eine leere Liste, um die letzten Einträge zu entfernen", async () => {
       const request = new Request("http://localhost:3000/api/contests/42/entries", {
         method: "POST",
         body: JSON.stringify({ userId: 7, entries: [] }),
       });
       const response = await POST(request, makeParams("42"));
 
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(201);
+      expect(replaceContestEntries).toHaveBeenCalledWith(42, 7, []);
     });
 
     test("gibt Status 400 zurück wenn contestId keine Zahl ist", async () => {
@@ -178,7 +197,7 @@ describe("Contest Entries API Route Handler", () => {
     });
 
     test("gibt Status 500 zurück wenn der Service einen Fehler wirft", async () => {
-      vi.mocked(createContestEntries).mockRejectedValue(new Error("DB-Fehler"));
+      vi.mocked(replaceContestEntries).mockRejectedValue(new Error("DB-Fehler"));
 
       const request = new Request("http://localhost:3000/api/contests/42/entries", {
         method: "POST",

@@ -34,6 +34,8 @@ interface ContestEntryFormProps {
   onSubmit: (e: React.SubmitEvent) => void;
   onCancel: () => void;
   isSubmitting: boolean;
+  /** False until the existing entries of the member are loaded */
+  isLoaded: boolean;
 }
 
 export default function ContestEntryForm({
@@ -47,6 +49,7 @@ export default function ContestEntryForm({
   onSubmit,
   onCancel,
   isSubmitting,
+  isLoaded,
 }: ContestEntryFormProps) {
   const t = useTranslations("contest");
   const tCommon = useTranslations("common");
@@ -150,7 +153,7 @@ export default function ContestEntryForm({
       <ContestFormStyles.ButtonRow>
         <SubmitButton
           label={isSubmitting ? tCommon("saving") : tCommon("save")}
-          isSubmitting={isSubmitting}
+          isSubmitting={isSubmitting || !isLoaded}
         />
         <ContestFormStyles.CancelButton type="button" onClick={onCancel}>
           {tCommon("messages.cancel")}

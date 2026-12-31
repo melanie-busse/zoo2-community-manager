@@ -131,16 +131,17 @@ model AnimalText {
 }
 
 model User {
-  id              Int               @unique @default(autoincrement())
-  name            String?           @db.VarChar(255)
-  upjersname      String?           @db.VarChar(255)
-  email           String?           @unique @db.VarChar(255)
-  image           String?           @db.Text
-  roleId          Int
-  last_login      DateTime?         @default(now()) @db.DateTime(0)
-  discordId       String            @unique(map: "discordId") @db.VarChar(255)
-  contestdonation ContestDonation[]
-  role            Role              @relation(fields: [roleId], references: [id])
+  id                  Int                   @unique @default(autoincrement())
+  name                String?               @db.VarChar(255)
+  upjersname          String?               @db.VarChar(255)
+  email               String?               @unique @db.VarChar(255)
+  image               String?               @db.Text
+  roleId              Int
+  last_login          DateTime?             @default(now()) @db.DateTime(0)
+  discordId           String                @unique(map: "discordId") @db.VarChar(255)
+  contestdonation     ContestDonation[]
+  contestpiecebooking ContestPieceBooking[]
+  role                Role                  @relation(fields: [roleId], references: [id])
 
   @@index([roleId], map: "user_roleId_fkey")
   @@map("user")
@@ -167,13 +168,18 @@ model RolesText {
 }
 
 model Contest {
-  id                 Int                  @id @unique(map: "contests") @default(autoincrement())
-  startDate          DateTime
-  endDate            DateTime
-  active             Int                  @db.TinyInt
-  contestdonation    ContestDonation[]
-  conteststatue      ContestStatue[]
-  contestspecialcoat ContestSpecialCoat[]
+  id                  Int                   @id @unique(map: "contests") @default(autoincrement())
+  startDate           DateTime
+  endDate             DateTime
+  active              Int                   @db.TinyInt
+  /// The statue or special coat the club chose. No more entries are accepted once it is set.
+  selectedType        ContestItemType?
+  /// animalId for STATUE, specialCoatId for SPECIAL_COAT
+  selectedItemId      Int?
+  contestdonation     ContestDonation[]
+  conteststatue       ContestStatue[]
+  contestspecialcoat  ContestSpecialCoat[]
+  contestpiecebooking ContestPieceBooking[]
 
   @@map("contest")
 }
@@ -233,15 +239,41 @@ model ContestDonation {
 }
 
 model ContestStatue {
-  id        Int     @id @default(autoincrement())
-  contestId Int
-  animalId  Int
-  animal    Animal  @relation(fields: [animalId], references: [id], onDelete: Cascade, map: "contestStatue_animalId_fkey")
-  contest   Contest @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestStatue_contestId_fkey")
+  id           Int     @id @default(autoincrement())
+  contestId    Int
+  animalId     Int
+  resultPieces Int?
+  place        Int?
+  animal       Animal  @relation(fields: [animalId], references: [id], onDelete: Cascade, map: "contestStatue_animalId_fkey")
+  contest      Contest @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestStatue_contestId_fkey")
 
   @@index([animalId], map: "conteststatue_animalId_fkey")
   @@index([contestId], map: "conteststatue_contestId_fkey")
   @@map("conteststatue")
+}
+
+/// Puzzle pieces a contest result added to a member's inventory. Saving the same
+/// result again replaces this amount instead of adding it a second time.
+model ContestPieceBooking {
+  id        Int             @id @default(autoincrement())
+  contestId Int
+  userId    Int
+  type      ContestItemType
+  /// animalId for STATUE, specialCoatId for SPECIAL_COAT
+  itemId    Int
+  pieces    Int
+  updatedAt DateTime        @default(now()) @updatedAt
+  contest   Contest         @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestPieceBooking_contestId_fkey")
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade, map: "contestPieceBooking_userId_fkey")
+
+  @@unique([contestId, type, itemId, userId], map: "contestPieceBooking_item_user_key")
+  @@index([userId], map: "contestPieceBooking_userId_idx")
+  @@map("contestpiecebooking")
+}
+
+enum ContestItemType {
+  STATUE
+  SPECIAL_COAT
 }
 
 model PriceType {
@@ -294,6 +326,8 @@ model ContestSpecialCoat {
   id            Int         @id @default(autoincrement())
   contestId     Int
   specialCoatId Int
+  resultPieces  Int?
+  place         Int?
   contest       Contest     @relation(fields: [contestId], references: [id], onDelete: Cascade, map: "contestSpecialCoat_contestId_fkey")
   specialcoat   SpecialCoat @relation(fields: [specialCoatId], references: [id], onDelete: Cascade, map: "contestSpecialCoat_specialCoatId_fkey")
 

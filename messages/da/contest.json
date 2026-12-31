@@ -15,7 +15,8 @@
       "level": "Niveau",
       "count": "Antal",
       "successSaved": "Indlæg gemt",
-      "errorSaving": "Fejl ved gemning af indlæg"
+      "errorSaving": "Fejl ved gemning af indlæg",
+      "errorLoading": "De eksisterende indlæg kunne ikke indlæses. Genindlæs siden."
     },
     "details": {
       "headline": "Konkurrence-planlægning",
@@ -23,7 +24,18 @@
       "rank": "Placering",
       "member": "Medlem",
       "points": "Point",
-      "noPosts": "Ingen indlæg endnu"
+      "noPosts": "Ingen indlæg endnu",
+      "missingPieces": "Manglende brikker",
+      "missing": "Mangler",
+      "allComplete": "Alle er komplette",
+      "result": "Resultat:",
+      "pieces": "brikker",
+      "place": "Placering:",
+      "selectAnimal": "Vælg {name}",
+      "resultSaved": "Resultatet er gemt. {count, plural, =0 {Der er endnu ingen klubmedlemmer.} one {Brikker godskrevet # medlem.} other {Brikker godskrevet # medlemmer.}}",
+      "resultError": "Fejl ved gemning af resultatet",
+      "selectionError": "Fejl ved gemning af valget",
+      "selectionLocked": "Resultatet er gemt, så dyret kan ikke længere ændres."
     },
     "table": {
       "period": "Periode",
@@ -45,8 +57,8 @@
     "endDate": "Slutdato",
     "activeContest": "Aktiv",
     "statuesChoise": "Vælg statuer:",
-    "maxStatues": "Maksimalt 4 statuer tilladt",
-    "chooseStatues": "Vælg venligst 3 eller 4 statuer",
+    "maxStatues": "Maksimalt 5 statuer tilladt",
+    "chooseStatues": "Vælg venligst {min} til {max} statuer",
     "specialCoatsChoice": "Vælg farvevarianter:",
     "endDateBeforeStart": "Slutdatoen skal være efter startdatoen",
     "successCreated": "Konkurrence oprettet",

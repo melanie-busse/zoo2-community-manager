@@ -114,7 +114,7 @@
           "Kontodaten: Discord-ID, Anzeigename, E-Mail-Adresse, Adresse des Profilbilds, Zeitpunkt der ersten Anmeldung und deine Rolle",
           "dein Spielname bei upjers, falls er hinterlegt ist",
           "Inventardaten, die du selbst einträgst, zum Beispiel Tiere, Farbvarianten, Statuen, Gehege, Regionen und Sammelalben",
-          "Beiträge zu Klub-Wettbewerben: Tier, Level, Anzahl und Zeitpunkt",
+          "Beiträge zu Klub-Wettbewerben: Tier, Level, Anzahl und Zeitpunkt sowie die dir aus dem Ergebnis gutgeschriebenen Puzzleteile",
           "Zweck: Verwaltung deines Kontos, deines Inventars und der Klub-Wettbewerbe",
           "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der gemeinsamen Planung der Wettbewerbe im Klub)"
         ]
@@ -123,7 +123,7 @@
         "id": "visibility",
         "title": "7. Wer deine Daten sehen kann",
         "paragraphs": [
-          "Dein Anzeigename, dein Spielname und deine Wettbewerbsbeiträge sind für andere Klubmitglieder sichtbar. Über den Demo-Zugang „Bürgermeister“ sind nur die Wettbewerbsbeiträge sichtbar. Die Namen werden dort durch neutrale Bezeichnungen wie „Mitglied 1“ ersetzt. Deine E-Mail-Adresse wird anderen Nutzern nicht angezeigt.",
+          "Dein Anzeigename, dein Spielname, deine Wettbewerbsbeiträge und die dir noch fehlenden Puzzleteile für Statuen und Farbvarianten der Wettbewerbe sind für andere Klubmitglieder sichtbar. Über den Demo-Zugang „Bürgermeister“ sind nur die Wettbewerbsbeiträge und die fehlenden Puzzleteile sichtbar. Die Namen werden dort durch neutrale Bezeichnungen wie „Mitglied 1“ ersetzt. Deine E-Mail-Adresse wird anderen Nutzern nicht angezeigt.",
           "Ich verkaufe keine Daten und gebe sie nur an die in dieser Erklärung genannten Dienste weiter oder wenn ich gesetzlich dazu verpflichtet bin."
         ]
       },

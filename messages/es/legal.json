@@ -114,7 +114,7 @@
           "Datos de la cuenta: ID de Discord, nombre visible, correo electrónico, dirección de la foto de perfil, momento del primer inicio de sesión y tu rol",
           "tu nombre de jugador en upjers, si se ha indicado",
           "datos de inventario que introduces tú, por ejemplo animales, variantes de color, estatuas, recintos, regiones y álbumes de colección",
-          "aportaciones a los concursos del club: animal, nivel, cantidad y momento",
+          "aportaciones a los concursos del club: animal, nivel, cantidad y momento, así como las piezas de puzle que se te abonan por el resultado",
           "Finalidad: gestión de tu cuenta, tu inventario y los concursos del club",
           "Base jurídica: art. 6.1 b) RGPD y art. 6.1 f) RGPD (interés legítimo en planificar juntos los concursos del club)"
         ]
@@ -123,7 +123,7 @@
         "id": "visibility",
         "title": "7. Quién puede ver tus datos",
         "paragraphs": [
-          "Tu nombre visible, tu nombre de jugador y tus aportaciones a los concursos son visibles para los demás miembros del club. Con el acceso de demostración «Alcalde» solo se ven las aportaciones a los concursos. Los nombres se sustituyen allí por denominaciones neutras como «Miembro 1». Tu correo electrónico no se muestra a otros usuarios.",
+          "Tu nombre visible, tu nombre de jugador, tus aportaciones a los concursos y las piezas de puzle que aún te faltan para las estatuas y variantes de color de los concursos son visibles para los demás miembros del club. Con el acceso de demostración «Alcalde» solo se ven las aportaciones a los concursos y las piezas de puzle que faltan. Los nombres se sustituyen allí por denominaciones neutras como «Miembro 1». Tu correo electrónico no se muestra a otros usuarios.",
           "No vendo datos y solo los comunico a los servicios mencionados en esta política o cuando la ley me obliga a ello."
         ]
       },

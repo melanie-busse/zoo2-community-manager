@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { calculateAnimalStats, getStatueImagePath } from "./ContestUtil";
+import { calculateAnimalStats, calculateMissingPieces, calculatePieceCredit, getContestResult, getStatueImagePath } from "./ContestUtil";
 
 const makeDonation = (
   animalId: number,
@@ -106,5 +106,108 @@ describe("getStatueImagePath", () => {
   test("liefert undefined ohne Biom oder Identifier", () => {
     expect(getStatueImagePath({ id: 1, identifier: "lion", biome: null } as any)).toBeUndefined();
     expect(getStatueImagePath(null)).toBeUndefined();
+  });
+});
+
+describe("calculateMissingPieces", () => {
+  const member = (id: number, name: string | null, upjersname: string | null = null) => ({
+    id,
+    name,
+    upjersname,
+  });
+
+  test("zeigt nur Mitglieder mit fehlenden Teilen, die wenigsten zuerst", () => {
+    const members = [member(1, "Zoe"), member(2, "Anna"), member(3, "Bea"), member(4, "Carl")];
+    const inventory = [
+      { userid: 1, puzzlePieces: 75 },
+      { userid: 2, puzzlePieces: 40 },
+      { userid: 3, puzzlePieces: 75 },
+      { userid: 4, puzzlePieces: 100 },
+    ];
+
+    expect(calculateMissingPieces(members, inventory)).toEqual([
+      { userId: 3, name: "Bea", missing: 25 },
+      { userId: 1, name: "Zoe", missing: 25 },
+      { userId: 2, name: "Anna", missing: 60 },
+    ]);
+  });
+
+  test("wertet null und fehlende Einträge als 0 Teile", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna"), member(2, "Bea")],
+      [{ userid: 1, puzzlePieces: null }],
+    );
+    expect(result.map((entry) => entry.missing)).toEqual([100, 100]);
+  });
+
+  test("begrenzt Werte unter 0 und über 100", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna"), member(2, "Bea")],
+      [
+        { userid: 1, puzzlePieces: -20 },
+        { userid: 2, puzzlePieces: 130 },
+      ],
+    );
+    expect(result).toEqual([{ userId: 1, name: "Anna", missing: 100 }]);
+  });
+
+  test("ignoriert Einträge ohne Mitglied und nutzt einen Ersatznamen", () => {
+    const result = calculateMissingPieces(
+      [member(1, "Anna", "Anna99"), member(2, null)],
+      [
+        { userid: 1, puzzlePieces: 90 },
+        { userid: 99, puzzlePieces: 5 },
+      ],
+    );
+    expect(result.map((entry) => entry.name)).toEqual(["Anna99", "User #2"]);
+  });
+});
+
+describe("calculatePieceCredit", () => {
+  test.each([
+    // existing, credited before, earned -> inventory, credited
+    [60, 0, 20, 80, 20],
+    [90, 0, 20, 100, 10],
+    [null, 0, 20, 20, 20],
+    [100, 0, 20, 100, 0],
+    // saved again: unchanged, corrected upwards, corrected downwards
+    [80, 20, 20, 80, 20],
+    [80, 20, 25, 85, 25],
+    [100, 10, 5, 95, 5],
+    // member lowered the inventory in between
+    [5, 20, 20, 20, 20],
+  ])("%s Teile (davon %s gebucht) + %s = %s", (existing, credited, earned, pieces, booked) => {
+    expect(calculatePieceCredit(existing, credited, earned)).toEqual({
+      puzzlePieces: pieces,
+      credited: booked,
+    });
+  });
+});
+
+describe("getContestResult", () => {
+  const contest = {
+    selectedType: "STATUE",
+    selectedItemId: 7,
+    // Same ID on purpose: the type decides which one is meant
+    conteststatue: [{ animalId: 7, resultPieces: 0, place: 4 }],
+    contestspecialcoat: [{ specialCoatId: 7, resultPieces: 20, place: 1 }],
+  } as any;
+
+  test("liefert das Ergebnis des ausgewählten Tiers, auch bei 0 Teilen", () => {
+    expect(getContestResult(contest)).toEqual({ type: "STATUE", itemId: 7, pieces: 0, place: 4 });
+    expect(getContestResult({ ...contest, selectedType: "SPECIAL_COAT" })).toMatchObject({
+      pieces: 20,
+      place: 1,
+    });
+  });
+
+  test("liefert null ohne Auswahl oder ohne Ergebnis", () => {
+    expect(getContestResult({ ...contest, selectedType: null, selectedItemId: null })).toBeNull();
+    expect(
+      getContestResult({
+        ...contest,
+        conteststatue: [{ animalId: 7, resultPieces: null, place: null }],
+      }),
+    ).toBeNull();
   });
 });

@@ -37,6 +37,11 @@
     "create_error": "Fejl ved oprettelse af konkurrence",
     "update_error": "Fejl ved opdatering af konkurrence",
     "delete_error": "Fejl ved sletning af konkurrence",
-    "entry_error": "Fejl ved gemning af indlæg"
+    "entry_error": "Fejl ved gemning af indlæg",
+    "result_error": "Fejl ved gemning af resultatet",
+    "invalid_result": "Ugyldigt resultat eller ugyldig placering",
+    "selection_error": "Fejl ved gemning af valget",
+    "entries_closed": "Dyret til denne konkurrence er valgt. Der kan ikke længere indsendes dyr.",
+    "selection_locked": "Resultatet er gemt, så dyret kan ikke længere ændres."
   }
 }

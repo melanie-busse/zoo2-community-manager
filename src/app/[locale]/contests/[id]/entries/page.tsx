@@ -27,6 +27,11 @@ export default async function ContestEntriesPage({ params }: PageProps) {
     notFound();
   }
 
+  // Once the club has chosen an animal, nobody can submit animals anymore
+  if (contest.selectedType) {
+    redirect(`/${locale}/contests/${id}`);
+  }
+
   // The demo login must not receive real names, so they are replaced on the server
   let visibleMembers = members;
   if (!isMember) {

@@ -15,7 +15,8 @@
       "level": "Nivel",
       "count": "Cantidad",
       "successSaved": "Entradas guardadas correctamente",
-      "errorSaving": "Error al guardar las entradas"
+      "errorSaving": "Error al guardar las entradas",
+      "errorLoading": "No se han podido cargar las entradas existentes. Vuelve a cargar la página."
     },
     "details": {
       "headline": "Planificación del concurso",
@@ -23,7 +24,18 @@
       "rank": "Rango",
       "member": "Miembro",
       "points": "Puntos",
-      "noPosts": "Aún no hay entradas"
+      "noPosts": "Aún no hay entradas",
+      "missingPieces": "Piezas que faltan",
+      "missing": "Faltan",
+      "allComplete": "Todos completos",
+      "result": "Resultado:",
+      "pieces": "piezas",
+      "place": "Puesto:",
+      "selectAnimal": "Seleccionar {name}",
+      "resultSaved": "Resultado guardado. {count, plural, =0 {Todavía no hay miembros del club.} one {Piezas abonadas a # miembro.} other {Piezas abonadas a # miembros.}}",
+      "resultError": "Error al guardar el resultado",
+      "selectionError": "Error al guardar la selección",
+      "selectionLocked": "El resultado está guardado, por lo que ya no se puede cambiar el animal."
     },
     "table": {
       "period": "Período",
@@ -45,8 +57,8 @@
     "endDate": "Fecha de fin",
     "activeContest": "Activo",
     "statuesChoise": "Elige estatuas:",
-    "maxStatues": "Máximo 3 estatuas permitidas",
-    "chooseStatues": "Por favor selecciona 3 estatuas",
+    "maxStatues": "Máximo 5 estatuas permitidas",
+    "chooseStatues": "Por favor selecciona de {min} a {max} estatuas",
     "specialCoatsChoice": "Seleccionar variante de color:",
     "endDateBeforeStart": "La fecha de fin debe ser posterior a la fecha de inicio",
     "successCreated": "Concurso creado correctamente",

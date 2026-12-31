@@ -3,7 +3,11 @@ import { getServerSession } from "next-auth/next";
 import { getTranslations } from "next-intl/server";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { createContestEntries, getEntriesByContestAndUser } from "@/service/ContestService";
+import {
+  areContestEntriesClosed,
+  getEntriesByContestAndUser,
+  replaceContestEntries,
+} from "@/service/ContestService";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -60,11 +64,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const body = await request.json();
     const { userId, entries } = body;
 
-    if (!userId || !Array.isArray(entries) || entries.length === 0) {
+    // An empty list is valid: it removes the last entries of the member
+    if (!userId || !Array.isArray(entries)) {
       return NextResponse.json({ message: t("errors.invalid_id") }, { status: 400 });
     }
 
-    await createContestEntries(contestId, parseInt(userId), entries);
+    if (await areContestEntriesClosed(contestId)) {
+      return NextResponse.json({ message: t("contest.entries_closed") }, { status: 409 });
+    }
+
+    await replaceContestEntries(contestId, parseInt(userId), entries);
 
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {

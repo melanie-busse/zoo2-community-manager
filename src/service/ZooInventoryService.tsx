@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
+import { CLUB_MEMBER_FILTER } from "@/utils/roleUtils";
 
 export async function getZooInventoryForUser(userId: number | string) {
   const numericUserId = typeof userId === "string" ? parseInt(userId, 10) : userId;
@@ -197,4 +198,24 @@ export async function updateZooInventoryStatue(
       regionId: field === "regionId" ? parsedValue : null,
     },
   });
+}
+
+/** Puzzle pieces of all club members (Admin to Member) for the given statues and special coats. */
+export async function getClubPuzzlePieces(animalIds: number[], specialCoatIds: number[]) {
+  const [members, statues, specialCoats] = await Promise.all([
+    prisma.user.findMany({
+      where: CLUB_MEMBER_FILTER,
+      select: { id: true, name: true, upjersname: true },
+    }),
+    prisma.zooInventoryStatue.findMany({
+      where: { animalId: { in: animalIds } },
+      select: { animalId: true, userid: true, puzzlePieces: true },
+    }),
+    prisma.zooInventoryContestSpecialCoat.findMany({
+      where: { specialCoatId: { in: specialCoatIds } },
+      select: { specialCoatId: true, userid: true, puzzlePieces: true },
+    }),
+  ]);
+
+  return { members, statues, specialCoats };
 }
