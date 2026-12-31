@@ -47,3 +47,16 @@ export interface ContestMissingPieces {
   statues: Record<number, MissingPiecesEntry[]>;
   specialCoats: Record<number, MissingPiecesEntry[]>;
 }
+
+export type ContestItemType = "STATUE" | "SPECIAL_COAT";
+
+export interface ContestSelection {
+  type: ContestItemType;
+  /** animalId for STATUE, specialCoatId for SPECIAL_COAT */
+  itemId: number;
+}
+
+export interface ContestResultInput extends ContestSelection {
+  pieces: number;
+  place: number;
+}

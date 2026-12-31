@@ -3,7 +3,11 @@ import { getServerSession } from "next-auth/next";
 import { getTranslations } from "next-intl/server";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { deleteContest, updateContest } from "@/service/ContestService";
+import {
+  ContestSelectionLockedError,
+  deleteContest,
+  updateContest,
+} from "@/service/ContestService";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -32,6 +36,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     return NextResponse.json({ success: true, contest: result }, { status: 200 });
   } catch (error) {
+    if (error instanceof ContestSelectionLockedError) {
+      return NextResponse.json({ message: t("contest.selection_locked") }, { status: 409 });
+    }
     console.error("API Error [Contests]:", error);
     return NextResponse.json({ message: t("contest.update_error") }, { status: 500 });
   }

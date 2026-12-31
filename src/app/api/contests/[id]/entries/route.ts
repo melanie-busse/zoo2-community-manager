@@ -3,7 +3,11 @@ import { getServerSession } from "next-auth/next";
 import { getTranslations } from "next-intl/server";
 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { getEntriesByContestAndUser, replaceContestEntries } from "@/service/ContestService";
+import {
+  areContestEntriesClosed,
+  getEntriesByContestAndUser,
+  replaceContestEntries,
+} from "@/service/ContestService";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -63,6 +67,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     // An empty list is valid: it removes the last entries of the member
     if (!userId || !Array.isArray(entries)) {
       return NextResponse.json({ message: t("errors.invalid_id") }, { status: 400 });
+    }
+
+    if (await areContestEntriesClosed(contestId)) {
+      return NextResponse.json({ message: t("contest.entries_closed") }, { status: 409 });
     }
 
     await replaceContestEntries(contestId, parseInt(userId), entries);

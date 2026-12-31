@@ -37,6 +37,11 @@
     "create_error": "Error al crear el concurso",
     "update_error": "Error al actualizar el concurso",
     "delete_error": "Error al eliminar el concurso",
-    "entry_error": "Error al guardar las entradas"
+    "entry_error": "Error al guardar las entradas",
+    "result_error": "Error al guardar el resultado",
+    "invalid_result": "Resultado o puesto no válido",
+    "selection_error": "Error al guardar la selección",
+    "entries_closed": "El animal de este concurso ya está elegido. Ya no se pueden enviar animales.",
+    "selection_locked": "El resultado está guardado, por lo que ya no se puede cambiar el animal."
   }
 }

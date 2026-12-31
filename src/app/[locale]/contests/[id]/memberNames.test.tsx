@@ -104,6 +104,13 @@ describe("member names on the contest pages", () => {
     });
   });
 
+  test("the entries page redirects to the contest once an animal is chosen", async () => {
+    loginAs("Member", 4);
+    vi.mocked(getContestById).mockResolvedValue({ id: 42, selectedType: "STATUE" } as any);
+
+    await expect(ContestEntriesPage(props)).rejects.toThrow("redirect:/de/contests/42");
+  });
+
   test.each(pages)("%s: club members see the real names", async (_name, Page) => {
     loginAs("Member", 4);
 

@@ -37,6 +37,11 @@
     "create_error": "Fehler beim Erstellen des Contests",
     "update_error": "Fehler beim Aktualisieren des Contests",
     "delete_error": "Fehler beim Löschen",
-    "entry_error": "Fehler beim Speichern der Einträge"
+    "entry_error": "Fehler beim Speichern der Einträge",
+    "result_error": "Fehler beim Speichern des Ergebnisses",
+    "invalid_result": "Ungültiges Ergebnis oder ungültiger Platz",
+    "selection_error": "Fehler beim Speichern der Auswahl",
+    "entries_closed": "Das Tier für diesen Wettbewerb steht fest. Es können keine Tiere mehr eingetragen werden.",
+    "selection_locked": "Das Ergebnis ist gespeichert, deshalb kann das Tier nicht mehr geändert werden."
   }
 }

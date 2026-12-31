@@ -37,6 +37,11 @@
     "create_error": "Fout bij het aanmaken van wedstrijd",
     "update_error": "Fout bij het bijwerken van wedstrijd",
     "delete_error": "Fout bij het verwijderen van wedstrijd",
-    "entry_error": "Fout bij opslaan van inzendingen"
+    "entry_error": "Fout bij opslaan van inzendingen",
+    "result_error": "Fout bij het opslaan van het resultaat",
+    "invalid_result": "Ongeldig resultaat of ongeldige plaats",
+    "selection_error": "Fout bij het opslaan van de keuze",
+    "entries_closed": "Het dier voor deze wedstrijd is gekozen. Er kunnen geen dieren meer worden ingediend.",
+    "selection_locked": "Het resultaat is opgeslagen, dus het dier kan niet meer worden gewijzigd."
   }
 }

@@ -27,7 +27,15 @@
       "noPosts": "Aucune entrée pour l'instant",
       "missingPieces": "Pièces manquantes",
       "missing": "Manquantes",
-      "allComplete": "Tout le monde a terminé"
+      "allComplete": "Tout le monde a terminé",
+      "result": "Résultat :",
+      "pieces": "pièces",
+      "place": "Place :",
+      "selectAnimal": "Sélectionner {name}",
+      "resultSaved": "Résultat enregistré. {count, plural, =0 {Il n’y a pas encore de membres du club.} one {Pièces créditées à # membre.} other {Pièces créditées à # membres.}}",
+      "resultError": "Erreur lors de l'enregistrement du résultat",
+      "selectionError": "Erreur lors de l’enregistrement de la sélection",
+      "selectionLocked": "Le résultat est enregistré, l’animal ne peut donc plus être modifié."
     },
     "table": {
       "period": "Période",

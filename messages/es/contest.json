@@ -27,7 +27,15 @@
       "noPosts": "Aún no hay entradas",
       "missingPieces": "Piezas que faltan",
       "missing": "Faltan",
-      "allComplete": "Todos completos"
+      "allComplete": "Todos completos",
+      "result": "Resultado:",
+      "pieces": "piezas",
+      "place": "Puesto:",
+      "selectAnimal": "Seleccionar {name}",
+      "resultSaved": "Resultado guardado. {count, plural, =0 {Todavía no hay miembros del club.} one {Piezas abonadas a # miembro.} other {Piezas abonadas a # miembros.}}",
+      "resultError": "Error al guardar el resultado",
+      "selectionError": "Error al guardar la selección",
+      "selectionLocked": "El resultado está guardado, por lo que ya no se puede cambiar el animal."
     },
     "table": {
       "period": "Período",

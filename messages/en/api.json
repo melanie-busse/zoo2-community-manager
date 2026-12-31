@@ -37,6 +37,11 @@
     "create_error": "Error creating contest",
     "update_error": "Error updating contest",
     "delete_error": "Error deleting contest",
-    "entry_error": "Error saving entries"
+    "entry_error": "Error saving entries",
+    "result_error": "Error saving the result",
+    "invalid_result": "Invalid result or place",
+    "selection_error": "Error saving the selection",
+    "entries_closed": "The animal for this contest has been chosen. No more animals can be submitted.",
+    "selection_locked": "The result has been saved, so the animal can no longer be changed."
   }
 }

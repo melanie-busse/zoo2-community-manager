@@ -17,7 +17,15 @@
       "noPosts": "Noch keine Einträge",
       "missingPieces": "Fehlende Teile",
       "missing": "Fehlend",
-      "allComplete": "Alle vollständig"
+      "allComplete": "Alle vollständig",
+      "result": "Ergebnis:",
+      "pieces": "Teile",
+      "place": "Platz:",
+      "selectAnimal": "{name} auswählen",
+      "resultSaved": "Ergebnis gespeichert. {count, plural, =0 {Es gibt noch keine Klubmitglieder.} one {Teile für # Mitglied gutgeschrieben.} other {Teile für # Mitglieder gutgeschrieben.}}",
+      "resultError": "Fehler beim Speichern des Ergebnisses",
+      "selectionError": "Fehler beim Speichern der Auswahl",
+      "selectionLocked": "Das Ergebnis ist gespeichert, deshalb kann das Tier nicht mehr geändert werden."
     },
     "entry": {
       "title": "Tiere eintragen",

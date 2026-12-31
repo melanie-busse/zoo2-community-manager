@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { calculateAnimalStats, calculateMissingPieces, getStatueImagePath } from "./ContestUtil";
+import { calculateAnimalStats, calculateMissingPieces, calculatePieceCredit, getStatueImagePath } from "./ContestUtil";
 
 const makeDonation = (
   animalId: number,
@@ -160,5 +160,26 @@ describe("calculateMissingPieces", () => {
       ],
     );
     expect(result.map((entry) => entry.name)).toEqual(["Anna99", "User #2"]);
+  });
+});
+
+describe("calculatePieceCredit", () => {
+  test.each([
+    // existing, credited before, earned -> inventory, credited
+    [60, 0, 20, 80, 20],
+    [90, 0, 20, 100, 10],
+    [null, 0, 20, 20, 20],
+    [100, 0, 20, 100, 0],
+    // saved again: unchanged, corrected upwards, corrected downwards
+    [80, 20, 20, 80, 20],
+    [80, 20, 25, 85, 25],
+    [100, 10, 5, 95, 5],
+    // member lowered the inventory in between
+    [5, 20, 20, 20, 20],
+  ])("%s Teile (davon %s gebucht) + %s = %s", (existing, credited, earned, pieces, booked) => {
+    expect(calculatePieceCredit(existing, credited, earned)).toEqual({
+      puzzlePieces: pieces,
+      credited: booked,
+    });
   });
 });

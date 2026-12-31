@@ -94,3 +94,15 @@ export function calculateMissingPieces(
         a.missing - b.missing || a.name.localeCompare(b.name, locale, { numeric: true }),
     );
 }
+
+/**
+ * Adds the pieces won in a contest to a member's inventory, up to the pieces needed.
+ * `credited` is what this contest already added earlier. It is taken off first, so saving a
+ * result again corrects the amount instead of adding it twice.
+ */
+export function calculatePieceCredit(existing: number | null, credited: number, earned: number) {
+  const before = Math.max(0, (existing ?? 0) - credited);
+  const puzzlePieces = Math.min(PUZZLE_PIECES_TO_COMPLETE, before + earned);
+
+  return { puzzlePieces, credited: Math.max(0, puzzlePieces - before) };
+}

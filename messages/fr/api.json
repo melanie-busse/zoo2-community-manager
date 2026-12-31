@@ -37,6 +37,11 @@
     "create_error": "Erreur lors de la création du concours",
     "update_error": "Erreur lors de la mise à jour du concours",
     "delete_error": "Erreur lors de la suppression du concours",
-    "entry_error": "Erreur lors de l'enregistrement des entrées"
+    "entry_error": "Erreur lors de l'enregistrement des entrées",
+    "result_error": "Erreur lors de l'enregistrement du résultat",
+    "invalid_result": "Résultat ou place invalide",
+    "selection_error": "Erreur lors de l’enregistrement de la sélection",
+    "entries_closed": "L’animal de ce concours est choisi. Il n’est plus possible de soumettre des animaux.",
+    "selection_locked": "Le résultat est enregistré, l’animal ne peut donc plus être modifié."
   }
 }

@@ -13,6 +13,10 @@ import {
   getMembers,
   getEntriesByContestAndUser,
   replaceContestEntries,
+  ContestSelectionLockedError,
+  saveContestResult,
+  setContestSelection,
+  areContestEntriesClosed,
 } from "@/service/ContestService";
 
 vi.mock("@/lib/prisma", () => ({
@@ -21,6 +25,7 @@ vi.mock("@/lib/prisma", () => ({
     contest: {
       findMany: vi.fn(),
       findUnique: vi.fn(),
+      updateMany: vi.fn(),
       create: vi.fn(),
       update: vi.fn(),
       delete: vi.fn(),
@@ -28,6 +33,11 @@ vi.mock("@/lib/prisma", () => ({
     animal: { findMany: vi.fn() },
     contestDonation: { findMany: vi.fn(), createMany: vi.fn(), deleteMany: vi.fn() },
     user: { findMany: vi.fn() },
+    contestStatue: { findMany: vi.fn(), updateMany: vi.fn() },
+    contestSpecialCoat: { findMany: vi.fn(), updateMany: vi.fn() },
+    contestPieceBooking: { findMany: vi.fn(), upsert: vi.fn() },
+    zooInventoryStatue: { findMany: vi.fn(), upsert: vi.fn() },
+    zooInventoryContestSpecialCoat: { findMany: vi.fn(), upsert: vi.fn() },
     $transaction: vi.fn(),
   },
 }));
@@ -188,14 +198,16 @@ describe("ContestService", () => {
   // ==========================================
 
   describe("updateContest", () => {
-    test("aktualisiert Contest und ersetzt Statuen und SpecialCoats", async () => {
+    test("aktualisiert Contest und behält weiterhin gewählte Statuen und SpecialCoats", async () => {
       prismaMock.contest.update.mockResolvedValue({ id: 1 });
+      prismaMock.contestStatue.findMany.mockResolvedValue([{ animalId: 3 }, { animalId: 9 }]);
+      prismaMock.contestSpecialCoat.findMany.mockResolvedValue([]);
 
       const data = {
         startDate: "2026-03-01",
         endDate: "2026-09-30",
         active: true,
-        statuenIds: [3],
+        statuenIds: [3, 4],
         specialCoatIds: [7],
       };
 
@@ -207,10 +219,192 @@ describe("ContestService", () => {
           startDate: new Date("2026-03-01"),
           endDate: new Date("2026-09-30"),
           active: 1,
-          conteststatue: { deleteMany: {}, create: [{ animalId: 3 }] },
-          contestspecialcoat: { deleteMany: {}, create: [{ specialCoatId: 7 }] },
+          conteststatue: {
+            deleteMany: { animalId: { notIn: [3, 4] } },
+            create: [{ animalId: 4 }],
+          },
+          contestspecialcoat: {
+            deleteMany: { specialCoatId: { notIn: [7] } },
+            create: [{ specialCoatId: 7 }],
+          },
         }),
       });
+    });
+  });
+
+  // ==========================================
+  // setContestSelection
+  // ==========================================
+
+  describe("setContestSelection", () => {
+    const contest = {
+      id: 5,
+      selectedType: null as string | null,
+      selectedItemId: null as number | null,
+      conteststatue: [{ animalId: 3, resultPieces: null as number | null }],
+      contestspecialcoat: [{ specialCoatId: 7, resultPieces: null }],
+    };
+
+    test.each([
+      { type: "STATUE", itemId: 3 },
+      { type: "SPECIAL_COAT", itemId: 7 },
+    ] as const)("speichert %j", async (selection) => {
+      prismaMock.contest.findUnique.mockResolvedValue(contest);
+
+      expect(await setContestSelection(5, selection)).toBe(true);
+      expect(prismaMock.contest.update).toHaveBeenCalledWith({
+        where: { id: 5 },
+        data: { selectedType: selection.type, selectedItemId: selection.itemId },
+      });
+    });
+
+    test("leert die Auswahl mit null", async () => {
+      prismaMock.contest.findUnique.mockResolvedValue({
+        ...contest,
+        selectedType: "STATUE",
+        selectedItemId: 3,
+      });
+
+      expect(await setContestSelection(5, null)).toBe(true);
+      expect(prismaMock.contest.update).toHaveBeenCalledWith({
+        where: { id: 5 },
+        data: { selectedType: null, selectedItemId: null },
+      });
+    });
+
+    test("speichert nichts, wenn das Tier nicht zum Wettbewerb gehört", async () => {
+      prismaMock.contest.findUnique.mockResolvedValue(contest);
+
+      expect(await setContestSelection(5, { type: "STATUE", itemId: 7 })).toBe(false);
+      expect(prismaMock.contest.update).not.toHaveBeenCalled();
+    });
+
+    test.each([[null], [{ type: "SPECIAL_COAT", itemId: 7 } as const]])(
+      "ist gesperrt, sobald das Ergebnis eingetragen ist (%j)",
+      async (selection) => {
+        prismaMock.contest.findUnique.mockResolvedValue({
+          ...contest,
+          selectedType: "STATUE",
+          selectedItemId: 3,
+          conteststatue: [{ animalId: 3, resultPieces: 0 }],
+        });
+
+        await expect(setContestSelection(5, selection)).rejects.toThrow(
+          ContestSelectionLockedError,
+        );
+        expect(prismaMock.contest.update).not.toHaveBeenCalled();
+      },
+    );
+  });
+
+  test("updateContest entfernt kein ausgewähltes Tier mit Ergebnis", async () => {
+    prismaMock.contest.findUnique.mockResolvedValue({ selectedType: "STATUE", selectedItemId: 3 });
+    prismaMock.contestStatue.findMany.mockResolvedValue([{ animalId: 3, resultPieces: 20 }]);
+    prismaMock.contestSpecialCoat.findMany.mockResolvedValue([]);
+    const data = { startDate: "2026-03-01", endDate: "2026-03-08", active: true };
+
+    await expect(updateContest(1, { ...data, statuenIds: [4] })).rejects.toThrow(
+      ContestSelectionLockedError,
+    );
+    expect(prismaMock.contest.update).not.toHaveBeenCalled();
+
+    await updateContest(1, { ...data, statuenIds: [3, 4] });
+    expect(prismaMock.contest.update).toHaveBeenCalled();
+  });
+
+  test("areContestEntriesClosed: gesperrt, sobald ein Tier ausgewählt ist", async () => {
+    prismaMock.contest.findUnique.mockResolvedValueOnce({ selectedType: "STATUE" });
+    expect(await areContestEntriesClosed(5)).toBe(true);
+    prismaMock.contest.findUnique.mockResolvedValueOnce({ selectedType: null });
+    expect(await areContestEntriesClosed(5)).toBe(false);
+  });
+
+  // ==========================================
+  // saveContestResult
+  // ==========================================
+
+  describe("saveContestResult", () => {
+    beforeEach(() => {
+      prismaMock.contest.updateMany.mockResolvedValue({ count: 1 });
+    });
+
+    test("ändert nichts, wenn das Tier nicht ausgewählt ist", async () => {
+      prismaMock.contest.updateMany.mockResolvedValue({ count: 0 });
+
+      expect(
+        await saveContestResult(5, { type: "STATUE", itemId: 1, pieces: 20, place: 1 }),
+      ).toBeNull();
+      expect(prismaMock.contestStatue.updateMany).not.toHaveBeenCalled();
+    });
+
+    test("Statue: speichert das Ergebnis und schreibt allen Klubmitgliedern die Teile gut", async () => {
+      prismaMock.contestStatue.updateMany.mockResolvedValue({ count: 1 });
+      prismaMock.user.findMany.mockResolvedValue([{ id: 1 }, { id: 2 }]);
+      prismaMock.contestPieceBooking.findMany.mockResolvedValue([]);
+      prismaMock.zooInventoryStatue.findMany.mockResolvedValue([{ userid: 2, puzzlePieces: 60 }]);
+
+      const count = await saveContestResult(5, {
+        type: "STATUE",
+        itemId: 100,
+        pieces: 20,
+        place: 3,
+      });
+
+      expect(count).toBe(2);
+      expect(prismaMock.user.findMany).toHaveBeenCalledWith({
+        where: { roleId: { gte: 1, lte: 4 } },
+        select: { id: true },
+      });
+      expect(prismaMock.contestStatue.updateMany).toHaveBeenCalledWith({
+        where: { contestId: 5, animalId: 100 },
+        data: { resultPieces: 20, place: 3 },
+      });
+      expect(prismaMock.zooInventoryStatue.upsert.mock.calls.map(([args]: any) => args)).toEqual([
+        {
+          where: { userid_animalId: { userid: 1, animalId: 100 } },
+          update: { puzzlePieces: 20 },
+          create: { userid: 1, animalId: 100, puzzlePieces: 20 },
+        },
+        {
+          where: { userid_animalId: { userid: 2, animalId: 100 } },
+          update: { puzzlePieces: 80 },
+          create: { userid: 2, animalId: 100, puzzlePieces: 80 },
+        },
+      ]);
+      expect(prismaMock.contestPieceBooking.upsert).toHaveBeenLastCalledWith(
+        expect.objectContaining({ update: { pieces: 20 } }),
+      );
+      expect(prismaMock.zooInventoryContestSpecialCoat.upsert).not.toHaveBeenCalled();
+    });
+
+    test("Farbvariante: erneutes Speichern korrigiert nur die Mitglieder der ersten Buchung", async () => {
+      prismaMock.contestSpecialCoat.updateMany.mockResolvedValue({ count: 1 });
+      prismaMock.contestPieceBooking.findMany.mockResolvedValue([{ userId: 1, pieces: 5 }]);
+      prismaMock.zooInventoryContestSpecialCoat.findMany.mockResolvedValue([
+        { userid: 1, puzzlePieces: 95 },
+      ]);
+
+      await saveContestResult(5, { type: "SPECIAL_COAT", itemId: 7, pieces: 20, place: 1 });
+
+      expect(prismaMock.user.findMany).not.toHaveBeenCalled();
+      expect(prismaMock.zooInventoryContestSpecialCoat.upsert).toHaveBeenCalledWith({
+        where: { userid_specialCoatId: { userid: 1, specialCoatId: 7 } },
+        update: { puzzlePieces: 100 },
+        create: { userid: 1, specialCoatId: 7, puzzlePieces: 100 },
+      });
+      expect(prismaMock.contestPieceBooking.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({ update: { pieces: 10 } }),
+      );
+      expect(prismaMock.zooInventoryStatue.upsert).not.toHaveBeenCalled();
+    });
+
+    test("ändert kein Inventar, wenn das Tier nicht zum Wettbewerb gehört", async () => {
+      prismaMock.contestStatue.updateMany.mockResolvedValue({ count: 0 });
+
+      expect(
+        await saveContestResult(5, { type: "STATUE", itemId: 1, pieces: 20, place: 1 }),
+      ).toBeNull();
+      expect(prismaMock.zooInventoryStatue.upsert).not.toHaveBeenCalled();
     });
   });
 

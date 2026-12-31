@@ -27,7 +27,15 @@
       "noPosts": "Nog geen inzendingen",
       "missingPieces": "Ontbrekende stukjes",
       "missing": "Ontbreekt",
-      "allComplete": "Iedereen is compleet"
+      "allComplete": "Iedereen is compleet",
+      "result": "Resultaat:",
+      "pieces": "stukjes",
+      "place": "Plaats:",
+      "selectAnimal": "{name} selecteren",
+      "resultSaved": "Resultaat opgeslagen. {count, plural, =0 {Er zijn nog geen clubleden.} one {Stukjes bijgeschreven voor # lid.} other {Stukjes bijgeschreven voor # leden.}}",
+      "resultError": "Fout bij het opslaan van het resultaat",
+      "selectionError": "Fout bij het opslaan van de keuze",
+      "selectionLocked": "Het resultaat is opgeslagen, dus het dier kan niet meer worden gewijzigd."
     },
     "table": {
       "period": "Periode",

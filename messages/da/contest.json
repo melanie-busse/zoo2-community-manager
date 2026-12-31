@@ -27,7 +27,15 @@
       "noPosts": "Ingen indlæg endnu",
       "missingPieces": "Manglende brikker",
       "missing": "Mangler",
-      "allComplete": "Alle er komplette"
+      "allComplete": "Alle er komplette",
+      "result": "Resultat:",
+      "pieces": "brikker",
+      "place": "Placering:",
+      "selectAnimal": "Vælg {name}",
+      "resultSaved": "Resultatet er gemt. {count, plural, =0 {Der er endnu ingen klubmedlemmer.} one {Brikker godskrevet # medlem.} other {Brikker godskrevet # medlemmer.}}",
+      "resultError": "Fejl ved gemning af resultatet",
+      "selectionError": "Fejl ved gemning af valget",
+      "selectionLocked": "Resultatet er gemt, så dyret kan ikke længere ændres."
     },
     "table": {
       "period": "Periode",

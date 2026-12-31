@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
+import { CLUB_MEMBER_FILTER } from "@/utils/roleUtils";
 
 export async function getZooInventoryForUser(userId: number | string) {
   const numericUserId = typeof userId === "string" ? parseInt(userId, 10) : userId;
@@ -203,7 +204,7 @@ export async function updateZooInventoryStatue(
 export async function getClubPuzzlePieces(animalIds: number[], specialCoatIds: number[]) {
   const [members, statues, specialCoats] = await Promise.all([
     prisma.user.findMany({
-      where: { roleId: { gte: 1, lte: 4 } },
+      where: CLUB_MEMBER_FILTER,
       select: { id: true, name: true, upjersname: true },
     }),
     prisma.zooInventoryStatue.findMany({

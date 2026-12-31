@@ -1,10 +1,15 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { GET, POST } from "./route";
-import { getEntriesByContestAndUser, replaceContestEntries } from "@/service/ContestService";
+import {
+  areContestEntriesClosed,
+  getEntriesByContestAndUser,
+  replaceContestEntries,
+} from "@/service/ContestService";
 
 vi.mock("@/service/ContestService", () => ({
   getEntriesByContestAndUser: vi.fn(),
   replaceContestEntries: vi.fn(),
+  areContestEntriesClosed: vi.fn().mockResolvedValue(false),
 }));
 
 vi.mock("next-intl/server", () => ({
@@ -132,6 +137,19 @@ describe("Contest Entries API Route Handler", () => {
       expect(replaceContestEntries).toHaveBeenCalledWith(42, 7, validBody.entries);
       expect(response.status).toBe(201);
       expect(data.success).toBe(true);
+    });
+
+    test("gibt Status 409 zurück und speichert nichts, sobald ein Tier ausgewählt ist", async () => {
+      vi.mocked(areContestEntriesClosed).mockResolvedValueOnce(true);
+
+      const request = new Request("http://localhost:3000/api/contests/42/entries", {
+        method: "POST",
+        body: JSON.stringify(validBody),
+      });
+      const response = await POST(request, makeParams("42"));
+
+      expect(response.status).toBe(409);
+      expect(replaceContestEntries).not.toHaveBeenCalled();
     });
 
     test("gibt Status 403 zurück wenn keine Session vorhanden", async () => {

@@ -3,6 +3,7 @@ import { PUT, DELETE } from "./route";
 import { updateContest, deleteContest } from "@/service/ContestService";
 
 vi.mock("@/service/ContestService", () => ({
+  ContestSelectionLockedError: class extends Error {},
   updateContest: vi.fn(),
   deleteContest: vi.fn(),
 }));

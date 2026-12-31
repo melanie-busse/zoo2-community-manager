@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { fireEvent } from "@testing-library/react";
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import ContestDetailView from "./ContestDetailView";
@@ -22,6 +22,12 @@ vi.mock("./ContestDetailView.styles", () => ({
   ActionRow: ({ children }: { children: React.ReactNode }) => <div data-testid="action-row">{children}</div>,
   AnimalGrid: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-grid">{children}</div>,
   AnimalRow: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-row">{children}</div>,
+  CardPair: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  SelectCheckbox: (props: React.ComponentProps<"input">) => <input {...props} />,
+  ResultFields: ({ children, ...props }: React.ComponentProps<"form">) => <form {...props}>{children}</form>,
+  SaveButton: (props: React.ComponentProps<"button">) => <button {...props} />,
+  ResultField: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  ResultInput: (props: React.ComponentProps<"input">) => <input {...props} />,
   Subtitle: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   AnimalCard: ({ children }: { children: React.ReactNode }) => <div data-testid="animal-card">{children}</div>,
   AnimalHeader: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -99,15 +105,24 @@ const mockAnalysis = [
       totalWeighted: 5500,
     },
     missingPieces: [{ userId: 3, name: "Carla", missing: 25 }],
+    itemId: 100,
+    savedResult: { pieces: null, place: null },
   },
 ];
+
+const postAnimals = "contest.contestOverview.details.postAnimals";
+const resultLabel = "contest.contestOverview.details.result";
+const placeLabel = "contest.contestOverview.details.place";
 
 describe("ContestDetailView", () => {
   const onEdit = vi.fn();
   const onDelete = vi.fn();
+  const onSaveResult = vi.fn();
+  const onSelect = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
+    onSelect.mockResolvedValue(true);
   });
 
   test("rendert den Seitentitel", () => {
@@ -116,6 +131,8 @@ describe("ContestDetailView", () => {
         contest={mockContest as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -128,6 +145,8 @@ describe("ContestDetailView", () => {
         contest={mockContest as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -140,6 +159,8 @@ describe("ContestDetailView", () => {
         contest={mockContest as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -153,10 +174,12 @@ describe("ContestDetailView", () => {
         contest={mockContest as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
-    expect(screen.getByTestId("action-row")).toBeInTheDocument();
+    expect(screen.getByText(postAnimals)).toBeInTheDocument();
   });
 
   test("zeigt keinen Eintragsbutton wenn Contest abgelaufen ist", () => {
@@ -166,10 +189,12 @@ describe("ContestDetailView", () => {
         contest={expiredContest as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
-    expect(screen.queryByTestId("action-row")).not.toBeInTheDocument();
+    expect(screen.queryByText(postAnimals)).not.toBeInTheDocument();
   });
 
   test("rendert Rangliste mit Mitgliedsnamen und Punkten", () => {
@@ -179,6 +204,8 @@ describe("ContestDetailView", () => {
         animals={mockAnalysis as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -201,6 +228,8 @@ describe("ContestDetailView", () => {
         animals={emptyAnalysis as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -214,6 +243,8 @@ describe("ContestDetailView", () => {
         animals={mockAnalysis as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -235,12 +266,195 @@ describe("ContestDetailView", () => {
         animals={[{ ...mockAnalysis[0], missingPieces: [] }] as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
     expect(screen.getAllByTestId("animal-card")[1]).toHaveTextContent(
       "contest.contestOverview.details.allComplete",
     );
+  });
+
+  describe("Auswahl eines Tieres", () => {
+    // Statue and special coat of the same animal must be selectable separately
+    const openCoat = [{ ...mockAnalysis[0], itemId: 7 }];
+    const savedCoat = [{ ...mockAnalysis[0], itemId: 7, savedResult: { pieces: 20, place: 3 } }];
+    const renderView = (contest: object = mockContest, canEdit = true, coat: object[] = openCoat) =>
+      render(
+        <ContestDetailView
+          contest={contest as any}
+          animals={mockAnalysis as any}
+          specialCoat={coat as any}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          onSelect={onSelect}
+          onSaveResult={onSaveResult}
+          canEdit={canEdit}
+        />,
+      );
+
+    // The selection is saved right away, the inputs are locked until then
+    const select = async (checkbox: HTMLElement) => {
+      fireEvent.click(checkbox);
+      await waitFor(() => expect(checkbox).toBeEnabled());
+    };
+
+    test("zeigt ohne Auswahl den Button und keine Eingabefelder", async () => {
+      renderView();
+      expect(screen.getByText(postAnimals)).toBeInTheDocument();
+      expect(screen.queryByLabelText(resultLabel)).not.toBeInTheDocument();
+      expect(screen.queryByLabelText(placeLabel)).not.toBeInTheDocument();
+    });
+
+    test("erlaubt nur eine Auswahl und lässt sie wieder abwählen", async () => {
+      renderView();
+      const [first, second] = screen.getAllByRole("checkbox");
+
+      await select(first);
+      expect(first).toBeChecked();
+      expect(second).not.toBeChecked();
+      expect(screen.queryByText(postAnimals)).not.toBeInTheDocument();
+      expect(screen.getByLabelText(resultLabel)).toBeInTheDocument();
+
+      await select(second);
+      expect(first).not.toBeChecked();
+      expect(second).toBeChecked();
+
+      await select(second);
+      expect(second).not.toBeChecked();
+      expect(screen.getByText(postAnimals)).toBeInTheDocument();
+      expect(screen.queryByLabelText(resultLabel)).not.toBeInTheDocument();
+    });
+
+    test("behält die Eingaben pro Tier", async () => {
+      renderView();
+      const [first, second] = screen.getAllByRole("checkbox");
+
+      await select(first);
+      fireEvent.change(screen.getByLabelText(resultLabel), { target: { value: "35" } });
+      fireEvent.change(screen.getByLabelText(placeLabel), { target: { value: "2" } });
+
+      await select(second);
+      expect(screen.getByLabelText(resultLabel)).toHaveValue(null);
+      expect(screen.getByLabelText(placeLabel)).toHaveValue(null);
+
+      await select(first);
+      expect(screen.getByLabelText(resultLabel)).toHaveValue(35);
+      expect(screen.getByLabelText(placeLabel)).toHaveValue(2);
+    });
+
+    test("speichert Ergebnis und Platz und sperrt währenddessen die Eingabe", async () => {
+      let finish = () => {};
+      onSaveResult.mockReturnValue(new Promise<void>((resolve) => (finish = resolve)));
+      renderView();
+      await select(screen.getAllByRole("checkbox")[1]);
+      fireEvent.change(screen.getByLabelText(resultLabel), { target: { value: "25" } });
+      fireEvent.change(screen.getByLabelText(placeLabel), { target: { value: "3" } });
+      fireEvent.click(screen.getByText("common.save"));
+
+      expect(onSaveResult).toHaveBeenCalledWith({
+        type: "SPECIAL_COAT",
+        itemId: 7,
+        pieces: 25,
+        place: 3,
+      });
+      expect(screen.getByText("common.saving")).toBeDisabled();
+      expect(screen.getAllByRole("checkbox")[0]).toBeDisabled();
+
+      finish();
+      expect(await screen.findByText("common.save")).toBeEnabled();
+    });
+
+    test("speichern ist erst mit beiden Werten möglich", async () => {
+      renderView();
+      await select(screen.getAllByRole("checkbox")[0]);
+      expect(screen.getByText("common.save")).toBeDisabled();
+      fireEvent.change(screen.getByLabelText(resultLabel), { target: { value: "0" } });
+      expect(screen.getByText("common.save")).toBeDisabled();
+      fireEvent.change(screen.getByLabelText(placeLabel), { target: { value: "1" } });
+      expect(screen.getByText("common.save")).toBeEnabled();
+    });
+
+    test("ohne Bearbeitungsrecht gibt es keine Auswahl", async () => {
+      renderView(mockContest, false);
+      expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+      expect(screen.getByText(postAnimals)).toBeInTheDocument();
+    });
+
+    test("speichert die Auswahl und das Abwählen", async () => {
+      renderView();
+      const coat = screen.getAllByRole("checkbox")[1];
+      await select(coat);
+      expect(onSelect).toHaveBeenLastCalledWith({ type: "SPECIAL_COAT", itemId: 7 });
+      await select(coat);
+      expect(onSelect).toHaveBeenLastCalledWith(null);
+    });
+
+    test("nimmt die Auswahl zurück, wenn sie nicht gespeichert werden konnte", async () => {
+      onSelect.mockResolvedValue(false);
+      renderView();
+      const [first] = screen.getAllByRole("checkbox");
+      await select(first);
+      expect(first).not.toBeChecked();
+      expect(screen.getByText(postAnimals)).toBeInTheDocument();
+    });
+
+    test("zeigt Auswahl und Ergebnis aus der Datenbank beim Öffnen", () => {
+      renderView(
+        { ...mockContest, selectedType: "SPECIAL_COAT", selectedItemId: 7 },
+        true,
+        savedCoat,
+      );
+      const [first, second] = screen.getAllByRole("checkbox");
+      expect(first).not.toBeChecked();
+      expect(second).toBeChecked();
+      expect(screen.getByLabelText(resultLabel)).toHaveValue(20);
+      expect(screen.getByLabelText(placeLabel)).toHaveValue(3);
+    });
+
+    test("Mitglieder können nach der Auswahl nichts mehr eintragen", () => {
+      renderView({ ...mockContest, selectedType: "STATUE", selectedItemId: 100 }, false);
+      expect(screen.queryByText(postAnimals)).not.toBeInTheDocument();
+      expect(screen.queryByLabelText(resultLabel)).not.toBeInTheDocument();
+    });
+
+    test("lässt das Tier nach gespeichertem Ergebnis nicht mehr ändern, das Ergebnis schon", () => {
+      renderView(
+        { ...mockContest, selectedType: "SPECIAL_COAT", selectedItemId: 7 },
+        true,
+        savedCoat,
+      );
+      for (const checkbox of screen.getAllByRole("checkbox")) expect(checkbox).toBeDisabled();
+      expect(screen.getByLabelText(resultLabel)).toBeEnabled();
+      expect(screen.getByText("common.save")).toBeEnabled();
+    });
+
+    test("nimmt nur ganze Zahlen an, Teile ab 0 und Platz ab 1", async () => {
+      renderView();
+      await select(screen.getAllByRole("checkbox")[0]);
+      const result = screen.getByLabelText(resultLabel);
+      const place = screen.getByLabelText(placeLabel);
+
+      fireEvent.change(result, { target: { value: "0" } });
+      expect(result).toHaveValue(0);
+      for (const value of ["-5", "1.5", "1e3"]) {
+        fireEvent.change(result, { target: { value } });
+        expect(result).toHaveValue(0);
+      }
+
+      fireEvent.change(place, { target: { value: "1" } });
+      for (const value of ["0", "-1"]) {
+        fireEvent.change(place, { target: { value } });
+        expect(place).toHaveValue(1);
+      }
+    });
+
+    test("zeigt die Eingabefelder auch nach Ende des Wettbewerbs", async () => {
+      renderView({ ...mockContest, endDate: pastDate });
+      await select(screen.getAllByRole("checkbox")[0]);
+      expect(screen.getByLabelText(resultLabel)).toBeInTheDocument();
+    });
   });
 
   test("rendert Gesamtpunktzahl", () => {
@@ -250,6 +464,8 @@ describe("ContestDetailView", () => {
         animals={mockAnalysis as any}
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );
@@ -274,6 +490,8 @@ describe("ContestDetailView", () => {
         }
         onEdit={onEdit}
         onDelete={onDelete}
+        onSelect={onSelect}
+        onSaveResult={onSaveResult}
         canEdit={true}
       />,
     );

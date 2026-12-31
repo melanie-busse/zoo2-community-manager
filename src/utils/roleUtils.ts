@@ -46,3 +46,6 @@ export function hasMinimumRole(
 export function isMayor(session: Session | null): boolean {
   return session?.user?.roleId === 0 || session?.user?.role === "Mayor";
 }
+
+/** Prisma filter for club members: Admin to Member, without visitors and the mayor demo login */
+export const CLUB_MEMBER_FILTER = { roleId: { gte: ROLE_IDS.Admin, lte: ROLE_IDS.Member } };
