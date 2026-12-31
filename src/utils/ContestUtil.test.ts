@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { calculateAnimalStats, calculateMissingPieces, calculatePieceCredit, getStatueImagePath } from "./ContestUtil";
+import { calculateAnimalStats, calculateMissingPieces, calculatePieceCredit, getContestResult, getStatueImagePath } from "./ContestUtil";
 
 const makeDonation = (
   animalId: number,
@@ -181,5 +181,33 @@ describe("calculatePieceCredit", () => {
       puzzlePieces: pieces,
       credited: booked,
     });
+  });
+});
+
+describe("getContestResult", () => {
+  const contest = {
+    selectedType: "STATUE",
+    selectedItemId: 7,
+    // Same ID on purpose: the type decides which one is meant
+    conteststatue: [{ animalId: 7, resultPieces: 0, place: 4 }],
+    contestspecialcoat: [{ specialCoatId: 7, resultPieces: 20, place: 1 }],
+  } as any;
+
+  test("liefert das Ergebnis des ausgewählten Tiers, auch bei 0 Teilen", () => {
+    expect(getContestResult(contest)).toEqual({ type: "STATUE", itemId: 7, pieces: 0, place: 4 });
+    expect(getContestResult({ ...contest, selectedType: "SPECIAL_COAT" })).toMatchObject({
+      pieces: 20,
+      place: 1,
+    });
+  });
+
+  test("liefert null ohne Auswahl oder ohne Ergebnis", () => {
+    expect(getContestResult({ ...contest, selectedType: null, selectedItemId: null })).toBeNull();
+    expect(
+      getContestResult({
+        ...contest,
+        conteststatue: [{ animalId: 7, resultPieces: null, place: null }],
+      }),
+    ).toBeNull();
   });
 });

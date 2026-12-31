@@ -5,12 +5,13 @@ import { useLocale } from "next-intl";
 import { useSession } from "next-auth/react";
 
 import * as Styles from "./ContestOverview.styles";
+import ContestResultInfo from "./ContestResultInfo";
 import { useRouter } from "@/i18n/routing";
 import { Contest } from "@/types/contest";
 import ThumbnailBadge from "@/components/ui/badges/ThumbnailBadge";
 import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { StatusBadge } from "@/components/ui/badges/StatusBadge";
-import { getStatueName } from "@/utils/ContestUtil";
+import { getContestResult, getStatueName } from "@/utils/ContestUtil";
 import { getAnimalImage } from "@/utils/AnimalUtil";
 import { getSpecialCoatImage } from "@/utils/SpecialCoatUtil";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
@@ -44,6 +45,7 @@ export default function ContestDesktopTable({
         const startDateStr = start.toLocaleDateString(locale, options);
         const endDateStr = end.toLocaleDateString(locale, options);
         const isActive = now >= start && now <= end;
+        const result = getContestResult(contest);
 
         return (
           <Styles.Card
@@ -70,11 +72,17 @@ export default function ContestDesktopTable({
               </Styles.CardActions>
             </Styles.CardHeader>
 
+            {result && <ContestResultInfo result={result} />}
+
             <Styles.AnimalGrid>
               {contest.conteststatue?.map((contestStatue) => {
                 const name = getStatueName(contestStatue.animal, "unbekannte Statue");
                 return (
-                  <Styles.AnimalItem key={contestStatue.id} title={name}>
+                  <Styles.AnimalItem
+                    key={contestStatue.id}
+                    title={name}
+                    $isChosen={result?.type === "STATUE" && result.itemId === contestStatue.animalId}
+                  >
                     {contestStatue.animal.identifier && (
                       <ThumbnailBadge
                         image={getAnimalImage(contestStatue.animal)}
@@ -97,7 +105,12 @@ export default function ContestDesktopTable({
                   `Coat #${coat.id}`;
 
                 return (
-                  <Styles.AnimalItem key={link.id} $isSpecialCoat title={name}>
+                  <Styles.AnimalItem
+                    key={link.id}
+                    $isSpecialCoat
+                    title={name}
+                    $isChosen={result?.type === "SPECIAL_COAT" && result.itemId === link.specialCoatId}
+                  >
                     <ThumbnailBadge
                       image={getSpecialCoatImage(coat)}
                       biome={coat.animal?.biome}

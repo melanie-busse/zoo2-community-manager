@@ -7,6 +7,7 @@ const push = vi.hoisted(() => vi.fn());
 
 vi.mock("next-intl", () => ({
   useLocale: () => "de",
+  useTranslations: () => (key: string) => key.split(".").pop(),
 }));
 
 vi.mock("@/i18n/routing", () => ({
@@ -28,7 +29,10 @@ vi.mock("./ContestOverview.styles", () => ({
   ),
   DateInfo: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   AnimalGrid: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  AnimalItem: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  AnimalItem: ({ children, $isChosen }: { children: React.ReactNode; $isChosen?: boolean }) => (
+    <div data-testid={$isChosen ? "chosen" : undefined}>{children}</div>
+  ),
+  ResultInfo: ({ children }: { children: React.ReactNode }) => <div data-testid="result">{children}</div>,
   TinyName: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
 }));
 
@@ -51,7 +55,8 @@ vi.mock("@/components/ui/badges/StatusBadge", () => ({
   ),
 }));
 
-vi.mock("@/utils/ContestUtil", () => ({
+vi.mock("@/utils/ContestUtil", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/utils/ContestUtil")>()),
   getStatueName: (animal: any, fallback: string) => animal.animaltext?.[0]?.animalName ?? fallback,
 }));
 
@@ -172,5 +177,30 @@ describe("ContestDesktopTable", () => {
     expect(onEdit).toHaveBeenCalledWith("1");
     expect(onDelete).toHaveBeenCalledWith("1");
     expect(push).not.toHaveBeenCalled();
+  });
+
+  test("zeigt Ergebnis und Platz und hebt das ausgewählte Tier hervor", () => {
+    const contest = {
+      ...mockContests[0],
+      selectedType: "SPECIAL_COAT",
+      selectedItemId: 5,
+      contestspecialcoat: [
+        { ...mockContests[0].contestspecialcoat[0], resultPieces: 20, place: 3 },
+      ],
+    } as any;
+    render(
+      <ContestDesktopTable contests={[contest]} onEdit={onEdit} onDelete={onDelete} canViewDetail />,
+    );
+    expect(screen.getByTestId("result")).toHaveTextContent("result 20 pieces");
+    expect(screen.getByTestId("result")).toHaveTextContent("place 3");
+    expect(screen.getByTestId("chosen")).toHaveTextContent("Albino");
+  });
+
+  test("zeigt ohne Ergebnis nichts an", () => {
+    render(
+      <ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />,
+    );
+    expect(screen.queryByTestId("result")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("chosen")).not.toBeInTheDocument();
   });
 });

@@ -128,6 +128,18 @@ export const DateInfo = styled.div`
   }
 `;
 
+export const ResultInfo = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 0.9rem;
+  color: ${({ theme }) => theme.colors.grey[600]};
+
+  strong {
+    color: ${({ theme }) => theme.colors.primary[500]};
+  }
+`;
+
 export const AnimalGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -139,7 +151,7 @@ export const AnimalGrid = styled.div`
   }
 `;
 
-export const AnimalItem = styled.div<{ $isSpecialCoat?: boolean }>`
+export const AnimalItem = styled.div<{ $isSpecialCoat?: boolean; $isChosen?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -151,6 +163,12 @@ export const AnimalItem = styled.div<{ $isSpecialCoat?: boolean }>`
   border: 1px solid
     ${({ theme, $isSpecialCoat }) =>
       $isSpecialCoat ? theme.colors.primary[600] : theme.colors.white[400]};
+  ${({ theme, $isChosen }) =>
+    $isChosen &&
+    `
+      border-color: ${theme.colors.accent.main};
+      box-shadow: 0 0 0 1px ${theme.colors.accent.main};
+    `}
   min-width: 0;
 `;
 

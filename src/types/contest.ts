@@ -7,6 +7,9 @@ export interface Contest {
   startDate: Date | string;
   endDate: Date | string;
   active: boolean;
+  /** The statue or special coat the club chose */
+  selectedType?: ContestItemType | null;
+  selectedItemId?: number | null;
 
   contestdonation?: ContestDonation[];
   conteststatue?: ContestStatue[];
@@ -26,7 +29,10 @@ export interface ContestDonation {
 export interface ContestStatue {
   id: number;
   contest: Contest;
+  animalId?: number;
   animal: Animal;
+  resultPieces?: number | null;
+  place?: number | null;
 }
 
 export interface ContestSpecialCoat {
@@ -34,6 +40,8 @@ export interface ContestSpecialCoat {
   contestId: number;
   specialCoatId: number;
   specialcoat?: SpecialCoat;
+  resultPieces?: number | null;
+  place?: number | null;
 }
 
 export interface MissingPiecesEntry {

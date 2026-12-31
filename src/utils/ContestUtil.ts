@@ -1,6 +1,6 @@
 import { Animal } from "@/types/animal";
 import { PUZZLE_PIECES_TO_COMPLETE } from "@/constants/contest";
-import { ContestDonation, MissingPiecesEntry } from "@/types/contest";
+import { Contest, ContestDonation, ContestResultInput, MissingPiecesEntry } from "@/types/contest";
 import { RankedUser } from "@/types/user";
 
 export function getStatueName(animal: Animal, fallback: string) {
@@ -105,4 +105,18 @@ export function calculatePieceCredit(existing: number | null, credited: number, 
   const puzzlePieces = Math.min(PUZZLE_PIECES_TO_COMPLETE, before + earned);
 
   return { puzzlePieces, credited: Math.max(0, puzzlePieces - before) };
+}
+
+/** Saved result of the statue or special coat the club chose, or null if there is none yet. */
+export function getContestResult(contest: Contest): ContestResultInput | null {
+  const { selectedType: type, selectedItemId: itemId } = contest;
+  if (!type || itemId == null) return null;
+
+  const link =
+    type === "STATUE"
+      ? contest.conteststatue?.find((statue) => statue.animalId === itemId)
+      : contest.contestspecialcoat?.find((coat) => coat.specialCoatId === itemId);
+  if (link?.resultPieces == null || link.place == null) return null;
+
+  return { type, itemId, pieces: link.resultPieces, place: link.place };
 }

@@ -6,6 +6,7 @@ import { Contest } from "@/types/contest";
 
 import ThumbnailBadge from "@/components/ui/badges/ThumbnailBadge";
 import * as Styles from "./ContestOverview.styles";
+import ContestResultInfo from "./ContestResultInfo";
 import { StatusBadge } from "@/components/ui/badges/StatusBadge";
 import { useSession } from "next-auth/react";
 import { hasMinimumRole, isMayor } from "@/utils/roleUtils";
@@ -13,7 +14,7 @@ import ActionGroupBadge from "@/components/ui/badges/ActionGroupBadge";
 import { getAnimalImage } from "@/utils/AnimalUtil";
 import { getSpecialCoatImage } from "@/utils/SpecialCoatUtil";
 import { useLocale } from "next-intl";
-import { getStatueName } from "@/utils/ContestUtil";
+import { getContestResult, getStatueName } from "@/utils/ContestUtil";
 
 interface ContestMobileCardProps {
   contest: Contest;
@@ -41,6 +42,7 @@ export default function ContestMobileCard({
   const startDateStr = start.toLocaleDateString(locale, options);
   const endDateStr = end.toLocaleDateString(locale, options);
   const isActive = now >= start && now <= end;
+  const result = getContestResult(contest);
 
   return (
     <Styles.Card onClick={onClick}>
@@ -57,6 +59,8 @@ export default function ContestMobileCard({
         <StatusBadge isActive={isActive} />
       </Styles.CardHeader>
 
+      {result && <ContestResultInfo result={result} />}
+
       <Styles.AnimalGrid>
         {contest.conteststatue?.map((contestStatue) => {
           const animal = contestStatue.animal;
@@ -64,7 +68,10 @@ export default function ContestMobileCard({
           if (!animal) return null;
 
           return (
-            <Styles.AnimalItem key={contestStatue.id}>
+            <Styles.AnimalItem
+              key={contestStatue.id}
+              $isChosen={result?.type === "STATUE" && result.itemId === contestStatue.animalId}
+            >
               {animal.identifier && (
                 <ThumbnailBadge
                   image={getAnimalImage(animal)}
@@ -88,7 +95,10 @@ export default function ContestMobileCard({
             coat.animal?.animaltext?.[0]?.animalName ||
             `Coat #${coat.id}`;
           return (
-            <Styles.AnimalItem key={link.id}>
+            <Styles.AnimalItem
+              key={link.id}
+              $isChosen={result?.type === "SPECIAL_COAT" && result.itemId === link.specialCoatId}
+            >
               <ThumbnailBadge
                 image={getSpecialCoatImage(coat)}
                 biome={coat.animal?.biome}
