@@ -1,11 +1,16 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import ContestDesktopTable from "./ContestDesktopTable";
 
+const push = vi.hoisted(() => vi.fn());
+
 vi.mock("next-intl", () => ({
-  useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
   useLocale: () => "de",
+}));
+
+vi.mock("@/i18n/routing", () => ({
+  useRouter: () => ({ push }),
 }));
 
 vi.mock("next-auth/react", () => ({
@@ -13,27 +18,18 @@ vi.mock("next-auth/react", () => ({
 }));
 
 vi.mock("./ContestOverview.styles", () => ({
-  DateWrapper: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  Divider: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
-  StatueRow: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  AnimalCard: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  ColorVariantWrapper: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  TdColorVariant: ({ children }: { children: React.ReactNode }) => <td>{children}</td>,
-  ThPeriod: ({ children }: { children: React.ReactNode }) => <th>{children}</th>,
-  ThStatus: ({ children }: { children: React.ReactNode }) => <th>{children}</th>,
-  ThColorVariant: ({ children }: { children: React.ReactNode }) => <th>{children}</th>,
-}));
-
-vi.mock("@/components/page-structure/Table/Table", () => ({
-  default: ({ children }: { children: React.ReactNode }) => <table>{children}</table>,
-}));
-
-vi.mock("@/components/page-structure/Table/LinkedRow", () => ({
-  default: ({ children }: { children: React.ReactNode }) => <tr>{children}</tr>,
-}));
-
-vi.mock("@/components/page-structure/Table/ActionsHeadline", () => ({
-  default: ({ text }: { text: string }) => <th>{text}</th>,
+  ContestList: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  Card: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => (
+    <div data-testid="card" onClick={onClick}>{children}</div>
+  ),
+  CardHeader: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  CardActions: ({ children, onClick }: { children: React.ReactNode; onClick?: React.MouseEventHandler }) => (
+    <div onClick={onClick}>{children}</div>
+  ),
+  DateInfo: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  AnimalGrid: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  AnimalItem: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  TinyName: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
 }));
 
 vi.mock("@/components/ui/badges/ThumbnailBadge", () => ({
@@ -118,22 +114,22 @@ describe("ContestDesktopTable", () => {
   });
 
   test("rendert den Statuen-Namen", () => {
-    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.getByText("Löwe")).toBeInTheDocument();
   });
 
   test("rendert den Special-Coat-Namen", () => {
-    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.getAllByText("Albino").length).toBeGreaterThan(0);
   });
 
   test("zeigt StatusBadge für jeden Contest", () => {
-    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.getByTestId("status-badge")).toBeInTheDocument();
   });
 
   test("zeigt keine Admin-Aktionen für Member", () => {
-    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.queryByTestId("action-group")).not.toBeInTheDocument();
   });
 
@@ -143,12 +139,38 @@ describe("ContestDesktopTable", () => {
       status: "authenticated",
     } as any);
 
-    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.getByTestId("action-group")).toBeInTheDocument();
   });
 
   test("rendert leere Tabelle wenn keine Contests übergeben werden", () => {
-    render(<ContestDesktopTable contests={[]} onEdit={onEdit} onDelete={onDelete} />);
+    render(<ContestDesktopTable contests={[]} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
     expect(screen.queryByTestId("status-badge")).not.toBeInTheDocument();
+  });
+
+  test("öffnet beim Klick auf die Karte die Detailseite", () => {
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
+    fireEvent.click(screen.getByTestId("card"));
+    expect(push).toHaveBeenCalledWith("/contests/1");
+  });
+
+  test("öffnet ohne Berechtigung keine Detailseite", () => {
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail={false} />);
+    fireEvent.click(screen.getByTestId("card"));
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  test("Bearbeiten und Löschen öffnen nicht die Detailseite", () => {
+    vi.mocked(useSession).mockReturnValue({
+      data: { user: { role: "Director" } },
+      status: "authenticated",
+    } as any);
+
+    render(<ContestDesktopTable contests={mockContests} onEdit={onEdit} onDelete={onDelete} canViewDetail />);
+    fireEvent.click(screen.getByText("Edit"));
+    fireEvent.click(screen.getByText("Delete"));
+    expect(onEdit).toHaveBeenCalledWith("1");
+    expect(onDelete).toHaveBeenCalledWith("1");
+    expect(push).not.toHaveBeenCalled();
   });
 });
